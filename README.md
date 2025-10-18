@@ -1,53 +1,53 @@
-# Frontend Boilerplate
+# Podlahy Swifty
 
-Moderní Nuxt.js frontend boilerplate s Vuetify UI frameworkem, připravený pro rychlý vývoj webových aplikací.
+Moderní webová aplikace pro správu a prezentaci podlahových řešení postavená na Nuxt.js s Vuetify UI frameworkem.
 
 ## 🚀 Rychlý Start
 
-### Počáteční nastavení (při klonování tohoto boilerplate)
+### Požadavky
+
+- **Node.js** 18+ 
+- **npm** nebo **yarn**
+- **Git**
+
+### Instalace a spuštění
 
 1. **Naklonujte repository**
    ```bash
-   git clone https://gitlab.sociya.cz/apps/frontend-boilprint.git
-   cd frontend-boilprint
+   git clone <repository-url>
+   cd podlahy-swifty
    ```
 
-2. **Aktualizujte Git remote origin**
-   ```bash
-   # Odstraňte původní remote
-   git remote remove origin
-   
-   # Přidejte své vlastní repository jako origin
-   git remote add origin <vaše-nové-repo-url>
-   
-   # Nahrajte do svého repository
-   git push -u origin master
-   ```
-
-3. **Aktualizujte package.json**
-   - Změňte pole `name` z "nuxt-app" na název vašeho projektu
-   - Aktualizujte další informace specifické pro projekt
-
-4. **Nainstalujte závislosti**
+2. **Nainstalujte závislosti**
    ```bash
    npm install
    ```
 
-5. **Spusťte vývojový server**
+3. **Spusťte vývojový server**
    ```bash
    npm run dev
    ```
 
-## 📦 Co je zahrnuto
+Aplikace bude dostupná na: http://localhost:3000
 
+## 📦 Technologie a závislosti
+
+### Hlavní technologie
 - **Nuxt 4** - Vue.js framework pro produkční aplikace
+- **Vue 3** - Progresivní JavaScript framework
 - **Vuetify 3** - Material Design komponentový framework
 - **TypeScript** - Type-safe JavaScript
 - **Sass/SCSS** - CSS preprocessor podpora
+
+### UI a ikony
 - **Material Design Icons** - Kompletní sada ikon
+- **Google Fonts** - Open Sans font family
+
+### Funkce
 - **Analytics composable** - Připravená integrace analytik
 - **Cookie consent** - GDPR-kompatibilní komponenta pro souhlas s cookies
 - **Responzivní navigace** - Mobilně přívětivé navigační rozložení
+- **Docker podpora** - Kontejnerizace pro vývoj i produkci
 
 ## 🛠️ Vývoj
 
@@ -67,65 +67,166 @@ npm run generate
 npm run preview
 ```
 
-### Struktura projektu
+## 📁 Struktura projektu
 
 ```
-app/
-├── components/          # Znovupoužitelné Vue komponenty
-│   ├── CookiesConsent.vue
-│   └── NavigationLayout.vue
-├── composables/         # Vue composables
-│   ├── useAnalytics.ts
-│   └── windowSize.js
-├── layouts/            # Layout komponenty
-│   └── default.vue
-├── pages/              # File-based routing
-│   ├── about/
-│   ├── contact/
-│   └── index.vue
-├── assets/             # Statické assety
-│   └── css/
-│       └── global.css
-└── plugins/            # Nuxt pluginy
-    └── vuetify.js
+podlahy-swifty/
+├── app/                    # Hlavní aplikační složka
+│   ├── components/         # Znovupoužitelné Vue komponenty
+│   │   ├── CookiesConsent.vue
+│   │   └── NavigationLayout.vue
+│   ├── composables/        # Vue composables
+│   │   ├── useAnalytics.ts
+│   │   └── windowSize.js
+│   ├── layouts/           # Layout komponenty
+│   │   └── default.vue
+│   ├── pages/             # File-based routing
+│   │   ├── about/
+│   │   ├── contact/
+│   │   └── index.vue
+│   ├── assets/            # Statické assety
+│   │   └── css/
+│   │       └── global.css
+│   └── plugins/           # Nuxt pluginy
+│       └── vuetify.js
+├── public/                # Veřejné soubory
+│   ├── favicon.ico
+│   └── robots.txt
+├── nuxt.config.ts         # Nuxt konfigurace
+├── package.json           # Závislosti a skripty
+├── tsconfig.json          # TypeScript konfigurace
+├── Dockerfile             # Docker image definice
+└── docker-compose.yml     # Docker Compose konfigurace
 ```
 
-## 🎨 Přizpůsobení
+### Klíčové soubory
+- **`nuxt.config.ts`** - Hlavní konfigurace Nuxt.js
+- **`app/plugins/vuetify.js`** - Vuetify téma a konfigurace
+- **`app/assets/css/global.css`** - Globální styly
+- **`app/components/`** - Znovupoužitelné komponenty
+- **`app/pages/`** - Stránky aplikace (file-based routing)
 
-### Stylování
-- Globální styly: `app/assets/css/global.css`
-- Přizpůsobení Vuetify tématu: `app/plugins/vuetify.js`
-- Styly specifické pro komponenty: Použijte `<style scoped>` v komponentách
+## 👨‍💻 Vývojářské pokyny
 
-### Analytika
-- Nakonfigurujte analytiku v `app/composables/useAnalytics.ts`
-- Aktualizujte tracking ID a události podle potřeby
+### Konvence kódu
+- **TypeScript** - Používejte TypeScript pro všechny nové soubory
+- **Vue 3 Composition API** - Preferujte Composition API před Options API
+- **Vuetify komponenty** - Používejte Vuetify komponenty místo custom HTML
+- **Scoped styly** - Používejte `<style scoped>` pro komponenty
 
-### Navigace
-- Upravte navigaci v `app/components/NavigationLayout.vue`
-- Aktualizujte routy v adresáři `app/pages/`
+### Struktura komponent
+```vue
+<template>
+  <!-- Template s Vuetify komponentami -->
+</template>
 
-## 📱 Funkce
+<script setup lang="ts">
+// TypeScript Composition API
+</script>
 
+<style scoped>
+/* Scoped styly */
+</style>
+```
+
+### Pojmenování
+- **Komponenty:** PascalCase (`MyComponent.vue`)
+- **Proměnné:** camelCase (`myVariable`)
+- **Konstanty:** UPPER_SNAKE_CASE (`MY_CONSTANT`)
+
+### Git workflow
+- **Branches:** `feature/název-funkce`, `bugfix/název-opravy`
+- **Commits:** Popisné commit zprávy v češtině
+- **Pull requests:** Povinné code review před mergem
+
+## 🎨 Design System
+
+### Barevná paleta
+Aplikace používá následující barevnou paletu definovanou v `app/plugins/vuetify.js`:
+
+```css
+Primary:   #FF7E47  /* Oranžová - hlavní akce a CTA */
+Secondary: #909CC2  /* Modro-šedá - sekundární prvky */
+Background: #F5F5F5 /* Světle šedá - pozadí stránek */
+Surface:   #1C1D21  /* Tmavě šedá - karty a povrchy */
+Text:      #000000  /* Černá - hlavní text */
+```
+
+### Typografie
+- **Font:** Open Sans (Google Fonts)
+- **Váhy:** 400 (Regular), 600 (SemiBold), 700 (Bold)
+
+### Komponenty
+- **Border radius:** 80px (xl) pro zaoblené rohy
+- **Elevation:** 2 pro karty a povrchy
+- **Material Design Icons** pro všechny ikony
+
+### Přizpůsobení
+- **Globální styly:** `app/assets/css/global.css`
+- **Vuetify téma:** `app/plugins/vuetify.js`
+- **Komponenty:** Použijte `<style scoped>` v komponentách
+
+## 📱 Funkce aplikace
+
+### Základní funkce
 - **Responzivní design** - Mobile-first přístup s Vuetify
-- **SEO připraveno** - Vestavěná správa meta tagů
-- **Optimalizováno pro výkon** - Automatické rozdělování kódu a optimalizace
+- **SEO optimalizace** - Vestavěná správa meta tagů
+- **Výkonnostní optimalizace** - Automatické rozdělování kódu a optimalizace
 - **Type Safety** - Plná podpora TypeScript
 - **Moderní nástroje** - Vite pro rychlý vývoj a buildování
 
+### UI/UX funkce
+- **Material Design** - Konzistentní design systém
+- **Dark/Light mode** - Podpora pro oba režimy zobrazení
+- **Accessibility** - Podpora pro screen readery a klávesnicovou navigaci
+- **Cookie consent** - GDPR-kompatibilní správa cookies
+- **Analytics** - Integrované sledování uživatelského chování
+
+### Vývojářské funkce
+- **Hot reload** - Okamžité obnovování při změnách
+- **TypeScript** - Type checking a IntelliSense
+- **ESLint** - Kontrola kvality kódu
+- **Docker** - Kontejnerizace pro konzistentní prostředí
+
+## 🎨 Design a Figma
+
+### Figma design
+Projekt je založen na designu z Figma:
+- **Figma link:** [https://www.figma.com/design/7eV2Otax4BsFH2OoMCzNPI/Untitled?node-id=101-32&t=ylqdLOBFHKu8LX6q-1](https://www.figma.com/design/7eV2Otax4BsFH2OoMCzNPI/Untitled?node-id=101-32&t=ylqdLOBFHKu8LX6q-1)
+- **Design systém:** Implementace Material Design s vlastní barevnou paletou
+- **Komponenty:** Všechny UI komponenty jsou implementovány podle Figma designu
+
+### Implementace designu
+- **Vuetify komponenty** - Základní komponenty z Vuetify
+- **Custom styling** - Přizpůsobení podle Figma specifikací
+- **Responzivní breakpointy** - Mobile-first přístup
+- **Animace** - Smooth transitions a hover efekty
+
 ## 🚀 Nasazení
 
-### Generování statické stránky
+### Vývojové prostředí
 ```bash
-npm run generate
+npm run dev
 ```
-Nasaďte složku `.output/public` na jakýkoliv statický hosting.
+Spustí vývojový server s hot reload na http://localhost:3000
 
-### Server-Side Rendering
+### Produkční build
 ```bash
 npm run build
 ```
-Nasaďte složku `.output` na Node.js server.
+Vytvoří optimalizovaný build pro produkci
+
+### Statické generování
+```bash
+npm run generate
+```
+Generuje statické stránky do složky `.output/public`
+
+### Náhled produkce
+```bash
+npm run preview
+```
+Spustí náhled produkčního buildu
 
 ## 🐳 Docker
 
@@ -312,11 +413,58 @@ docker-compose exec app-dev sh
 
 **Tip:** Použijte kombinaci automatizovaného SEO (moduly) + manuálních vylepšení (kvalita obsahu, nadpisy, URL).
 
-## 📚 Dokumentace
+## 🔧 Řešení problémů
 
+### Časté problémy
+
+#### ❌ "Cannot find module" chyby
+```bash
+# Vyčistěte node_modules a reinstalujte
+rm -rf node_modules package-lock.json
+npm install
+```
+
+#### ❌ Vuetify komponenty se nezobrazují
+- Zkontrolujte, že je Vuetify plugin správně nakonfigurován v `nuxt.config.ts`
+- Ujistěte se, že importujete Vuetify styly v `app/plugins/vuetify.js`
+
+#### ❌ TypeScript chyby
+```bash
+# Restartujte TypeScript server v IDE
+# Nebo spusťte
+npm run dev
+```
+
+#### ❌ Port 3000 je obsazen
+```bash
+# Najděte proces používající port
+lsof -i :3000
+# Nebo změňte port v nuxt.config.ts
+```
+
+### Docker problémy
+- **Build failed:** Zkuste `docker-compose build --no-cache`
+- **Permission denied:** Na macOS/Linux spusťte `sudo chown -R $USER:$USER .`
+- **Container restarting:** Zkontrolujte logy pomocí `docker-compose logs app-dev`
+
+## 📚 Užitečné odkazy
+
+### Dokumentace
 - [Nuxt.js Dokumentace](https://nuxt.com/docs)
 - [Vuetify Dokumentace](https://vuetifyjs.com/)
 - [Vue.js Dokumentace](https://vuejs.org/)
+- [TypeScript Dokumentace](https://www.typescriptlang.org/docs/)
+
+### Nástroje
+- [Figma Design](https://www.figma.com/design/7eV2Otax4BsFH2OoMCzNPI/Untitled?node-id=101-32&t=ylqdLOBFHKu8LX6q-1)
+- [Material Design Icons](https://pictogrammers.com/library/mdi/)
+- [Google Fonts](https://fonts.google.com/)
+
+## 👥 Tým a kontakt
+
+- **Projekt:** Podlahy Swifty
+- **Technologie:** Nuxt.js + Vuetify + TypeScript
+- **Design:** Figma
 
 ## 📄 Licence
 

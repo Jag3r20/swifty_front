@@ -7,7 +7,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     dark: false,
     colors: {
       primary: '#FF7E47',       // Orange
-      secondary: '#9C27B0',     // Purple
+      secondary: '#909CC2',     // Blue-Grey
       background: '#F5F5F5',    // Light Grey
       surface: '#1C1D21',       // Dark Grey
       text: '#000000',          // Black
