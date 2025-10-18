@@ -81,8 +81,6 @@ podlahy-swifty/
 │   ├── layouts/           # Layout komponenty
 │   │   └── default.vue
 │   ├── pages/             # File-based routing
-│   │   ├── about/
-│   │   ├── contact/
 │   │   └── index.vue
 │   ├── assets/            # Statické assety
 │   │   └── css/
