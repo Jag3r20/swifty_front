@@ -14,7 +14,7 @@ Moderní webová aplikace pro správu a prezentaci podlahových řešení postav
 
 1. **Naklonujte repository**
    ```bash
-   git clone <repository-url>
+   git clone https://gitlab.sociya.cz/apps/podlahy-swifty/fronted-web.git
    cd podlahy-swifty
    ```
 
