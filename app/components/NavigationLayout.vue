@@ -31,7 +31,7 @@
     </v-navigation-drawer>
 
     <!-- APP BAR -->
-    <v-app-bar app color="secondary" elevation="2" class="d-flex align-center justify-center px-6 py-3"
+    <v-app-bar app color="background" elevation="2" class="d-flex align-center justify-center px-6 py-3"
         aria-label="main navigation">
         <!-- Logo -->
         <v-img src="/js_logo_web.png" alt="JarasServis" max-width="120" contain class="cursor-pointer"
@@ -65,7 +65,7 @@
     </v-main>
 
     <!-- FOOTER -->
-    <v-footer color="secondary" height="auto" padless>
+    <v-footer color="surface" height="auto" padless>
         <v-container fluid>
             <v-row>
                 <!-- Brand & Description -->
@@ -80,7 +80,7 @@
                     </div>
                     <div>
                         <h4 class="text-subtitle-1 font-weight-bold mt-4">Kontakt</h4>
-                        <v-list class="pa-0" bg-color="secondary" density="compact">
+                        <v-list class="pa-0" bg-color="none" density="compact">
                             <v-list-item class="px-0">
                                 <v-list-item-title class="text-body-2">
                                     Elektro:
@@ -108,7 +108,7 @@
                         <v-row>
                             <v-col cols="12" md="6"">
                                 <h4 class=" text-subtitle-1 font-weight-bold">Sledujte nás</h4>
-                                <div class="d-flex align-center justify-space-between">
+                                <div class="d-flex align-center justify-start">
                                     <v-btn icon size="small" variant="flat" href="https://www.facebook.com"
                                         target="_blank" rel="noopener">
                                         <v-icon>mdi-facebook</v-icon>
@@ -135,7 +135,7 @@
                 <!-- Navigation Links -->
                 <v-col cols="12" md="4">
                     <h4 class="text-subtitle-1 font-weight-bold">Odkazy</h4>
-                    <v-list density="compact" bg-color="secondary">
+                    <v-list density="compact" bg-color="none" class="d-flex flex-column ga-2">
                         <v-list-item v-for="item in navigationItems" active-color="primary" :key="item.text"
                             :to="item.to" link>
                             <v-list-item-title class="text-body-2">{{ item.text }}</v-list-item-title>
@@ -146,9 +146,9 @@
                 <!-- Services -->
                 <v-col cols="12" md="4">
                     <h4>Služby</h4>
-                    <v-list bg-color="secondary">
+                    <v-list bg-color="none">
                         <v-list-item v-for="service in services" :key="service?.slug ?? service?.id ?? service"
-                            :to="service?.slug ? `/sluzby/${service.slug}` : '#'" link>
+                            :to="service?.slug ? `/sluzby/${service.slug}` : '#'" link class="d-flex flex-column ga-2">
                             <v-list-item-title class="text-body-2 pl-2">{{ service?.title ?? service
                                 }}</v-list-item-title>
                         </v-list-item>
@@ -275,3 +275,9 @@ function toggleTheme() {
     theme.global.name.value = isDark.value ? 'light' : 'dark'
 }
 </script>
+<style>
+a {
+    color: rgb(var(--v-theme-primary));
+    text-decoration: none;
+}
+</style>

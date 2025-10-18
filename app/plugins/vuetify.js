@@ -6,11 +6,11 @@ export default defineNuxtPlugin((nuxtApp) => {
   const light = {
     dark: false,
     colors: {
-      primary: '#1976D2',       // Blue
+      primary: '#FF7E47',       // Orange
       secondary: '#9C27B0',     // Purple
-      background: '#FFFFFF',    // White
-      surface: '#F5F5F5',       // Light Grey
-      text: '#212121',          // Dark Grey
+      background: '#F5F5F5',    // Light Grey
+      surface: '#1C1D21',       // Dark Grey
+      text: '#000000',          // Black
       error: '#D32F2F',         // Red
       info: '#0288D1',          // Light Blue
       success: '#388E3C',       // Green
