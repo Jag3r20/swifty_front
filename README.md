@@ -373,44 +373,6 @@ docker-compose exec app-dev sh
 - Volume `/app/node_modules` zabraňuje přepsání node_modules z hostitele
 - Pro produkční testování použijte `--profile prod`
 
-## 🚀 Pro-Level Nuxt Implementation To-Do List
-
-### 1️⃣ Analytics: GA4
-- Nainstalujte `@nuxtjs/google-gtag` modul
-- Přidejte své GA4 Measurement ID do konfigurace
-- Automatické sledování pageviewů
-- Definujte vlastní události (kliky na tlačítka, odesílání formulářů, stahování)
-- (Volitelné) Integrace s Google Tag Manager pro složitější události
-
-**Tip:** Začněte se základním sledováním pageviewů, pak přidejte události podle toho, které interakce jsou nejdůležitější.
-
-### 2️⃣ User Behavior: Hotjar
-- Zaregistrujte se na Hotjar a získejte tracking ID
-- Přidejte Hotjar snippet do Nuxt přes plugin
-- Povolte nahrávání relací pro hlavní stránky
-- Nastavte heatmapy pro klíčové stránky (homepage, formuláře, landing pages)
-- Povolte feedback ankety pokud chcete zpětnou vazbu od uživatelů
-
-**Tip:** Nenahrávejte každou stránku - začněte s hlavními stránkami, abyste se vyhnuli zbytečnému přetížení daty.
-
-### 3️⃣ Error & Performance Monitoring: Sentry
-- Nainstalujte `@sentry/nuxt` modul
-- Přidejte své Sentry DSN do konfigurace
-- Zachycujte chyby jak na straně klienta, tak serveru
-- Povolte sledování verzí pro identifikaci problémových verzí
-- (Volitelné) Sledujte výkonnostní metriky jako pomalé načítání stránek
-
-**Tip:** Nastavte notifikace pro chyby, abyste je mohli opravit dříve, než si jich uživatelé všimnou.
-
-### 4️⃣ SEO Optimalizace
-- Nainstalujte `@nuxtjs/seo` a nakonfigurujte základní meta tagy (title, description, open graph)
-- Nainstalujte `@nuxtjs/sitemap` a generujte sitemap.xml
-- Nakonfigurujte robots.txt modul (povolte/zakážte stránky podle potřeby)
-- Použijte `@nuxt/image` pro optimalizované obrázky a lazy loading
-- Zajistěte správnou strukturu nadpisů (H1-H6) a alt atributy na obrázcích
-
-**Tip:** Použijte kombinaci automatizovaného SEO (moduly) + manuálních vylepšení (kvalita obsahu, nadpisy, URL).
-
 ## 🔧 Řešení problémů
 
 ### Časté problémy
