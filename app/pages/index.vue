@@ -1,0 +1,9 @@
+<template>
+    <v-container>
+        <h1>steadfs</h1>
+        <v-card>
+            <v-card-title>asfasfa</v-card-title>
+            <v-card-subtitle>adfafs</v-card-subtitle>
+        </v-card>
+    </v-container>
+</template>
