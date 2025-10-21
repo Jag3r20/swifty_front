@@ -15,13 +15,10 @@
                     </v-btn>
                 </v-col>
                 <v-col cols="12" class="d-flex flex-column align-center justify-center pa-0">
-                    <v-list density="comfortable">
+                    <v-list density="comfortable" class="d-flex flex-column ga-2 w-100">
                         <v-list-item v-for="item in navigationItems" :key="item.text" :to="item.to" link
-                            @click="onNavItemClick" :active="route.path === item.to" class="w-100">
-                            <template #prepend>
-                                <v-icon>{{ item.icon }}</v-icon>
-                            </template>
-                            <v-list-item-title>{{ item.text }}</v-list-item-title>
+                            @click="onNavItemClick" :active="route.path === item.to" >
+                            <v-list-item-title class="text-center text-h5">{{ item.text }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-col>
@@ -201,7 +198,8 @@ const props = defineProps({
 })
 
 const route = useRoute()
-const router = useRouter()
+const theme = useTheme()
+
 
 // UI state
 const drawer = ref(false)
@@ -214,6 +212,12 @@ onMounted(() => {
     if (typeof window === 'undefined') return
     mql = window.matchMedia('(max-width: 959.98px)')
     isMobile.value = mql.matches
+
+    if(localStorage.getItem('theme')) {
+        theme.global.name.value = localStorage.getItem('theme')
+    } else {
+        theme.global.name.value = props.lightMode ? 'light' : 'dark'
+    }
 
     mqListener = (e) => {
         isMobile.value = e.matches
@@ -261,7 +265,7 @@ function handleLogoClick() {
     if (route.path === '/') {
         window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-        router.push('/')
+        route.push('/')
     }
 }
 
@@ -269,10 +273,10 @@ function onNavItemClick() {
     drawer.value = false
 }
 
-const theme = useTheme()
 const isDark = computed(() => theme.global.name.value === 'dark')
 function toggleTheme() {
     theme.global.name.value = isDark.value ? 'light' : 'dark'
+    localStorage.setItem('theme', theme.global.name.value)
 }
 </script>
 <style>

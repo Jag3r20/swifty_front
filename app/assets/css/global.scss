@@ -1,0 +1,14 @@
+/* assets/css/global.css */
+$body-font-family: 'Tomorrow', sans-serif;
+
+body {
+  font-family: $body-font-family;
+}
+
+.v-application {
+  font-family: $body-font-family !important;
+}
+
+.v-application * {
+  font-family: $body-font-family !important;
+}
