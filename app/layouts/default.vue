@@ -1,9 +1,7 @@
 <template>
   <v-app>
     <navigation-layout>
-      <v-main>
-          <slot />
-      </v-main>
+      <slot />
     </navigation-layout>
     <cookies-consent />
   </v-app>
