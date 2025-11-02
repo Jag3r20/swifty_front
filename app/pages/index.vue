@@ -1,7 +1,7 @@
 <template>
     <v-container>
         <!-- Section 1: Fullscreen Background Image with Title and Subtitle -->
-        <v-container style="background-image: url('/fotecky/rez.png'); background-size: cover; background-position: center; color: white; text-align: center; padding: 30px 0; width: 100vw; height: 70vh; margin: 0;">
+        <v-container fluid class="pa-0"; style="background-image: url('/fotecky/rez.png'); background-size: cover; background-position: center; color: white; text-align: center; padding: 30px 0; width: 100vw; height: 70vh; margin: 0;">
             <h1>Podlahy Swifty</h1>
             <h2>Podlaha, která vydrží. realizace, která nezastaví váš provoz.</h2>
         </v-container>
