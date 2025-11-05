@@ -1,17 +1,16 @@
 <template>
     <v-container fluid class="pa-0">
-        <!-- Section 1: Fullscreen Background Image with Title and Subtitle -->
+
         <v-container fluid class="pa-0" style="background-image: url('/fotecky/rez.png'); background-size: cover; background-position: center; width: 100vw; height: 70vh; margin: 0; margin-top: -48px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-left: 10%; position: relative; z-index: 1;">
             <h1 style="text-align: left; padding-left: 40px; color: white; font-size: 4rem; font-weight: bold;">Podlahy <span style="color: orange;">Swifty</span></h1>
             <h2 style="text-align: left; padding-left: 40px; color: white; font-size: 2.5rem; font-weight: 600;">Podlaha, která <span style="color: orange;">vydrží</span>. realizace, která <br> <span style="color: orange;">nezastaví</span> váš provoz.</h2>
-            
-            <!-- Circular image in bottom right -->
+
             <v-avatar size="700" style="position: absolute; bottom: -110px; right: -110px; z-index: 1;">
                 <v-img src="/fotecky/chleb.png" alt="Hero Circle"></v-img>
             </v-avatar>
         </v-container>
 
-        <!-- Section 2: Content Section -->
+
         <v-container class="pa-0" style="position: relative; max-width: 100%; width: 100vw; margin: 0; z-index: 2; background-color: white;">
             <div style="position: absolute; top: 20px; left: 0; background-color: #FF7E47; padding: 15px 30px; color: white; font-weight: bold; font-size: 2.5rem;">
                 Průběh-spolupráce
@@ -48,21 +47,19 @@
             </div>
         </v-container>
 
-        <!-- Section 3: Proč-My Section -->
         <v-container class="pa-0" style="max-width: 100%; width: 100vw; margin: 0; position: relative;">
-            <!-- Title in the top-left corner -->
+
             <div style="position: absolute; top: 20px; left: 20px; background-color: #FF7E47; padding: 10px 20px; color: white; font-weight: bold; font-size: 1.5rem;">
                 Proč My
             </div>
             <div style="padding: 80px 10% 60px 10%;">
                 <v-row>
-                    <!-- Left Side: Titles -->
+
                     <v-col cols="12" md="6">
                         <h4 style="color: #FF7E47;">Smaller Title</h4>
                         <h2 style="font-size: 2.5rem; font-weight: bold;">Larger Title</h2>
                     </v-col>
 
-                    <!-- Right Side: Info Cards -->
                     <v-col cols="12" md="6">
                         <v-row>
                             <v-col cols="12" md="6" v-for="card in infoCards" :key="card.title">
