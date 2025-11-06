@@ -9,8 +9,6 @@
                 <v-img src="/fotecky/SP.png" alt="Hero Circle"></v-img>
             </v-avatar>
         </v-container>
-
-
         <v-container class="pa-0" style="position: relative; max-width: 100%; width: 100vw; margin: 0; z-index: 10; background-color: #F5F5F5;">
             <v-container fluid class="pa-0 ma-0 pt-8">
                 <v-row>
@@ -54,9 +52,7 @@
                 </v-row>
             </div>
         </v-container>
-
         <v-container class="pa-0" style="max-width: 100%; width: 100vw; margin: 0; position: relative;">
-
             <v-container fluid class="pa-0 ma-0 pt-16">
                 <v-row>
                     <v-col class="d-flex flex-row align-start justify-start">
@@ -70,12 +66,10 @@
             </v-container>
             <div style="padding: 80px 10% 60px 10%;">
                 <v-row>
-
                     <v-col cols="12" md="6">
                         <h4 style="color: #FF7E47;">Smaller Title</h4>
                         <h2 style="font-size: 2.5rem; font-weight: bold; color: #000000;">Larger Title</h2>
                     </v-col>
-
                     <v-col cols="12" md="6">
                         <v-row>
                             <v-col cols="12" md="6" v-for="card in infoCards" :key="card.title">
@@ -94,9 +88,6 @@
                 </v-row>
             </div>
         </v-container>
-
-
-
         <v-container fluid class="pa-0 ma-0" >
             <v-container fluid class="pa-0 ma-0 pt-16">
                 <v-row>
@@ -114,10 +105,8 @@
                         <h2 class="text-h2 font-weight-bold text-on-surface">Co nabízíme</h2> <h4 class="text-primary text-h6 mb-2">Od oprav až po výstavbu nových podlah</h4>
                     </v-col>
                 </v-row>
-                
-
                 <div class="px-4">
-                    <div 
+                    <div
                         class="d-flex overflow-x-auto pb-4" 
                         style="gap: 20px; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #FF7E47 #F5F5F5; max-width: 1120px; margin: 0 auto;"
                     >
@@ -143,8 +132,6 @@
                                             ></v-progress-circular>
                                         </div>
                                     </template>
-                                    
-                                    <!-- Title overlay at bottom left -->
                                     <div class="position-absolute bottom-0 left-0 pa-4">
                                         <h3 class="text-h5 font-weight-bold" style="color: #FFFFFF; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">
                                             {{ project.title }}
@@ -156,9 +143,6 @@
                     </div>
                 </div>
         </v-container>
-    </v-container>
-
-    <!-- Fifth Section: Additional Gallery -->
     <v-container fluid class="pa-0 ma-0" >
         <v-container fluid class="pa-0 ma-0 pt-16">
             <v-row>
@@ -172,7 +156,6 @@
             </v-row>
         </v-container>
         <v-container class="py-16">
-            <!-- Centered Title and Text -->
             <v-row class="mb-12">
                 <v-col cols="12" class="text-center">
                     <h2 class="text-h1 font-weight-bold mb-6" style="color: #000000;">Tohle jsme my</h2>
@@ -181,8 +164,6 @@
                     </p>
                 </v-col>
             </v-row>
-            
-            <!-- Two Image Cards -->
             <v-row class="justify-center">
                 <v-col cols="12" md="5" v-for="(image, index) in additionalImages" :key="index" class="mb-6">
                     <v-card elevation="4" rounded="lg">
@@ -206,6 +187,7 @@
             </v-row>
         </v-container>
     </v-container>
+</v-container>
 </template>
 
 <script>
