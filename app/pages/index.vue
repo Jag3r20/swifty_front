@@ -27,7 +27,7 @@
             </v-col>
         </v-row>
     </v-container>
-    <v-container fluid class="pa-0" id="prubeh-spuluprace">
+    <v-container fluid class="pa-0" id="prubeh-spoluprace">
         <v-row class="my-16">
             <v-col cols="12" md="4" class="text-center">
                 <v-avatar size="300" class="mb-4 avatar-shadow" color="primary">
@@ -87,7 +87,7 @@
             </v-col>
         </v-row>
     </v-container>
-    <v-container class="pa-0" style="max-width: 100%; width: 100vw; margin: 0; position: relative;">
+    <v-container class="pa-0" style="max-width: 100%; width: 100vw; margin: 0; position: relative;" id="proc-my">
         <div style="padding: 80px 10% 60px 10%;">
             <v-row>
                 <v-col cols="12" md="6">

@@ -17,12 +17,11 @@
                 <v-col cols="12" class="d-flex flex-column align-center justify-center pa-0">
                     <v-list density="comfortable" class="d-flex flex-column ga-2 w-100">
                         <v-list-item v-for="item in navigationItems" :key="item.text" :to="item.to" link
-                            @click="onNavItemClick" :active="route.path === item.to" >
+                            @click="onNavItemClick">
                             <v-list-item-title class="text-center text-h5">{{ item.text }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-col>
-
             </v-row>
         </v-container>
     </v-navigation-drawer>
@@ -39,8 +38,8 @@
 
         <!-- Desktop navigation -->
         <div v-if="!isMobile" class="d-flex align-center">
-            <v-btn v-for="item in navigationItems" :key="item.text" :to="item.to" variant="text"
-                class="mx-2" :color="route.path === item.to ? 'primary' : undefined">
+            <v-btn v-for="item in navigationItems" :key="item.text" :to="item.to" variant="flat"
+                class="mx-2 menu-button" :color="isActive(item) ? `primary` : `text`">
                 {{ item.text }}
             </v-btn>
             <v-btn @click="toggleTheme" variant="text" color="primary" icon>
@@ -175,20 +174,20 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const props = defineProps({
     navigationItems: {
         type: Array,
         default: () => [
-            { text: 'Domů', to: '/', icon: 'mdi-home' },
-            { text: 'O nás', to: '/o-nas', icon: 'mdi-information' },
-            { text: 'Služby', to: '/sluzby', icon: 'mdi-briefcase' },
-            { text: 'Kariéra', to: '/kariera', icon: 'mdi-account-tie' },
-            { text: 'Kontakt', to: '/kontakt', icon: 'mdi-email' },
-            { text: 'Projekty', to: '/projekty', icon: 'mdi-folder' }
+            { text: 'Průběh spolupráce', to: '#prubeh-spoluprace'},
+            { text: 'Proč my', to: '#proc-my' },
+            { text: 'Naše práce', to: '#nase-prace' },
+            { text: 'O nás', to: '#o-nas' }
         ]
     },
     lightMode: {
@@ -196,6 +195,9 @@ const props = defineProps({
         default: true
     }
 })
+
+const activeSection = ref('')
+
 
 const route = useRoute()
 const theme = useTheme()
@@ -206,9 +208,45 @@ const drawer = ref(false)
 const isMobile = ref(false)
 let mql = null
 let mqListener = null
+let scrollTriggers = [] // Store ScrollTrigger instances for cleanup
 
 // detect mobile only on client
-onMounted(() => {
+onMounted(async () => {
+    gsap.registerPlugin(ScrollTrigger)
+    // Wait for DOM to be fully rendered
+    await nextTick()
+    
+    // Additional delay to ensure slot content is rendered
+    setTimeout(() => {
+        props.navigationItems.forEach(item => {
+            // Remove the # from the selector
+            const id = item.to.replace('#', '')
+            const element = document.getElementById(id)
+            
+            if (!element) {
+                console.warn(`Element not found: ${item.to}`)
+                return
+            }
+            
+            const trigger = ScrollTrigger.create({
+                trigger: element,
+                start: 'top center',
+                end: 'bottom center',
+                onEnter: () => {
+                    activeSection.value = item.to
+                },
+                onEnterBack: () => {
+                    activeSection.value = item.to
+                },
+                // markers: true // Uncomment for debugging
+            })
+            
+            scrollTriggers.push(trigger)
+        })
+        
+        // Set initial active section
+        ScrollTrigger.refresh()
+    }, 200)
     if (typeof window === 'undefined') return
     mql = window.matchMedia('(max-width: 959.98px)')
     isMobile.value = mql.matches
@@ -230,6 +268,10 @@ onMounted(() => {
         mql.addListener(mqListener)
     }
 })
+
+const isActive = (item) => {
+    return activeSection.value === item.to
+}
 
 onBeforeUnmount(() => {
     if (!mql || !mqListener) return
@@ -283,5 +325,8 @@ function toggleTheme() {
 a {
     color: rgb(var(--v-theme-primary));
     text-decoration: none;
+}
+.menu-button {
+    transition: background-color 0.3s, color 0.3s;
 }
 </style>
