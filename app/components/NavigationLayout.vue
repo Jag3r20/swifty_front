@@ -287,19 +287,7 @@ watch(() => route.path, () => {
     drawer.value = false
 })
 
-// services: support Nuxt `useFetch` if present, otherwise empty
-const services = ref([])
-if (typeof useFetch !== 'undefined') {
-    try {
-        const { data } = useFetch('/api/sluzby')
-        // `data` is a ref; assign to services so template can read
-        services.value = data.value ?? []
-        // if data updates later, keep services in sync
-        watch(data, (v) => { services.value = v ?? [] })
-    } catch (e) {
-        services.value = []
-    }
-}
+
 
 // Methods
 function handleLogoClick() {

@@ -67,14 +67,9 @@
     </v-container>
 
     <!-- Moje poznámky
-        hero jsem upravil tak aby to fungovalo zatím si s tím nedělej tolik starosti
-        možná to budeme nějak měnit zkus se soutředit na ostatní části stránky.
-        Nepoužívat barvy na tvrdo!!!!!!(tzn. nepiš hex kód barvy, ale pužíj přímo primary, secondary atd.)
-        Nepužívat inline styly!!!!!!!! (tzn. nepiš style="něco: něco", ale použij třídy nebo scoped css,
-        ale jen když je to nutné jinak si vystačíš s třídami které jsou BUILD IN VE VUETIFY)
-        opravit od mé poznámky tzn. všechno co je pod tímto komentářem
-        taky si prosím oprav nadpisy sekcí tak aby byly mimo container sekce
-        pod tímto máš správnou verzi jak by to mělo vypadat jen teda ten nadpis zbytek opravit
+        opravit responzivitu karet na mobil
+        přidat id podle titlu
+        předělat co nabízíme na carousel
     -->
     <v-container fluid class="pa-0 ma-0 pt-16">
         <v-row>
@@ -95,11 +90,14 @@
             </v-col>
             <v-col cols="12" md="6">
                 <v-row>
-                    <v-col cols="12" sm="6" v-for="(card, index) in infoCards" :key="card.title" :class="{'mt-16': index % 2 === 1}">
-                        <v-card color="blue-grey-lighten-4" elevation="0" rounded="lg" class="info-card pa-4 position-relative">
-                            <v-icon color="blue-grey-darken-2" size="large" :class="index === 3 ? 'card-icon-bottom-right' : 'card-icon-top-right'">{{ card.icon }}</v-icon>
-                            <v-card-title class="pa-0 mb-3">    
-                                <span class="text-blue-grey-darken-3">{{ card.title }}</span>
+                    <v-col cols="12" sm="6" v-for="(card, index) in infoCards" :key="card.title"
+                        :class="{ 'mt-16': index % 2 === 1 }">
+                        <v-card color="secondary" elevation="0" rounded="lg" class="info-card pa-4 position-relative">
+                            <v-icon color="text" size="large"
+                                :class="index === 3 ? 'card-icon-bottom-right' : 'card-icon-top-right'">{{ card.icon
+                                }}</v-icon>
+                            <v-card-title class="pa-0 mb-3">
+                                <span class="text-text">{{ card.title }}</span>
                             </v-card-title>
                             <v-card-text class="pa-0 text-blue-grey-darken-2 card-content">
                                 {{ card.content }}
@@ -130,34 +128,33 @@
         </v-row>
         <v-row class="px-4">
             <v-col cols="12">
-                <div class="d-flex overflow-x-auto pb-4 projects-scroll">
-                    <div v-for="project in projects" :key="project.id" class="flex-shrink-0 project-item">
-                        <v-card elevation="4" rounded="lg" class="project-card">
-                            <v-img :src="project.image" :alt="project.title" height="300" cover class="project-image">
-                                <template v-slot:placeholder>
-                                    <div class="d-flex align-center justify-center fill-height">
-                                        <v-progress-circular color="primary" indeterminate></v-progress-circular>
-                                    </div>
-                                </template>
-                                <div class="project-overlay">
-                                    <div class="project-overlay-content pa-6">
-                                        <h3 class="text-h5 font-weight-bold text-white mb-3">
-                                            {{ project.title }}
-                                        </h3>
-                                        <p class="text-white project-description">
-                                            {{ project.description }}
-                                        </p>
-                                    </div>
+                <v-carousel class="flex-shrink-0 project-item">
+                    <v-card v-for="project in projects" :key="project.id" elevation="4" rounded="lg"
+                        class="project-card">
+                        <v-img :src="project.image" :alt="project.title" height="300" cover class="project-image">
+                            <template v-slot:placeholder>
+                                <div class="d-flex align-center justify-center fill-height">
+                                    <v-progress-circular color="primary" indeterminate></v-progress-circular>
                                 </div>
-                                <div class="position-absolute bottom-0 left-0 pa-4 project-title-default">
-                                    <h3 class="text-h5 font-weight-bold text-white project-title">
+                            </template>
+                            <div class="project-overlay">
+                                <div class="project-overlay-content pa-6">
+                                    <h3 class="text-h5 font-weight-bold text-white mb-3">
                                         {{ project.title }}
                                     </h3>
+                                    <p class="text-white project-description">
+                                        {{ project.description }}
+                                    </p>
                                 </div>
-                            </v-img>
-                        </v-card>
-                    </div>
-                </div>
+                            </div>
+                            <div class="position-absolute bottom-0 left-0 pa-4 project-title-default">
+                                <h3 class="text-h5 font-weight-bold text-white project-title">
+                                    {{ project.title }}
+                                </h3>
+                            </div>
+                        </v-img>
+                    </v-card>
+                </v-carousel>
             </v-col>
         </v-row>
     </v-container>
