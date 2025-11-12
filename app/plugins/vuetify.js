@@ -44,11 +44,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     },
     defaults: {
       VCard: {
-        rounded: 'xl',
+        rounded: 'lg',
         elevation: 2,
       },
       VBtn: {
-        rounded: 'xl',
+        rounded: 'lg',
       },
     },
   })

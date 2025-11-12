@@ -16,8 +16,8 @@
                 </v-col>
                 <v-col cols="12" class="d-flex flex-column align-center justify-center pa-0">
                     <v-list density="comfortable" class="d-flex flex-column ga-2 w-100">
-                        <v-list-item v-for="item in navigationItems" :key="item.text" :to="item.to" link
-                            @click="onNavItemClick">
+                        <v-list-item v-for="item in navigationItems" :key="item.text" link
+                            @click="(e) => onNavItemClick(e, item)">
                             <v-list-item-title class="text-center text-h5">{{ item.text }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
@@ -38,8 +38,8 @@
 
         <!-- Desktop navigation -->
         <div v-if="!isMobile" class="d-flex align-center">
-            <v-btn v-for="item in navigationItems" :key="item.text" :to="item.to" variant="flat"
-                class="mx-2 menu-button" :color="isActive(item) ? `primary` : `text`">
+            <v-btn v-for="item in navigationItems" :key="item.text" variant="flat"
+                class="mx-2 menu-button" @click="(e) => onNavItemClick(e, item)" :color="isActive(item) ? `primary` : `text`">
                 {{ item.text }}
             </v-btn>
             <v-btn @click="toggleTheme" variant="text" color="primary" icon>
@@ -60,18 +60,18 @@
         <slot />
     </v-main>
 
-    <!-- FOOTER -->
     <v-footer color="surface" height="auto" padless>
         <v-container fluid>
             <v-row>
                 <!-- Brand & Description -->
                 <v-col cols="12" md="4">
                     <div>
-                        <v-img src="/logo.png" alt="JaraS SERVIS logo" width="48" class="mb-4" />
-                        <h2 class="text-h6 mb-2 font-weight-bold">JaraS SERVIS, s.r.o.</h2>
+                        <v-img src="/logo.png" alt="Podlahy SWIFTY logo" width="180" class="mb-4" />
+                        <h2 class="text-h6 mb-2 font-weight-bold">Podlahy <span class="text-primary">SWIFTY</span></h2>
                         <p class="text-body-2">
-                            Projekční a elektromontážní činnost, elektromontáže, průmyslová automatizace,
-                            zabezpečovací systémy, revize, autoservis, pneuservis.
+                            Profesionální pokládka průmyslových podlah s důrazem na rychlost,
+                            kvalitu a spolehlivost. Specializujeme se na epoxidové, polyuretanové
+                            a průmyslové betonové podlahy.
                         </p>
                     </div>
                     <div>
@@ -79,61 +79,43 @@
                         <v-list class="pa-0" bg-color="none" density="compact">
                             <v-list-item class="px-0">
                                 <v-list-item-title class="text-body-2">
-                                    Elektro:
-                                    <a href="tel:+420736626342">+420 736 626 342</a>,
-                                    <a href="tel:+420736626343">+420 736 626 343</a>
+                                    Telefon:
+                                    <a href="tel:+420123456789">+420 123 456 789</a>
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item class="px-0">
                                 <v-list-item-title class="text-body-2">
-                                    Autoservis:
-                                    <a href="tel:+420604360167">+420 604 360 167</a>
-                                </v-list-item-title>
-                            </v-list-item>
-
-                            <v-list-item class="px-0">
-                                <v-list-item-title class="text-body-2">
-                                    <a href="https://maps.app.goo.gl/bqiS72cYUBPVn1As7" target="_blank" rel="noopener">
-                                        Kaštanová 637, 617 00 Brno-jih, Česká republika
-                                    </a>
+                                    E-mail:
+                                    <a href="mailto:info@swifty.cz">info@podlahy-swifty.cz</a>
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </div>
                     <div class="mt-4">
-                        <v-row>
-                            <v-col cols="12" md="6"">
-                                <h4 class=" text-subtitle-1 font-weight-bold">Sledujte nás</h4>
-                                <div class="d-flex align-center justify-start">
-                                    <v-btn icon size="small" variant="flat" href="https://www.facebook.com"
-                                        target="_blank" rel="noopener">
-                                        <v-icon>mdi-facebook</v-icon>
-                                    </v-btn>
-                                    <v-btn icon size="small" variant="flat" href="https://www.instagram.com"
-                                        target="_blank" rel="noopener">
-                                        <v-icon>mdi-instagram</v-icon>
-                                    </v-btn>
-                                    <v-btn icon size="small" variant="flat" href="https://www.linkedin.com"
-                                        target="_blank" rel="noopener">
-                                        <v-icon>mdi-linkedin</v-icon>
-                                    </v-btn>
-                                </div>
-                            </v-col>
-                            <v-col cols="12" md="6">
-                                <h5 class="text-subtitle-1 font-weight-bold">Certifikace</h5>
-                                <v-img src="/Bronzovy_MP_Jablotron_w150.png" alt="Bronzový partner Jablotron"
-                                    class="ml-2" width="64" />
-                            </v-col>
-                        </v-row>
+                        <h4 class="text-subtitle-1 font-weight-bold">Sledujte nás</h4>
+                        <div class="d-flex align-center justify-start ga-2">
+                            <v-btn icon size="small" variant="flat" href="https://www.facebook.com/swifty"
+                                target="_blank" rel="noopener">
+                                <v-icon>mdi-facebook</v-icon>
+                            </v-btn>
+                            <v-btn icon size="small" variant="flat" href="https://www.instagram.com/swifty"
+                                target="_blank" rel="noopener">
+                                <v-icon>mdi-instagram</v-icon>
+                            </v-btn>
+                            <v-btn icon size="small" variant="flat" href="https://www.linkedin.com/company/swifty"
+                                target="_blank" rel="noopener">
+                                <v-icon>mdi-linkedin</v-icon>
+                            </v-btn>
+                        </div>
                     </div>
                 </v-col>
 
                 <!-- Navigation Links -->
                 <v-col cols="12" md="4">
-                    <h4 class="text-subtitle-1 font-weight-bold">Odkazy</h4>
+                    <h4 class="text-subtitle-1 font-weight-bold">Navigace</h4>
                     <v-list density="compact" bg-color="none" class="d-flex flex-column ga-2">
                         <v-list-item v-for="item in navigationItems" active-color="primary" :key="item.text"
-                            :to="item.to" link>
+                            :to="item.to" link rounded="lg">
                             <v-list-item-title class="text-body-2">{{ item.text }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
@@ -141,12 +123,12 @@
 
                 <!-- Services -->
                 <v-col cols="12" md="4">
-                    <h4>Služby</h4>
-                    <v-list bg-color="none">
+                    <h4 class="text-subtitle-1 font-weight-bold">Naše služby</h4>
+                    <v-list bg-color="none" density="compact">
                         <v-list-item v-for="service in services" :key="service?.slug ?? service?.id ?? service"
                             :to="service?.slug ? `/sluzby/${service.slug}` : '#'" link class="d-flex flex-column ga-2">
-                            <v-list-item-title class="text-body-2 pl-2">{{ service?.title ?? service
-                                }}</v-list-item-title>
+                            <v-list-item-title class="text-body-2">{{ service?.title ?? service
+                            }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-col>
@@ -156,15 +138,21 @@
 
             <v-row align="center" justify="space-between">
                 <v-col cols="auto">
-                    <v-btn variant="text" size="small" to="/privacy-policy">Zásady ochrany osobních
-                        údajů</v-btn>
+                    <v-btn variant="text" size="small" to="/gdpr">Ochrana osobních údajů</v-btn>
+                    <v-btn variant="text" size="small" to="/obchodni-podminky">Obchodní podmínky</v-btn>
                 </v-col>
 
                 <v-col cols="auto">
-                    <p>
+                    <p class="text-body-2">
+                        &copy; 2025 Podlahy <span class="text-primary">SWIFTY</span>. Všechna práva vyhrazena.
+                    </p>
+                </v-col>
+            </v-row>
+            <v-row align="center" justify="center">
+                <v-col cols="auto">
+                    <p class="text-center">
                         Web vytvořila
                         <a href="https://sociya.cz" target="_blank" rel="noopener">Sociya</a>
-                        &copy; 2025
                     </p>
                 </v-col>
             </v-row>
@@ -179,12 +167,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { useTheme } from 'vuetify'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 const props = defineProps({
     navigationItems: {
         type: Array,
         default: () => [
-            { text: 'Průběh spolupráce', to: '#prubeh-spoluprace'},
+            { text: 'Průběh spolupráce', to: '#prubeh-spoluprace' },
             { text: 'Proč my', to: '#proc-my' },
             { text: 'Naše práce', to: '#nase-prace' },
             { text: 'O nás', to: '#o-nas' }
@@ -215,19 +204,19 @@ onMounted(async () => {
     gsap.registerPlugin(ScrollTrigger)
     // Wait for DOM to be fully rendered
     await nextTick()
-    
+
     // Additional delay to ensure slot content is rendered
     setTimeout(() => {
         props.navigationItems.forEach(item => {
             // Remove the # from the selector
             const id = item.to.replace('#', '')
             const element = document.getElementById(id)
-            
+
             if (!element) {
                 console.warn(`Element not found: ${item.to}`)
                 return
             }
-            
+
             const trigger = ScrollTrigger.create({
                 trigger: element,
                 start: 'top center',
@@ -240,10 +229,10 @@ onMounted(async () => {
                 },
                 // markers: true // Uncomment for debugging
             })
-            
+
             scrollTriggers.push(trigger)
         })
-        
+
         // Set initial active section
         ScrollTrigger.refresh()
     }, 200)
@@ -251,7 +240,7 @@ onMounted(async () => {
     mql = window.matchMedia('(max-width: 959.98px)')
     isMobile.value = mql.matches
 
-    if(localStorage.getItem('theme')) {
+    if (localStorage.getItem('theme')) {
         theme.global.name.value = localStorage.getItem('theme')
     } else {
         theme.global.name.value = props.lightMode ? 'light' : 'dark'
@@ -299,8 +288,23 @@ function handleLogoClick() {
     }
 }
 
-function onNavItemClick() {
-    drawer.value = false
+function onNavItemClick(event, item) {
+  event.preventDefault()
+  drawer.value = false
+
+  const id = item.to.replace('#', '')
+  const target = document.getElementById(id)
+  if (!target) return console.warn(`No element found for ${item.to}`)
+
+  gsap.registerPlugin(ScrollToPlugin) // make sure it's registered
+
+  gsap.to(window, {
+    duration: 0.1,
+    ease: "elastic.out",
+    scrollTo: {
+      y: target.offsetTop - 200// scroll to pixel position minus header
+    }
+  })
 }
 
 const isDark = computed(() => theme.global.name.value === 'dark')
@@ -314,6 +318,7 @@ a {
     color: rgb(var(--v-theme-primary));
     text-decoration: none;
 }
+
 .menu-button {
     transition: background-color 0.3s, color 0.3s;
 }

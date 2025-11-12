@@ -224,8 +224,6 @@ onMounted(() => {
         if (touch.dy < -10) direction = "down";
         handleDirection();
     }
-
-
 });
 
 </script>

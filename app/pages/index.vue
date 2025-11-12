@@ -1,25 +1,18 @@
 <template>
-    <v-container fluid class="pa-0" id="hero">
-        <v-parallax src="/fotecky/PSO.png" max-height="100vh">
-            <v-row class="d-flex flex-row align-center justify-center h-100 pa-4">
-                <v-col>
-                    <v-card variant="text" elevation="0" rounded="0" class="text-left">
-                        <h1 class="text-h1 font-weight-bold text-primary">Podlahy Swifty</h1>
-                        <h2 class="text-h2 ">Podlaha, která vydrží. realizace, která nezastaví váš provoz.</h2>
-                    </v-card>
-                </v-col>
-                <v-col>
-                    <v-avatar size="700" style="position: absolute; bottom: -110px; right: -110px; z-index: 1;">
-                        <v-img src="/fotecky/SP.png" alt="Hero Circle"></v-img>
-                    </v-avatar>
-                </v-col>
-            </v-row>
-        </v-parallax>
+    <v-container fluid class="pa-0" id="hero" height="100vh">
+        <v-row class="d-flex flex-row align-center justify-center h-100 pa-4">
+            <v-col>
+                <v-card variant="text" elevation="0" rounded="0" class="text-left">
+                    <h1 class="text-h1 font-weight-bold text-primary">Podlahy Swifty</h1>
+                    <h2 class="text-h2 ">Podlaha, která vydrží. realizace, která nezastaví váš provoz.</h2>
+                </v-card>
+            </v-col>
+        </v-row>
     </v-container>
     <v-container fluid class="pa-0 ma-0 pt-8">
         <v-row>
             <v-col class="d-flex flex-row align-start justify-start">
-                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-4 px-16">
+                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-2 px-16 title-card">
                     <v-card-title class="text-h5 font-weight-bold">
                         <span>Průběh spolupráce</span>
                     </v-card-title>
@@ -29,34 +22,39 @@
     </v-container>
     <v-container fluid class="pa-0" id="prubeh-spoluprace">
         <v-row class="my-16">
-            <v-col cols="12" md="4" class="text-center">
-                <v-avatar size="300" class="mb-4 avatar-shadow" color="primary">
+            <v-col cols="12" md="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover" class="text-center timeline-item">
+                <v-avatar size="300"
+                    class="mb-4 avatar-shadow" color="primary">
                     <v-img src="/fotecky/LP.png" alt="Domluva"></v-img>
                 </v-avatar>
                 <div class="mt-4">
+                    <v-icon size="36" color="primary">mdi-handshake</v-icon>
                     <h3>Domluva</h3>
                     <p>Společně doladíme detaily a očekávání</p>
                 </div>
             </v-col>
-            <v-col cols="12" md="4" class="text-center">
-                <v-avatar size="300" class="mb-4 avatar-shadow" color="primary">
+            <v-col cols="12" md="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover" class="text-center timeline-item">
+                <v-avatar size="300"
+                    class="mb-4 avatar-shadow" color="primary">
                     <v-img src="/fotecky/SP2.png" alt="Provádíme"></v-img>
                 </v-avatar>
                 <div class="mt-4">
+                    <v-icon size="36" color="primary">mdi-hammer-wrench</v-icon>
                     <h3>Provedení</h3>
                     <p>Postaráme se o kvalitní realizaci podle dohody</p>
                 </div>
 
             </v-col>
-            <v-col cols="12" md="4" class="text-center">
-                <v-avatar size="300" class="mb-4 avatar-shadow" color="primary">
+            <v-col cols="12" md="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover" class="text-center timeline-item">
+                <v-avatar size="300"
+                    class="mb-4 avatar-shadow" color="primary">
                     <v-img src="/fotecky/OSHP.png" alt="Předání"></v-img>
                 </v-avatar>
                 <div class="mt-4">
+                    <v-icon size="36" color="primary">mdi-gift-outline</v-icon>
                     <h3>Předání</h3>
                     <p>Hotový výsledek odevzdáme včas a připravený k použití</p>
                 </div>
-
             </v-col>
         </v-row>
         <v-row justify="center" class="mt-6">
@@ -74,7 +72,7 @@
     <v-container fluid class="pa-0 ma-0 pt-16">
         <v-row>
             <v-col class="d-flex flex-row align-start justify-start">
-                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-4 px-16">
+                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-2 px-16 title-card">
                     <v-card-title class="text-h5 font-weight-bold">
                         <span>Proč My</span>
                     </v-card-title>
@@ -92,14 +90,15 @@
                 <v-row>
                     <v-col cols="12" sm="6" v-for="(card, index) in infoCards" :key="card.title"
                         :class="{ 'mt-16': index % 2 === 1 }">
-                        <v-card color="secondary" elevation="0" rounded="lg" class="info-card pa-4 position-relative">
-                            <v-icon color="text" size="large"
+                        <v-card color="secondary" elevation="0" rounded="lg" @mouseenter="infoCardHover"
+                            @mouseleave="infoCardUnhover" class="info-card pa-4 position-relative">
+                            <v-icon color="background" size="large"
                                 :class="index === 3 ? 'card-icon-bottom-right' : 'card-icon-top-right'">{{ card.icon
                                 }}</v-icon>
                             <v-card-title class="pa-0 mb-3">
-                                <span class="text-text">{{ card.title }}</span>
+                                <span class="text-background">{{ card.title }}</span>
                             </v-card-title>
-                            <v-card-text class="pa-0 text-blue-grey-darken-2 card-content">
+                            <v-card-text class="pa-0 text-text text-subtitle-1 card-content">
                                 {{ card.content }}
                             </v-card-text>
                         </v-card>
@@ -111,7 +110,7 @@
     <v-container fluid class="pa-0 ma-0 pt-16">
         <v-row>
             <v-col class="d-flex flex-row align-start justify-start">
-                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-4 px-16">
+                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-2 px-16 title-card">
                     <v-card-title class="text-h5 font-weight-bold">
                         <span>Naše Práce</span>
                     </v-card-title>
@@ -161,7 +160,7 @@
     <v-container fluid class="pa-0 ma-0 pt-16">
         <v-row>
             <v-col class="d-flex flex-row align-start justify-start">
-                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-4 px-16">
+                <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-2 px-16 title-card">
                     <v-card-title class="text-h5 font-weight-bold">
                         <span>O-Nás</span>
                     </v-card-title>
@@ -200,95 +199,141 @@
     </v-container>
 
 </template>
+<script setup>
+import { ref, onMounted } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-<script>
-export default {
-    data() {
-        return {
-            infoCards: [
-                { title: 'BEZ OMEZENÍ', icon: 'mdi-cancel', content: 'Pracujeme, zatímco vy fungujete dál.\nMontáž plánujeme tak, aby váš provoz nemusel stát.' },
-                { title: 'RYCHLOST', icon: 'mdi-lightning-bolt', content: 'Dodržujeme termíny, ne výmluvy.\nPodlahy realizujeme efektivně a bez zbytečných průtahů.' },
-                { title: 'KVALITA', icon: 'mdi-wall', content: 'Každý detail má své místo.\nPoužíváme prověřené materiály a dbáme na precizní zpracování.' },
-                { title: 'SPOLUPRÁCE', icon: 'mdi-hand-heart', content: 'Záleží nám na tom, abyste byli spokojení.\nNasloucháme, radíme a hledáme nejlepší řešení společně s vámi.' },
-            ],
-            projects: [
-                {
-                    id: 1,
-                    title: 'Moderní kancelář',
-                    description: 'Elegantní laminátové podlahy v korporátním prostředí s vysokou odolností proti opotřebení.',
-                    image: '/fotecky/LP.png',
-                    type: 'Laminát'
-                },
-                {
-                    id: 2,
-                    title: 'Rodinný dům',
-                    description: 'Luxusní vinylové podlahy s dekorem dřeva pro celý rodinný dům včetně koupelen.',
-                    image: '/fotecky/SP2.png',
-                    type: 'Vinyl'
-                },
-                {
-                    id: 3,
-                    title: 'Obchodní prostor',
-                    description: 'Odolné podlahové řešení pro obchod s vysokou frekvencí návštěvníků.',
-                    image: '/fotecky/OSHP.png',
-                    type: 'Epoxid'
-                },
-                {
-                    id: 1,
-                    title: 'Moderní kancelář',
-                    description: 'Elegantní laminátové podlahy v korporátním prostředí s vysokou odolností proti opotřebení.',
-                    image: '/fotecky/LP.png',
-                    type: 'Laminát'
-                },
-                {
-                    id: 2,
-                    title: 'Rodinný dům',
-                    description: 'Luxusní vinylové podlahy s dekorem dřeva pro celý rodinný dům včetně koupelen.',
-                    image: '/fotecky/SP2.png',
-                    type: 'Vinyl'
-                },
-                {
-                    id: 3,
-                    title: 'Obchodní prostor',
-                    description: 'Odolné podlahové řešení pro obchod s vysokou frekvencí návštěvníků.',
-                    image: '/fotecky/OSHP.png',
-                    type: 'Epoxid'
-                }
-            ],
-            additionalImages: [
-                {
-                    src: '/fotecky/SP2.png',
-                    alt: 'Additional reference project 1'
-                },
-                {
-                    src: '/fotecky/LP.png',
-                    alt: 'Additional reference project 2'
-                }
-            ]
-        };
+gsap.registerPlugin(ScrollTrigger);
+
+let projects = [
+    {
+        id: 1,
+        title: 'Epoxidová Podlaha v Továrně',
+        description: 'Realizace odolné epoxidové podlahy v průmyslové továrně pro zvýšení trvanlivosti a snadné údržby.',
+        image: '/fotecky/EP1.png',
     },
+    {
+        id: 2,
+        title: 'Polyuretanová Podlaha v Skladě',
+        description: 'Instalace hladké polyuretanové podlahy ve skladu pro zlepšení bezpečnosti a efektivity práce.',
+        image: '/fotecky/PP1.png',
+    },
+    {
+        id: 3,
+        title: 'Oprava Podlahy v Obchodním Centru',
+        description: 'Rychlá a efektivní oprava poškozené podlahe v rušném obchodním centru s minimálním narušením provozu.',
+        image: '/fotecky/OP1.png',
+    },
+    {
+        id: 4,
+        title: 'Nová Podlaha v Výrobní Hali',
+        description: 'Kompletní pokládka nové podlahy v moderní výrobní hale s důrazem na kvalitu a trvanlivost.',
+        image: '/fotecky/NP1.png',
+    },
+];
+let infoCards = [
+    { title: 'BEZ OMEZENÍ', icon: 'mdi-cancel', content: 'Pracujeme, zatímco vy fungujete dál.\nMontáž plánujeme tak, aby váš provoz nemusel stát.' },
+    { title: 'RYCHLOST', icon: 'mdi-lightning-bolt', content: 'Dodržujeme termíny, ne výmluvy.\nPodlahy realizujeme efektivně a bez zbytečných průtahů.' },
+    { title: 'KVALITA', icon: 'mdi-wall', content: 'Každý detail má své místo.\nPoužíváme prověřené materiály a dbáme na precizní zpracování.' },
+    { title: 'SPOLUPRÁCE', icon: 'mdi-hand-heart', content: 'Záleží nám na tom, abyste byli spokojení.\nNasloucháme, radíme a hledáme nejlepší řešení společně s vámi.' },
+];
+
+const timelineItemHover = (event) => {
+    const item = event.currentTarget;
+    gsap.to(item.children, {
+        '--shadow-x': '50px',
+        scale: 1.1,
+        duration: 1,
+        ease: 'power4.out',
+    });
 };
+
+const timelineItemUnhover = (event) => {
+    const item = event.currentTarget;
+    gsap.to(item.children, {
+        '--shadow-x': '10px',
+        scale: 1,
+        duration: 1,
+        ease: 'power4.out',
+    });
+};
+
+const infoCardHover = (event) => {
+    const card = event.currentTarget;
+    gsap.to(card, {
+        scale: 1.02,
+        rotateZ: 1,
+        duration: 0.7,
+        ease: 'power4.out',
+    });
+};
+
+const infoCardUnhover = (event) => {
+    const card = event.currentTarget;
+    gsap.to(card, {
+        scale: 1,
+        rotateZ: 0,
+        duration: 0.7,
+        ease: 'power4.out',
+    });
+};
+
+// Initialize GSAP animations only on client side
+onMounted(() => {
+    gsap.utils.toArray('.title-card').forEach((card) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 80%',
+                once: true, // Play only once
+            },
+            x: -500,
+            duration: 0.5,
+            ease: 'power4.out',
+        });
+    });
+    gsap.utils.toArray('.info-card').forEach((card) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 80%',
+                once: true, // Play only once
+            },
+            y: 50,
+            opacity: 0, // Change to 0 to fade in
+            duration: 1.5,
+            ease: 'elastic.out',
+        });
+    });
+
+    gsap.utils.toArray('.timeline-item').forEach((item, index) => {
+        gsap.from(item, {
+            scrollTrigger: {
+                trigger: item,
+                start: 'top 75%',
+                once: true, // Play only once
+            },
+            y: 100,
+            opacity: 0, // Change to 0 to fade in
+            duration: 1 + index * 0.3,
+            ease: 'elastic.out',
+        });
+    });
+});
+
 </script>
 <style scoped>
-.hero-avatar {
-    position: absolute;
-    bottom: -110px;
-    right: -110px;
-    z-index: 1;
+.avatar-shadow {
+    --shadow-x: 10px;
+    --shadow-blur: 0px;
+    box-shadow: var(--shadow-x) 10px var(--shadow-blur) rgb(var(--v-theme-primary));
+    will-change: transform, box-shadow;
 }
 
-.avatar-shadow {
-    box-shadow: 10px 10px 0 rgb(var(--v-theme-primary));
-}
 
 .info-card {
     box-shadow: 10px 10px 0 rgb(var(--v-theme-primary)) !important;
-    transition: transform 0.2s ease;
-}
-
-.info-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 12px 12px 0 rgb(var(--v-theme-primary)) !important;
 }
 
 .card-icon-top-right {
