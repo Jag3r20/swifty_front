@@ -69,7 +69,7 @@
         přidat id podle titlu
         předělat co nabízíme na carousel
     -->
-    <v-container fluid class="pa-0 ma-0 pt-16">
+    <v-container fluid class="pa-0 ma-0 pt-16" >
         <v-row>
             <v-col class="d-flex flex-row align-start justify-start">
                 <v-card variant="flat" color="primary" elevation="0" rounded="0" class="py-2 px-16 title-card">
@@ -80,7 +80,7 @@
             </v-col>
         </v-row>
     </v-container>
-    <v-container fluid class="py-16 px-16" id="proc-my">
+    <v-container fluid class="px-16 pb-16" id="proc-my">
         <v-row class="align-center">
             <v-col cols="12" md="6" class="d-flex flex-column justify-center">
                 <h4 class="text-primary text-h3 mb-2">PROČ SWIFTY</h4>
@@ -88,8 +88,8 @@
             </v-col>
             <v-col cols="12" md="6">
                 <v-row>
-                    <v-col cols="12" sm="6" v-for="(card, index) in infoCards" :key="card.title"
-                        :class="{ 'mt-16': index % 2 === 1 }">
+                    <v-col cols="12" sm="6" v-for="(card, index) in infoCards" :key="card.title" 
+                        :class="index % 2 === 1 ? 'py-3 mt-sm-8' : 'py-3'">
                         <v-card color="secondary" elevation="0" rounded="lg" @mouseenter="infoCardHover"
                             @mouseleave="infoCardUnhover" class="info-card pa-4 position-relative">
                             <v-icon color="background" size="large"
@@ -118,7 +118,7 @@
             </v-col>
         </v-row>
     </v-container>
-    <v-container fluid class="pa-0">
+    <v-container fluid class="pa-0" id="nase-prace">
         <v-row class="mb-8">
             <v-col cols="12" class="text-center">
                 <h2 class="text-h2 font-weight-bold text-on-surface">Co nabízíme</h2>
@@ -127,32 +127,37 @@
         </v-row>
         <v-row class="px-4">
             <v-col cols="12">
-                <v-carousel class="flex-shrink-0 project-item">
-                    <v-card v-for="project in projects" :key="project.id" elevation="4" rounded="lg"
-                        class="project-card">
-                        <v-img :src="project.image" :alt="project.title" height="300" cover class="project-image">
-                            <template v-slot:placeholder>
-                                <div class="d-flex align-center justify-center fill-height">
-                                    <v-progress-circular color="primary" indeterminate></v-progress-circular>
-                                </div>
-                            </template>
-                            <div class="project-overlay">
-                                <div class="project-overlay-content pa-6">
-                                    <h3 class="text-h5 font-weight-bold text-white mb-3">
-                                        {{ project.title }}
-                                    </h3>
-                                    <p class="text-white project-description">
-                                        {{ project.description }}
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="position-absolute bottom-0 left-0 pa-4 project-title-default">
-                                <h3 class="text-h5 font-weight-bold text-white project-title">
-                                    {{ project.title }}
-                                </h3>
-                            </div>
-                        </v-img>
-                    </v-card>
+                <v-carousel hide-delimiters show-arrows="hover" cycle height="350" class="projects-carousel">
+                    <v-carousel-item v-for="(chunk, chunkIndex) in projectChunks" :key="chunkIndex">
+                        <v-row class="fill-height ma-0 justify-center align-center">
+                            <v-col v-for="project in chunk" :key="project.id" cols="12" sm="4" class="d-flex justify-center">
+                                <v-card elevation="4" rounded="lg" class="project-card" max-width="360">
+                                    <v-img :src="project.image" :alt="project.title" height="300" cover class="project-image">
+                                        <template v-slot:placeholder>
+                                            <div class="d-flex align-center justify-center fill-height">
+                                                <v-progress-circular color="primary" indeterminate></v-progress-circular>
+                                            </div>
+                                        </template>
+                                        <div class="project-overlay">
+                                            <div class="project-overlay-content pa-6">
+                                                <h3 class="text-h5 font-weight-bold text-white mb-3">
+                                                    {{ project.title }}
+                                                </h3>
+                                                <p class="text-white project-description">
+                                                    {{ project.description }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="position-absolute bottom-0 left-0 pa-4 project-title-default">
+                                            <h3 class="text-h5 font-weight-bold text-white project-title">
+                                                {{ project.title }}
+                                            </h3>
+                                        </div>
+                                    </v-img>
+                                </v-card>
+                            </v-col>
+                        </v-row>
+                    </v-carousel-item>
                 </v-carousel>
             </v-col>
         </v-row>
@@ -168,7 +173,7 @@
             </v-col>
         </v-row>
     </v-container>
-    <v-container class="py-16">
+    <v-container class="py-16" id="o-nas">
         <v-row class="mb-12">
             <v-col cols="12" class="text-center">
                 <h2 class="text-h1 font-weight-bold mb-6 text-on-surface">Tohle jsme my</h2>
@@ -200,7 +205,7 @@
 
 </template>
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -232,6 +237,17 @@ let projects = [
         image: '/fotecky/NP1.png',
     },
 ];
+
+// Chunk projects into groups of 3 for carousel
+const projectChunks = computed(() => {
+    const chunkSize = 3;
+    const chunks = [];
+    for (let i = 0; i < projects.length; i += chunkSize) {
+        chunks.push(projects.slice(i, i + chunkSize));
+    }
+    return chunks;
+});
+
 let infoCards = [
     { title: 'BEZ OMEZENÍ', icon: 'mdi-cancel', content: 'Pracujeme, zatímco vy fungujete dál.\nMontáž plánujeme tak, aby váš provoz nemusel stát.' },
     { title: 'RYCHLOST', icon: 'mdi-lightning-bolt', content: 'Dodržujeme termíny, ne výmluvy.\nPodlahy realizujeme efektivně a bez zbytečných průtahů.' },
