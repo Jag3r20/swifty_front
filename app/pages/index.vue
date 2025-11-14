@@ -309,10 +309,8 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+const { $gsap } = useNuxtApp();
 
 const projects = ref([
     {
@@ -421,7 +419,7 @@ const infoCards = ref([
 
 const timelineItemHover = (event) => {
     const item = event.currentTarget;
-    gsap.to(item.children, {
+    $gsap.to(item.children, {
         '--shadow-x': '35px',
         scale: 1.1,
         duration: 1,
@@ -431,7 +429,7 @@ const timelineItemHover = (event) => {
 
 const timelineItemUnhover = (event) => {
     const item = event.currentTarget;
-    gsap.to(item.children, {
+    $gsap.to(item.children, {
         '--shadow-x': '10px',
         scale: 1,
         duration: 1,
@@ -441,7 +439,7 @@ const timelineItemUnhover = (event) => {
 
 const infoCardHover = (event) => {
     const card = event.currentTarget;
-    gsap.to(card, {
+    $gsap.to(card, {
         scale: 1.02,
         rotateZ: 1,
         duration: 0.7,
@@ -451,7 +449,7 @@ const infoCardHover = (event) => {
 
 const infoCardUnhover = (event) => {
     const card = event.currentTarget;
-    gsap.to(card, {
+    $gsap.to(card, {
         scale: 1,
         rotateZ: 0,
         duration: 0.7,
@@ -475,28 +473,28 @@ onMounted(() => {
     updateCardsToShow();
     window.addEventListener('resize', updateCardsToShow);
 
-    gsap.from('#hero h1', {
+    $gsap.from('#hero h1', {
         x: -500,
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.from('#hero h2', {
+    $gsap.from('#hero h2', {
         x: -500,
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.from('#hero .hero-button', {
+    $gsap.from('#hero .hero-button', {
         y: 50,
         opacity: 0,
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.from('#hero .hero-image-container', {
+    $gsap.from('#hero .hero-image-container', {
         x: 500,
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.from('.about-us-title-1', {
+    $gsap.from('.about-us-title-1', {
         scrollTrigger: {
             trigger: '.about-us-title-1',
             start: 'top 80%',
@@ -506,7 +504,7 @@ onMounted(() => {
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.from('.about-us-title-2', {
+    $gsap.from('.about-us-title-2', {
         scrollTrigger: {
             trigger: '.about-us-title-2',
             start: 'top 80%',
@@ -516,7 +514,7 @@ onMounted(() => {
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.from('.about-us-text-1', {
+    $gsap.from('.about-us-text-1', {
         scrollTrigger: {
             trigger: '.about-us-title-1',
             start: 'top 80%',
@@ -526,7 +524,7 @@ onMounted(() => {
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.from('.about-us-text-2', {
+    $gsap.from('.about-us-text-2', {
         scrollTrigger: {
             trigger: '.about-us-title-2',
             start: 'top 80%',
@@ -536,8 +534,8 @@ onMounted(() => {
         duration: 1.5,
         ease: 'power4.out',
     });
-    gsap.utils.toArray('.title-card').forEach((card) => {
-        gsap.from(card, {
+    $gsap.utils.toArray('.title-card').forEach((card) => {
+        $gsap.from(card, {
             scrollTrigger: {
                 trigger: card,
                 start: 'top 80%',
@@ -549,8 +547,8 @@ onMounted(() => {
         });
     });
 
-    gsap.utils.toArray('.info-card').forEach((card) => {
-        gsap.from(card, {
+    $gsap.utils.toArray('.info-card').forEach((card) => {
+        $gsap.from(card, {
             scrollTrigger: {
                 trigger: card,
                 start: 'top 80%',
@@ -563,8 +561,8 @@ onMounted(() => {
         });
     });
 
-    gsap.utils.toArray('.timeline-item').forEach((item, index) => {
-        gsap.from(item, {
+    $gsap.utils.toArray('.timeline-item').forEach((item, index) => {
+        $gsap.from(item, {
             scrollTrigger: {
                 trigger: item,
                 start: 'top 75%',

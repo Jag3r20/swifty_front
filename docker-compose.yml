@@ -3,6 +3,7 @@ services:
     build:
       context: .
       target: dev
+    image: podlahyswifty-frontend-web-dev:${VERSION:-latest}
     ports:
       - "3000:3000"
     volumes:
@@ -20,6 +21,7 @@ services:
     build:
       context: .
       target: runner
+    image: podlahyswifty-frontend-web-prod:${VERSION:-latest}
     ports:
       - "3000:3000"
     environment:
