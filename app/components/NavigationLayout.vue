@@ -124,10 +124,10 @@
                 <!-- Services -->
                 <v-col cols="12" md="4">
                     <h4 class="text-subtitle-1 font-weight-bold">Naše služby</h4>
-                    <v-list bg-color="none" density="compact">
+                    <v-list bg-color="none" density="compact" class="d-flex flex-column ga-2">
                         <v-list-item v-for="service in services" :key="service?.slug ?? service?.id ?? service"
-                            :to="service?.slug ? `/sluzby/${service.slug}` : '#'" link class="d-flex flex-column ga-2">
-                            <v-list-item-title class="text-body-2">{{ service?.title ?? service
+                            @click="(e) => onNavItemClick(e, service)" link active-color="primary" rounded="lg">
+                            <v-list-item-title class="text-body-2 text-primary">{{ service?.title ?? service
                             }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
@@ -198,6 +198,37 @@ const isMobile = ref(false)
 let mql = null
 let mqListener = null
 let scrollTriggers = [] // Store ScrollTrigger instances for cleanup
+
+const services = ref([
+    {
+        id: 1,
+        title: 'Epoxidová Podlaha v Továrně',
+        description: 'Realizace odolné epoxidové podlahy v průmyslové továrně pro zvýšení trvanlivosti a snadné údržby.',
+        image: '/fotecky/LP.png',
+        to: "#nase-prace"
+    },
+    {
+        id: 2,
+        title: 'Polyuretanová Podlaha v Skladě',
+        description: 'Instalace hladké polyuretanové podlahy ve skladu pro zlepšení bezpečnosti a efektivity práce.',
+        image: '/fotecky/PSO.png',
+        to: "#nase-prace"
+    },
+    {
+        id: 3,
+        title: 'Oprava Podlahy v Obchodním Centru',
+        description: 'Rychlá a efektivní oprava poškozené podlahe v rušném obchodním centru s minimálním narušením provozu.',
+        image: '/fotecky/SP.png',
+        to: "#nase-prace"
+    },
+    {
+        id: 4,
+        title: 'Nová Podlaha v Výrobní Hali',
+        description: 'Kompletní pokládka nové podlahy v moderní výrobní hale s důrazem na kvalitu a trvanlivost.',
+        image: '/fotecky/SP2.png',
+        to: "#nase-prace"
+    },
+]);
 
 // detect mobile only on client
 onMounted(async () => {

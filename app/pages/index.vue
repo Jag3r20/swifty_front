@@ -1,11 +1,20 @@
 <template>
-    <v-container fluid class="pa-0" id="hero" height="100vh">
-        <v-row class="d-flex flex-row align-center justify-center h-100 pa-4">
-            <v-col>
-                <v-card variant="text" elevation="0" rounded="0" class="text-left">
-                    <h1 class="text-h1 font-weight-bold text-primary">Podlahy Swifty</h1>
-                    <h2 class="text-h2 ">Podlaha, která vydrží. realizace, která nezastaví váš provoz.</h2>
-                </v-card>
+    <v-container fluid class="pa-0 hero-container" id="hero">
+        <v-row class="d-flex flex-row align-center justify-space-between pa-8" style="min-height: 100vh;">
+            <v-col cols="12" md="6" class="d-flex flex-column justify-center">
+                <h1 class="text-h1 font-weight-medium mb-4">Podlahy<br><span class="text-primary">Swifty</span></h1>
+                <h2 class="text-h4 text-on-surface mb-6">Podlaha, která <span class="text-primary">vydrží</span>.
+                    realizace, která <span class="text-primary">nezastaví</span> váš provoz.</h2>
+                <div class="mt-4 hero-button">
+                    <v-btn color="primary" variant="outlined" size="large" href="#nase-prace">
+                        Naše Práce
+                    </v-btn>
+                </div>
+            </v-col>
+            <v-col cols="12" md="6" class="d-flex justify-center align-center">
+                <div class="hero-image-container">
+                    <v-img src="/fotecky/LP.png" alt="Hero Image" cover class="hero-image"></v-img>
+                </div>
             </v-col>
         </v-row>
     </v-container>
@@ -21,8 +30,8 @@
         </v-row>
     </v-container>
     <v-container fluid class="pa-0" id="prubeh-spoluprace">
-        <v-row class="my-16">
-            <v-col cols="12" md="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover"
+        <v-row class="my-16 d-flex align-center justify-center" dense>
+            <v-col cols="12" md="6" lg="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover"
                 class="text-center timeline-item">
                 <v-avatar size="300" class="mb-4 avatar-shadow" color="primary">
                     <v-img src="/fotecky/LP.png" alt="Domluva"></v-img>
@@ -33,7 +42,7 @@
                     <p>Společně doladíme detaily a očekávání</p>
                 </div>
             </v-col>
-            <v-col cols="12" md="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover"
+            <v-col cols="12" md="6" lg="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover"
                 class="text-center timeline-item">
                 <v-avatar size="300" class="mb-4 avatar-shadow" color="primary">
                     <v-img src="/fotecky/SP2.png" alt="Provádíme"></v-img>
@@ -45,8 +54,8 @@
                 </div>
 
             </v-col>
-            <v-col cols="12" md="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover"
-                class="text-center timeline-item">
+            <v-col cols="12" md="6" lg="4" @mouseenter="timelineItemHover" @mouseleave="timelineItemUnhover"
+                class="text-center timeline-item mt-2">
                 <v-avatar size="300" class="mb-4 avatar-shadow" color="primary">
                     <v-img src="/fotecky/OSHP.png" alt="Předání"></v-img>
                 </v-avatar>
@@ -87,9 +96,8 @@
                         :class="index % 2 === 1 ? 'py-3 mt-sm-8' : 'py-3'">
                         <v-card color="secondary" elevation="0" rounded="lg" @mouseenter="infoCardHover"
                             @mouseleave="infoCardUnhover" class="info-card pa-4 position-relative">
-                            <v-icon color="background" size="large"
-                                :class="index === 3 ? 'card-icon-bottom-right' : 'card-icon-top-right'">{{ card.icon
-                                }}</v-icon>
+                            <v-icon color="background" size="large" class="card-icon-top-right">{{ card.icon
+                            }}</v-icon>
                             <v-card-title class="pa-0 mb-3">
                                 <span class="text-background">{{ card.title }}</span>
                             </v-card-title>
@@ -129,10 +137,9 @@
             <v-col cols="auto" style="max-width: calc(100vw - 200px);">
                 <div class="projects-slider" ref="sliderRef">
                     <div class="slider-track" :style="sliderStyle">
-                        <v-card v-for="(project, index) in extendedProjects" :key="`${project.id}-${index}`" elevation="4" rounded="lg"
-                            class="project-card">
-                            <v-img :src="project.image" :alt="project.title" height="300" cover
-                                class="project-image">
+                        <v-card v-for="(project, index) in extendedProjects" :key="`${project.id}-${index}`"
+                            elevation="4" rounded="lg" class="project-card">
+                            <v-img :src="project.image" :alt="project.title" height="300" cover class="project-image">
                                 <template v-slot:placeholder>
                                     <div class="d-flex align-center justify-center fill-height">
                                         <v-progress-circular color="primary" indeterminate></v-progress-circular>
@@ -176,32 +183,124 @@
             </v-col>
         </v-row>
     </v-container>
-    <v-container class="py-16" id="o-nas">
-        <v-row class="mb-12">
-            <v-col cols="12" class="text-center">
-                <h2 class="text-h1 font-weight-bold mb-6 text-on-surface">Tohle jsme my</h2>
-                <p class="text-h6 mx-auto about-text text-on-surface">
-                    Za každou podlahou, kterou děláme, stojí lidé, kteří svou práci berou vážně. máme rádi, když
-                    všechno
-                    běží hladce - bez zdržení, bez stresu, bez omezení. Věříme, žekvalitní výsledek vzniká tehdy,
-                    když
-                    si rozumíme s vámi i mezi sebou. Proto stavíme na otevřené komunikaci a poctivé práci od začátku
-                    až
-                    do předání.
+    <v-container fluid id="o-nas">
+        <!-- First Part: Large image with overlapping smaller image and text -->
+        <v-row class="mt-6 mb-16 align-center justify-center">
+            <v-col cols="12" md="5" class="position-relative">
+                <div class="large-image-wrapper">
+                    <v-img src="/fotecky/LP.png" alt="Main about image" cover height="600" rounded="xl"></v-img>
+                    <div class="small-image-overlay">
+                        <v-img src="/fotecky/SP2.png" alt="Overlay image" cover height="300" rounded="xl"
+                            class="white-outline"></v-img>
+                    </div>
+                </div>
+            </v-col>
+            <v-spacer></v-spacer>
+            <v-col cols="12" md="6">
+                <h3 class="text-h2 font-weight-bold text-on-surface mb-6 about-us-title-1">TOHLE JSME MY</h3>
+                <p class="text-h6 text-on-surface mb-8 about-us-text-1">
+                    Za každou podlahou, kterou děláme, stojí lidé, kteří svou práci berou vážně. Máme rádi, když všechno
+                    běží hladce — <span class="text-primary">bez zdržení, bez stresu, bez omezení</span>. Věříme, že
+                    kvalitní výsledek vzniká tehdy, když si rozumíme s vámi i mezi sebou. Proto stavíme na otevřené
+                    komunikaci a poctivé práci od začátku až do předání.
                 </p>
+                <v-list class="bg-transparent pa-0">
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Individuální přístup ke každému
+                            projektu</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Důraz na kvalitu materiálů i
+                            zpracování</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Realizace bez zbytečných
+                            prostojů</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Férová komunikace a dodržení domluvených
+                            termínů</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Spokojenost zákazníka na prvním
+                            místě</v-list-item-title>
+                    </v-list-item>
+                </v-list>
             </v-col>
         </v-row>
-        <v-row class="justify-center">
-            <v-col cols="12" md="5" v-for="(image, index) in additionalImages" :key="index" class="mb-6">
-                <v-card elevation="4" rounded="lg">
-                    <v-img :src="image.src" :alt="image.alt" height="300" cover>
-                        <template v-slot:placeholder>
-                            <div class="d-flex align-center justify-center fill-height">
-                                <v-progress-circular color="primary" indeterminate></v-progress-circular>
-                            </div>
+        <v-row class="mt-6 mb-16 align-center justify-center">
+            <v-col cols="12" md="6">
+                <h3 class="text-h2 font-weight-bold text-on-surface mb-6 about-us-title-2">PROČ SI VYBRAT NÁS</h3>
+                <p class="text-h6 text-on-surface mb-8 about-us-text-2">
+                    Věříme, že dobrá práce začíná poctivým přístupem. Nejde jen o samotnou podlahu, ale o celý proces –
+                    od
+                    prvního kontaktu až po poslední detail. Každý projekt bereme osobně, protože víme, že i malá zakázka
+                    může mít velký dopad. S námi získáte jistotu, že všechno proběhne <span class="text-primary">včas,
+                        čistě
+                        a bez zbytečných starostí</span>.
+                </p>
+                <v-list class="bg-transparent pa-0">
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
                         </template>
-                    </v-img>
-                </v-card>
+                        <v-list-item-title class="text-body-1 text-on-surface">Individuální přístup ke každému
+                            projektu</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Důraz na kvalitu materiálů i
+                            zpracování</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Realizace bez zbytečných
+                            prostojů</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0 mb-2">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Férová komunikace a dodržení domluvených
+                            termínů</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item class="pa-0">
+                        <template v-slot:prepend>
+                            <v-icon color="primary" size="small">mdi-check-circle</v-icon>
+                        </template>
+                        <v-list-item-title class="text-body-1 text-on-surface">Spokojenost zákazníka na prvním
+                            místě</v-list-item-title>
+                    </v-list-item>
+                </v-list>
+            </v-col>
+            <v-spacer></v-spacer>
+            <v-col cols="12" md="5" class="position-relative">
+                <div class="large-image-wrapper">
+                    <v-img src="/fotecky/SP2.png" alt="Main about image" cover height="600" rounded="xl"></v-img>
+                    <div class="small-image-overlay-left">
+                        <v-img src="/fotecky/LP.png" alt="Overlay image" cover height="300" rounded="xl"
+                            class="white-outline"></v-img>
+                    </div>
+                </div>
             </v-col>
         </v-row>
     </v-container>
@@ -271,16 +370,16 @@ const sliderStyle = computed(() => {
 
 const nextProject = () => {
     if (isTransitioning.value) return;
-    
+
     currentIndex.value++;
-    
+
     // Check if we need to loop back
     if (currentIndex.value >= projects.value.length) {
         // Wait for animation to complete, then reset
         setTimeout(() => {
             isTransitioning.value = true;
             currentIndex.value = 0;
-            
+
             // Re-enable transition on next frame
             requestAnimationFrame(() => {
                 setTimeout(() => {
@@ -293,16 +392,16 @@ const nextProject = () => {
 
 const previousProject = () => {
     if (isTransitioning.value) return;
-    
+
     currentIndex.value--;
-    
+
     // Check if we need to loop forward
     if (currentIndex.value < 0) {
         // Wait for animation to complete, then reset
         setTimeout(() => {
             isTransitioning.value = true;
             currentIndex.value = projects.value.length - 1;
-            
+
             // Re-enable transition on next frame
             requestAnimationFrame(() => {
                 setTimeout(() => {
@@ -323,7 +422,7 @@ const infoCards = ref([
 const timelineItemHover = (event) => {
     const item = event.currentTarget;
     gsap.to(item.children, {
-        '--shadow-x': '50px',
+        '--shadow-x': '35px',
         scale: 1.1,
         duration: 1,
         ease: 'power4.out',
@@ -376,6 +475,67 @@ onMounted(() => {
     updateCardsToShow();
     window.addEventListener('resize', updateCardsToShow);
 
+    gsap.from('#hero h1', {
+        x: -500,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
+    gsap.from('#hero h2', {
+        x: -500,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
+    gsap.from('#hero .hero-button', {
+        y: 50,
+        opacity: 0,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
+    gsap.from('#hero .hero-image-container', {
+        x: 500,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
+    gsap.from('.about-us-title-1', {
+        scrollTrigger: {
+            trigger: '.about-us-title-1',
+            start: 'top 80%',
+            once: true,
+        },
+        x: 1000,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
+    gsap.from('.about-us-title-2', {
+        scrollTrigger: {
+            trigger: '.about-us-title-2',
+            start: 'top 80%',
+            once: true,
+        },
+        x: -1000,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
+    gsap.from('.about-us-text-1', {
+        scrollTrigger: {
+            trigger: '.about-us-title-1',
+            start: 'top 80%',
+            once: true,
+        },
+        x: 1000,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
+    gsap.from('.about-us-text-2', {
+        scrollTrigger: {
+            trigger: '.about-us-title-2',
+            start: 'top 80%',
+            once: true,
+        },
+        x: -1000,
+        duration: 1.5,
+        ease: 'power4.out',
+    });
     gsap.utils.toArray('.title-card').forEach((card) => {
         gsap.from(card, {
             scrollTrigger: {
@@ -421,6 +581,18 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.hero-image-container {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+}
+
+.hero-image {
+    border-radius: 200px 200px 0 0;
+    overflow: hidden;
+    aspect-ratio: 2/3;
+}
+
 .avatar-shadow {
     --shadow-x: 10px;
     --shadow-blur: 0px;
@@ -508,5 +680,78 @@ onMounted(() => {
 .about-text {
     max-width: 800px;
     line-height: 1.6;
+}
+
+.about-card {
+    overflow: hidden;
+}
+
+.about-title-default {
+    transition: opacity 0.3s ease;
+}
+
+.about-card:hover .about-title-default {
+    opacity: 0;
+}
+
+.about-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(var(--v-theme-primary), 0.9) 0%, rgba(var(--v-theme-primary), 0.7) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-card:hover .about-overlay {
+    opacity: 1;
+}
+
+.about-overlay-content {
+    text-align: center;
+}
+
+.large-image-wrapper {
+    position: relative;
+}
+
+.small-image-overlay {
+    position: absolute;
+    top: 50%;
+    right: -50px;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 60%;
+}
+
+.small-image-overlay-left {
+    position: absolute;
+    top: 50%;
+    left: -50px;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 60%;
+}
+
+.white-outline {
+    border: 20px solid rgb(var(--v-theme-background));
+    border-radius: 24px;
+}
+
+@media (max-width: 960px) {
+    .small-image-overlay {
+        right: -30px;
+        width: 50%;
+    }
+
+    .small-image-overlay-left {
+        left: -30px;
+        width: 50%;
+    }
 }
 </style>
