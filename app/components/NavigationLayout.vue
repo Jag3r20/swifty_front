@@ -27,10 +27,11 @@
     </v-navigation-drawer>
 
     <!-- APP BAR -->
-    <v-app-bar app color="background" elevation="2" class="d-flex align-center justify-center px-6 py-3"
-        aria-label="main navigation">
+    <v-app-bar app color="background" elevation="2" class="px-6 py-3" aria-label="main navigation">
         <!-- Logo -->
-        <v-img src="/js_logo_web.png" alt="JarasServis" max-width="120" contain class="cursor-pointer"
+        <v-img v-if="!isMobile" :src="isDark ? `/logo_dark_mode.png` : `/logo_light_mode.png`" alt="JarasServis" contain
+            class="cursor-pointer" @click="handleLogoClick" />
+        <v-img v-else src="/logo_ikona.png" alt="JarasServis" class="cursor-pointer pa-0 ma-0" max-width="120"
             @click="handleLogoClick" />
 
         <v-spacer>
@@ -38,8 +39,8 @@
 
         <!-- Desktop navigation -->
         <div v-if="!isMobile" class="d-flex align-center">
-            <v-btn v-for="item in navigationItems" :key="item.text" variant="flat"
-                class="mx-2 menu-button" @click="(e) => onNavItemClick(e, item)" :color="isActive(item) ? `primary` : `text`">
+            <v-btn v-for="item in navigationItems" :key="item.text" variant="flat" class="mx-2 menu-button"
+                @click="(e) => onNavItemClick(e, item)" :color="isActive(item) ? `primary` : `text`">
                 {{ item.text }}
             </v-btn>
             <v-btn @click="toggleTheme" variant="text" color="primary" icon>
@@ -66,8 +67,10 @@
                 <!-- Brand & Description -->
                 <v-col cols="12" md="4">
                     <div>
-                        <v-img src="/logo.png" alt="Podlahy SWIFTY logo" width="180" class="mb-4" />
-                        <h2 class="text-h6 mb-2 font-weight-bold">Podlahy <span class="text-primary">SWIFTY</span></h2>
+                        <v-img v-if="!isMobile" src="/logo_dark_mode.png"
+                            alt="Podlahy Swifty" contain max-width="250" class="cursor-pointer mb-2" @click="handleLogoClick" />
+                        <v-img v-else src="/logo_ikona.png" alt="Podlahy Swifty" class="cursor-pointer pa-0 ma-0"
+                            max-width="120" @click="handleLogoClick" />
                         <p class="text-body-2">
                             Profesionální pokládka průmyslových podlah s důrazem na rychlost,
                             kvalitu a spolehlivost. Specializujeme se na epoxidové, polyuretanové
@@ -115,7 +118,7 @@
                     <h4 class="text-subtitle-1 font-weight-bold">Navigace</h4>
                     <v-list density="compact" bg-color="none" class="d-flex flex-column ga-2">
                         <v-list-item v-for="item in navigationItems" active-color="primary" :key="item.text"
-                            :to="item.to" link rounded="lg">
+                            :to="item.to" link>
                             <v-list-item-title class="text-body-2">{{ item.text }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
@@ -126,9 +129,9 @@
                     <h4 class="text-subtitle-1 font-weight-bold">Naše služby</h4>
                     <v-list bg-color="none" density="compact" class="d-flex flex-column ga-2">
                         <v-list-item v-for="service in services" :key="service?.slug ?? service?.id ?? service"
-                            @click="(e) => onNavItemClick(e, service)" link active-color="primary" rounded="lg">
+                            @click="(e) => onNavItemClick(e, service)" link active-color="primary">
                             <v-list-item-title class="text-body-2 text-primary">{{ service?.title ?? service
-                            }}</v-list-item-title>
+                                }}</v-list-item-title>
                         </v-list-item>
                     </v-list>
                 </v-col>
@@ -320,22 +323,22 @@ function handleLogoClick() {
 }
 
 function onNavItemClick(event, item) {
-  event.preventDefault()
-  drawer.value = false
+    event.preventDefault()
+    drawer.value = false
 
-  const id = item.to.replace('#', '')
-  const target = document.getElementById(id)
-  if (!target) return console.warn(`No element found for ${item.to}`)
+    const id = item.to.replace('#', '')
+    const target = document.getElementById(id)
+    if (!target) return console.warn(`No element found for ${item.to}`)
 
-  gsap.registerPlugin(ScrollToPlugin) // make sure it's registered
+    gsap.registerPlugin(ScrollToPlugin) // make sure it's registered
 
-  gsap.to(window, {
-    duration: 0.1,
-    ease: "elastic.out",
-    scrollTo: {
-      y: target.offsetTop - 200// scroll to pixel position minus header
-    }
-  })
+    gsap.to(window, {
+        duration: 0.1,
+        ease: "elastic.out",
+        scrollTo: {
+            y: target.offsetTop - 200// scroll to pixel position minus header
+        }
+    })
 }
 
 const isDark = computed(() => theme.global.name.value === 'dark')

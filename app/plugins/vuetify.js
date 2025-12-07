@@ -44,11 +44,23 @@ export default defineNuxtPlugin((nuxtApp) => {
     },
     defaults: {
       VCard: {
-        rounded: 'lg',
+        rounded: 0,
         elevation: 2,
+        class: 'transition-all',
       },
       VBtn: {
-        rounded: 'lg',
+        rounded: 0,
+        class: 'font-weight-600 letter-spacing-1',
+      },
+      VTextarea: {
+        maxHeight: '200px',
+        rounded: 0,
+      },
+      VTextField: {
+        rounded: 0,
+      },
+      VTab: {
+        class: 'text-subtitle-2 font-weight-600',
       },
     },
   })

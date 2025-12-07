@@ -1,8 +1,26 @@
-/* assets/css/global.css */
+/* assets/css/global.scss */
 $body-font-family: 'Tomorrow', sans-serif;
+$primary-color: #FF7E47;
+$secondary-color: #909CC2;
+$text-color: #1C1D21;
+$bg-light: #F5F5F5;
+$surface-dark: #1C1D21;
+
+// Root variables for consistent theming
+:root {
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-smooth: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
 
 body {
   font-family: $body-font-family;
+  overflow-x: hidden;
+  letter-spacing: 0.3px;
 }
 
 .v-application {
@@ -15,4 +33,106 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Enhanced Typography */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button, .v-btn, .v-card, .v-tab {
+  transition: all var(--transition-normal) !important;
+}
+
+/* Card enhancements */
+.v-card {
+  box-shadow: var(--shadow-md) !important;
+  transition: all var(--transition-normal) !important;
+  
+  &:hover {
+    box-shadow: var(--shadow-lg) !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-light;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $primary-color;
+  border-radius: 5px;
+  
+  &:hover {
+    background: darken($primary-color, 10%);
+  }
+}
+
+/* Focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid $primary-color;
+  outline-offset: 2px;
+}
+
+/* Utility classes for enhanced design */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive text sizing */
+@media (max-width: 600px) {
+  .text-h1 {
+    font-size: 2rem !important;
+  }
+  
+  .text-h2 {
+    font-size: 1.5rem !important;
+  }
+  
+  .text-h3 {
+    font-size: 1.25rem !important;
+  }
 }

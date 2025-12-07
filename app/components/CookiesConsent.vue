@@ -11,7 +11,6 @@
     <v-card
       class="cookie-consent-card"
       elevation="8"
-      rounded="none"
     >
       <v-card-text class="pa-6">
         <div class="d-flex align-center mb-4">
