@@ -3,11 +3,15 @@
         <div class="hero-image-bg">
             <v-img src="/fotecky/LP.png" alt="Hero Image" cover class="hero-bg-image"></v-img>
         </div>
+        <div class="hero-triangle"></div>
+        <div class="hero-triangle-bottom"></div>
+        <div class="hero-triangle-third"></div>
         <v-container fluid class="pa-0 hero-content">
-            <v-row class="d-flex flex-row align-center" style="min-height: 100vh;">
-                <v-col cols="12" md="6" class="d-flex flex-column justify-center hero-text-section pa-8 pa-md-16">
-                    <div class="hero-divider"></div>
+            <v-row class="d-flex flex-row" style="height: 100vh;">
+                <v-col cols="12" md="6" class="d-flex flex-column justify-center hero-text-section pa-8 pa-md-16 mt-n16 flex-grow-1">
+                    
                     <h1 class="text-h1 font-weight-medium mb-4">Podlahy<br><span class="text-primary">Swifty</span></h1>
+                    
                     <h2 class="text-h4 text-on-surface mb-6 hero-subtitle">Podlaha, která <span
                             class="text-primary font-weight-bold">vydrží</span>.
                         realizace, která <span class="text-primary font-weight-bold">nezastaví</span> váš provoz.</h2>
@@ -245,13 +249,12 @@
                 <div class="custom-carousel-track h-100" ref="carouselTrack">
                     <div v-for="project in displayedProjects" :key="project.uniqueId" class="custom-carousel-item h-100"
                         :style="{ width: `${100 / carouselConfig.cardsToShow}%` }">
-                        <v-card class="mx-2 project-card h-100" elevation="2">
-                            <v-img :src="project.image" :alt="project.title" cover min-height="250"></v-img>
+                        <v-card class="mx-2 project-card d-flex flex-column" elevation="2">
+                            <v-img :src="project.image" :alt="project.title" cover height="200"></v-img>
                             <v-card-title class="text-h6 font-weight-bold text-on-surface">
                                 {{ project.title }}
                             </v-card-title>
-                            <v-spacer></v-spacer>
-                            <v-card-text class="text-body-2 text-on-surface">
+                            <v-card-text class="text-body-2 text-on-surface flex-grow-1">
                                 {{ project.description }}
                             </v-card-text>
                         </v-card>
@@ -278,24 +281,23 @@
         </v-row>
     </v-container>
 
-    <!-- Tady prosím doladit responzi na mobile stačí na mobilu aby se zobrazil jeden obrázek použij v-if -->
-
-    <v-container fluid id="o-nas">
+    <v-container fluid id="o-nas" class="px-4 px-md-16">
         <!-- First Part: Large image with overlapping smaller image and text -->
-        <v-row class="mt-6 mb-16 align-center justify-center">
-            <v-col cols="12" md="5" class="position-relative">
+        <v-row class="mt-6 mb-8 mb-md-16 align-center justify-center flex-column-reverse flex-md-row">
+            <v-col cols="12" md="5" class="position-relative mt-6 mt-md-0">
                 <div class="position-relative">
-                    <v-img src="/fotecky/LP.png" alt="Main about image" cover height="600"></v-img>
-                    <div class="small-image-overlay">
+                    <v-img src="/fotecky/LP.png" alt="Main about image" cover height="400" class="d-md-none"></v-img>
+                    <v-img src="/fotecky/LP.png" alt="Main about image" cover height="600" class="d-none d-md-block"></v-img>
+                    <div class="small-image-overlay d-none d-md-block">
                         <v-img src="/fotecky/SP2.png" alt="Overlay image" cover height="300"
                             class="white-outline"></v-img>
                     </div>
                 </div>
             </v-col>
-            <v-spacer></v-spacer>
+            <v-spacer class="d-none d-md-block"></v-spacer>
             <v-col cols="12" md="6">
-                <h3 class="text-h2 font-weight-bold text-on-surface mb-6 about-us-title-1">TOHLE JSME MY</h3>
-                <p class="text-h6 text-on-surface mb-8 about-us-text-1">
+                <h3 class="text-h4 text-md-h2 font-weight-bold text-on-surface mb-4 mb-md-6 about-us-title-1">TOHLE JSME MY</h3>
+                <p class="text-body-1 text-md-h6 text-on-surface mb-6 mb-md-8 about-us-text-1">
                     Za každou podlahou, kterou děláme, stojí lidé, kteří svou práci berou vážně. Máme rádi, když všechno
                     běží hladce — <span class="text-primary">bez zdržení, bez stresu, bez omezení</span>. Věříme, že
                     kvalitní výsledek vzniká tehdy, když si rozumíme s vámi i mezi sebou. Proto stavíme na otevřené
@@ -340,10 +342,10 @@
                 </v-list>
             </v-col>
         </v-row>
-        <v-row class="mt-6 mb-16 align-center justify-center">
+        <v-row class="mt-6 mb-8 mb-md-16 align-center justify-center">
             <v-col cols="12" md="6">
-                <h3 class="text-h2 font-weight-bold text-on-surface mb-6 about-us-title-2">PROČ SI VYBRAT NÁS</h3>
-                <p class="text-h6 text-on-surface mb-8 about-us-text-2">
+                <h3 class="text-h4 text-md-h2 font-weight-bold text-on-surface mb-4 mb-md-6 about-us-title-2">PROČ SI VYBRAT NÁS</h3>
+                <p class="text-body-1 text-md-h6 text-on-surface mb-6 mb-md-8 about-us-text-2">
                     Věříme, že dobrá práce začíná poctivým přístupem. Nejde jen o samotnou podlahu, ale o celý proces –
                     od
                     prvního kontaktu až po poslední detail. Každý projekt bereme osobně, protože víme, že i malá zakázka
@@ -389,11 +391,12 @@
                     </v-list-item>
                 </v-list>
             </v-col>
-            <v-spacer></v-spacer>
-            <v-col cols="12" md="5" class="position-relative">
+            <v-spacer class="d-none d-md-block"></v-spacer>
+            <v-col cols="12" md="5" class="position-relative mt-6 mt-md-0">
                 <div class="position-relative">
-                    <v-img src="/fotecky/SP2.png" alt="Main about image" cover height="600"></v-img>
-                    <div class="small-image-overlay-left">
+                    <v-img src="/fotecky/SP2.png" alt="Main about image" cover height="400" class="d-md-none"></v-img>
+                    <v-img src="/fotecky/SP2.png" alt="Main about image" cover height="600" class="d-none d-md-block"></v-img>
+                    <div class="small-image-overlay-left d-none d-md-block">
                         <v-img src="/fotecky/LP.png" alt="Overlay image" cover height="300"
                             class="white-outline"></v-img>
                     </div>
@@ -974,17 +977,48 @@ onMounted(() => {
 }
 
 .hero-text-section {
-    background: rgb(var(--v-theme-background));
+    position: relative;
+    background: transparent;
     min-height: 100vh;
 }
 
-.hero-divider {
+.hero-triangle {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: 4px;
-    background: linear-gradient(180deg, rgb(var(--v-theme-primary)) 0%, transparent 100%);
-    transform: translateX(100%);
-    pointer-events: none;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8vw solid transparent;
+    border-right: 8vw solid transparent;
+    border-top: 40vh solid rgb(var(--v-theme-background));
+    z-index: 3;
+}
+
+.hero-triangle-bottom {
+    position: absolute;
+    top: 30%;
+    left: calc(50% - 10vw);
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8vw solid transparent;
+    border-right: 8vw solid transparent;
+    border-top: 40vh solid rgb(var(--v-theme-background));
+    z-index: 3;
+}
+
+.hero-triangle-third {
+    position: absolute;
+    top: -34.2%;
+    left: calc(50% - 5vw);
+    transform: translateX(-50%)rotate(15deg);
+    width: 0;
+    height: 0;
+    border-left: 10vw solid transparent;
+    border-right: 10vw solid transparent;
+    border-bottom: 70vh solid rgb(var(--v-theme-background));
+    z-index: 3;
 }
 
 @media (max-width: 960px) {
@@ -997,7 +1031,7 @@ onMounted(() => {
         background: transparent;
     }
     
-    .hero-divider {
+    .hero-lightning {
         display: none;
     }
 }
@@ -1066,7 +1100,7 @@ onMounted(() => {
 
 /* Project Cards */
 .project-card {
-    height: 100%;
+    height: 380px;
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
