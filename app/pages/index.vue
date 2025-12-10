@@ -1,29 +1,215 @@
 <template>
-    <div class="hero-section" id="hero">
-        <div class="hero-image-bg">
-            <v-img src="/fotecky/LP.png" alt="Hero Image" cover class="hero-bg-image"></v-img>
-        </div>
-        <div class="hero-triangle"></div>
-        <div class="hero-triangle-bottom"></div>
-        <div class="hero-triangle-third"></div>
-        <v-container fluid class="pa-0 hero-content">
-            <v-row class="d-flex flex-row" style="height: 100vh;">
-                <v-col cols="12" md="6" class="d-flex flex-column justify-center hero-text-section pa-8 pa-md-16 mt-n16 flex-grow-1">
-                    
-                    <h1 class="text-h1 font-weight-medium mb-4">Podlahy<br><span class="text-primary">Swifty</span></h1>
-                    
-                    <h2 class="text-h4 text-on-surface mb-6 hero-subtitle">Podlaha, která <span
-                            class="text-primary font-weight-bold">vydrží</span>.
-                        realizace, která <span class="text-primary font-weight-bold">nezastaví</span> váš provoz.</h2>
-                    <div class="mt-4 hero-button">
-                        <v-btn color="primary" variant="outlined" size="large" href="#nase-prace" class="hero-cta-btn">
+    <section id="hero" class="hero-section position-relative overflow-hidden">
+        <!-- Desktop Layout -->
+        <v-container fluid class="hero-content-wrapper position-relative d-none d-md-block pa-0">
+            <v-row class="fill-height align-center ma-0" style="min-height: 100vh;">
+                <v-col cols="12" md="5" lg="5" class="py-12 py-md-16 px-6 px-md-12 hero-text-column">
+
+                    <!-- Main Heading -->
+                    <h1 class="hero-title text-h3 text-sm-h2 text-md-h1 font-weight-bold mb-4 mb-md-6 animate-slide-up">
+                        Podlahy<br>
+                        <span class="text-primary d-inline-block">
+                            Swifty
+                        </span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="hero-subtitle text-h6 text-md-h5 mb-6 mb-md-8 font-weight-regular animate-slide-up-delayed">
+                        Podlaha, která 
+                        <span class="text-primary font-weight-bold">vydrží</span>.<br class="d-none d-sm-block">
+                        Realizace, která 
+                        <span class="text-primary font-weight-bold">nezastaví</span> váš provoz.
+                    </p>
+
+                    <!-- Key Features -->
+                    <v-row dense class="mb-6 mb-md-10 animate-fade-in-delayed">
+                        <v-col cols="12" sm="6" class="d-flex align-center mb-2">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-clock-fast</v-icon>
+                            <span class="text-body-2 text-md-body-1">Realizace do 72h</span>
+                        </v-col>
+                        <v-col cols="12" sm="6" class="d-flex align-center mb-2">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-shield-check</v-icon>
+                            <span class="text-body-2 text-md-body-1">5 let záruka</span>
+                        </v-col>
+                        <v-col cols="12" sm="6" class="d-flex align-center">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-factory</v-icon>
+                            <span class="text-body-2 text-md-body-1">Za plného provozu</span>
+                        </v-col>
+                        <v-col cols="12" sm="6" class="d-flex align-center">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-account-check</v-icon>
+                            <span class="text-body-2 text-md-body-1">Profesionální tým</span>
+                        </v-col>
+                    </v-row>
+
+                    <!-- CTA Buttons -->
+                    <div class="d-flex flex-column flex-sm-row ga-3 ga-sm-4 animate-scale-in">
+                        <v-btn
+                            color="primary"
+                            size="x-large"
+                            variant="flat"
+                            href="#kontakt"
+                            class="text-none font-weight-bold px-8 elevation-8 mb-2"
+                            rounded="lg">
+                            <v-icon start>mdi-phone</v-icon>
+                            Začít Spolupráci
+                        </v-btn>
+                        <v-btn
+                            color="secondary"
+                            size="x-large"
+                            variant="outlined"
+                            href="#nase-prace"
+                            class="text-none font-weight-bold px-8"
+                            rounded="lg">
+                            <v-icon start>mdi-briefcase</v-icon>
                             Naše Práce
                         </v-btn>
+                    </div>
+
+                    <!-- Stats -->
+                    <v-row class="mt-8 mt-md-12 animate-fade-in-delayed">
+                        <v-col cols="4" class="text-center">
+                            <div class="text-h4 text-md-h3 font-weight-bold text-primary">72h</div>
+                            <div class="text-caption text-md-body-2 text-grey">Maximální realizace</div>
+                        </v-col>
+                        <v-col cols="4" class="text-center">
+                            <div class="text-h4 text-md-h3 font-weight-bold text-primary">0%</div>
+                            <div class="text-caption text-md-body-2 text-grey">Prostoje</div>
+                        </v-col>
+                        <v-col cols="4" class="text-center">
+                            <div class="text-h4 text-md-h3 font-weight-bold text-primary">5 let</div>
+                            <div class="text-caption text-md-body-2 text-grey">Záruka</div>
+                        </v-col>
+                    </v-row>
+                </v-col>
+                
+                <!-- Desktop Image Column with Skew Transform -->
+                <v-col cols="12" md="7" lg="7" class="pa-0 hero-image-column position-relative">
+                    <div class="hero-image-wrapper">
+                        <div>
+                            <v-img 
+                                src="/fotecky/LP.png" 
+                                alt="Hero Background" 
+                                cover 
+                                class="hero-image"
+                                height="100vh">
+                            </v-img>
+                        </div>
+                        <!-- Vertical accent bar -->
+                        <div class="hero-accent-bar"></div>
                     </div>
                 </v-col>
             </v-row>
         </v-container>
-    </div>
+
+        <!-- Mobile Layout -->
+        <div class="d-md-none">
+            <!-- Mobile Image -->
+            <div class="hero-mobile-image-top position-relative">
+                <v-img 
+                    src="/fotecky/LP.png" 
+                    alt="Hero Background" 
+                    cover 
+                    height="50vh"
+                    class="hero-mobile-img">
+                </v-img>
+                <!-- Mobile Image Overlay -->
+                <div class="hero-mobile-overlay position-absolute"></div>
+            </div>
+
+            <!-- Mobile Content -->
+            <v-container fluid class="hero-mobile-content py-8 px-4">
+                <h1 class="text-h4 font-weight-bold mb-3 animate-slide-up">
+                    Podlahy<br>
+                    <span class="text-primary">Swifty</span>
+                </h1>
+
+                <p class="text-body-1 mb-6 animate-slide-up-delayed">
+                    Podlaha, která <span class="text-primary font-weight-bold">vydrží</span>.<br>
+                    Realizace, která <span class="text-primary font-weight-bold">nezastaví</span> váš provoz.
+                </p>
+
+                <!-- Mobile Features Grid -->
+                <v-row dense class="mb-6">
+                    <v-col cols="6" class="mb-3">
+                        <div class="d-flex align-center">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-clock-fast</v-icon>
+                            <span class="text-caption">Realizace do 72h</span>
+                        </div>
+                    </v-col>
+                    <v-col cols="6" class="mb-3">
+                        <div class="d-flex align-center">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-shield-check</v-icon>
+                            <span class="text-caption">5 let záruka</span>
+                        </div>
+                    </v-col>
+                    <v-col cols="6">
+                        <div class="d-flex align-center">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-factory</v-icon>
+                            <span class="text-caption">Za plného provozu</span>
+                        </div>
+                    </v-col>
+                    <v-col cols="6">
+                        <div class="d-flex align-center">
+                            <v-icon color="primary" size="small" class="mr-2">mdi-account-check</v-icon>
+                            <span class="text-caption">Profesionální tým</span>
+                        </div>
+                    </v-col>
+                </v-row>
+
+                <!-- Mobile CTA Buttons -->
+                <div class="d-flex flex-column ga-3 mb-6">
+                    <v-btn
+                        color="primary"
+                        size="large"
+                        variant="flat"
+                        href="#kontakt"
+                        block
+                        class="text-none font-weight-bold">
+                        <v-icon start size="small">mdi-phone</v-icon>
+                        Začít Spolupráci
+                    </v-btn>
+                    <v-btn
+                        color="secondary"
+                        size="large"
+                        variant="outlined"
+                        href="#nase-prace"
+                        block
+                        class="text-none font-weight-bold">
+                        <v-icon start size="small">mdi-briefcase</v-icon>
+                        Naše Práce
+                    </v-btn>
+                </div>
+
+                <!-- Mobile Stats -->
+                <v-row dense>
+                    <v-col cols="4" class="text-center">
+                        <div class="text-h5 font-weight-bold text-primary">72h</div>
+                        <div class="text-caption text-grey">Realizace</div>
+                    </v-col>
+                    <v-col cols="4" class="text-center">
+                        <div class="text-h5 font-weight-bold text-primary">0%</div>
+                        <div class="text-caption text-grey">Prostoje</div>
+                    </v-col>
+                    <v-col cols="4" class="text-center">
+                        <div class="text-h5 font-weight-bold text-primary">5 let</div>
+                        <div class="text-caption text-grey">Záruka</div>
+                    </v-col>
+                </v-row>
+            </v-container>
+        </div>
+
+        <!-- Scroll Indicator (Desktop Only) -->
+        <div class="position-absolute bottom-0 start-50 translate-middle-x mb-8 d-none d-md-block">
+            <v-btn
+                icon
+                variant="text"
+                size="small"
+                class="animate-bounce"
+                href="#prubeh-spoluprace">
+                <v-icon color="primary">mdi-chevron-down</v-icon>
+            </v-btn>
+        </div>
+    </section>
     <v-container fluid class="pa-0 ma-0 pt-8">
         <v-row>
             <v-col class="d-flex flex-row align-start justify-start">
@@ -144,7 +330,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="text-primary font-weight-bold text-subtitle-1">Více informací →</div>
                             </div>
                         </div>
                     </v-tabs-window-item>
@@ -830,32 +1015,24 @@ onMounted(() => {
     updateScreenSize();
     window.addEventListener('resize', updateScreenSize);
 
-    $gsap.from('#hero h1', {
-        x: -500,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power4.out',
-    });
-    $gsap.from('#hero h2', {
-        x: -500,
-        opacity: 0,
-        duration: 1.2,
-        delay: 0.2,
-        ease: 'power4.out',
-    });
-    $gsap.from('#hero .hero-button', {
+    // Hero animations (optional enhancement on top of CSS animations)
+    $gsap.from('.hero-title', {
         y: 50,
         opacity: 0,
-        duration: 1.2,
-        delay: 0.4,
-        ease: 'back.out(1.7)',
+        duration: 1,
+        ease: 'power3.out',
+        delay: 0.2
     });
-    $gsap.from('#hero .hero-image-container', {
-        x: 500,
+    
+    $gsap.from('.hero-subtitle', {
+        y: 30,
         opacity: 0,
-        duration: 1.2,
-        ease: 'power4.out',
+        duration: 1,
+        ease: 'power3.out',
+        delay: 0.4
     });
+
+    // Scroll-triggered animations
     $gsap.from('.about-us-title-1', {
         scrollTrigger: {
             trigger: '.about-us-title-1',
@@ -947,94 +1124,169 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* Hero Section */
+/* Hero Section - Minimal Custom CSS */
 .hero-section {
-    position: relative;
     min-height: 100vh;
-    overflow: hidden;
-    background: linear-gradient(135deg, rgb(var(--v-theme-background)) 0%, rgba(var(--v-theme-background), 0.95) 100%);
+    background: rgb(var(--v-theme-background));
 }
 
-.hero-image-bg {
-    position: absolute;
-    inset: 0 0 0 40%;
+.hero-content-wrapper {
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-text-column {
+    background: rgb(var(--v-theme-background));
+    z-index: 3;
+}
+
+.hero-image-column {
+    position: relative;
     z-index: 1;
     overflow: hidden;
 }
 
-.hero-bg-image {
-    filter: brightness(1.05);
-    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.hero-section:hover .hero-bg-image {
-    transform: scale(1.02);
-}
-
-.hero-content {
+.hero-image-wrapper {
     position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-image-skew {
+    position: absolute;
+    top: -5%;
+    left: -10%;
+    width: 120%;
+    height: 110%;
+    transform: skewX(-8deg);
+    transform-origin: top left;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    transform: skewX(8deg) scale(1.2);
+    transform-origin: center;
+    filter: brightness(0.92);
+}
+
+.hero-accent-bar {
+    position: absolute;
+    left: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 6px;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(var(--v-theme-primary)) 15%,
+        rgb(var(--v-theme-primary)) 85%,
+        transparent 100%
+    );
     z-index: 2;
+    box-shadow: 0 0 20px rgba(var(--v-theme-primary-rgb), 0.5);
 }
 
-.hero-text-section {
-    position: relative;
-    background: transparent;
-    min-height: 100vh;
+/* Mobile Hero Styles */
+.hero-mobile-image-top {
+    width: 100%;
+    overflow: hidden;
 }
 
-.hero-triangle {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 8vw solid transparent;
-    border-right: 8vw solid transparent;
-    border-top: 40vh solid rgb(var(--v-theme-background));
-    z-index: 3;
+.hero-mobile-img {
+    width: 100%;
 }
 
-.hero-triangle-bottom {
-    position: absolute;
-    top: 30%;
-    left: calc(50% - 10vw);
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 8vw solid transparent;
-    border-right: 8vw solid transparent;
-    border-top: 40vh solid rgb(var(--v-theme-background));
-    z-index: 3;
+.hero-mobile-overlay {
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(var(--v-theme-background-rgb), 0.3) 50%,
+        rgb(var(--v-theme-background)) 100%
+    );
 }
 
-.hero-triangle-third {
-    position: absolute;
-    top: -34.2%;
-    left: calc(50% - 5vw);
-    transform: translateX(-50%)rotate(15deg);
-    width: 0;
-    height: 0;
-    border-left: 10vw solid transparent;
-    border-right: 10vw solid transparent;
-    border-bottom: 70vh solid rgb(var(--v-theme-background));
-    z-index: 3;
+.hero-mobile-content {
+    background: rgb(var(--v-theme-background));
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s ease-out 0.2s both;
+}
+
+.animate-slide-up-delayed {
+    animation: slideUp 0.8s ease-out 0.4s both;
+}
+
+.animate-fade-in-delayed {
+    animation: fadeIn 0.8s ease-out 0.6s both;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.8s ease-out 0.8s both;
+}
+
+.animate-bounce {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* Mobile Optimizations */
 @media (max-width: 960px) {
-    .hero-image-bg {
-        inset: 0;
-        opacity: 0.3;
-    }
-    
-    .hero-text-section {
-        background: transparent;
-    }
-    
-    .hero-lightning {
-        display: none;
+    .hero-section {
+        min-height: auto;
     }
 }
+
+/* Responsive text sizing handled by Vuetify classes */
 
 /* Timeline Avatar Shadow */
 .avatar-shadow {
