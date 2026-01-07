@@ -6,6 +6,8 @@ export const useCarousel = (projects: any) => {
   const isTransitioning = ref(false);
   const activeCards = ref<number[]>([]);
   const screenWidth = ref(0);
+  const touchStartX = ref(0);
+  const touchEndX = ref(0);
 
   // Responsive configuration based on screen width
   const responsiveConfig = computed(() => {
@@ -40,7 +42,9 @@ export const useCarousel = (projects: any) => {
     if (isTransitioning.value || !carouselTrack.value) return;
 
     const carouselWrapper = document.getElementsByClassName('custom-carousel-container')[0] as HTMLElement;
+    if (!carouselWrapper) return;
 
+    // Ensure overflow is hidden during transition
     carouselWrapper.style.overflow = 'hidden';
 
     const cardsToShow = responsiveConfig.value.cardsToShow;
@@ -58,18 +62,22 @@ export const useCarousel = (projects: any) => {
       
       // Wait for Vue to render the new card
       nextTick(() => {
+        if (!carouselTrack.value) return;
+        
         // Animate: slide left
         $gsap.to(carouselTrack.value, {
           x: `-${100 / cardsToShow}%`,
-          duration: 0.7,
-          ease: 'power3.inOut',
+          duration: 0.6,
+          ease: 'power2.inOut',
           onComplete: () => {
+            if (!carouselTrack.value) return;
+            
             // Remove first card after animation
             activeCards.value = activeCards.value.slice(1);
-            // Reset position for next animation
-            $gsap.set(carouselTrack.value, { x: '0%' });
+            // Reset position immediately for next animation
+            $gsap.set(carouselTrack.value, { x: '0%', clearProps: 'transform' });
             isTransitioning.value = false;
-            carouselWrapper.style.overflow = 'visible';
+            carouselWrapper.style.overflow = 'hidden';
           }
         });
       });
@@ -80,20 +88,31 @@ export const useCarousel = (projects: any) => {
       
       // Wait for Vue to render the new card
       nextTick(() => {
-        // Set initial position to the left
-        $gsap.set(carouselTrack.value, { x: `-${100 / cardsToShow}%` });
+        if (!carouselTrack.value) return;
         
-        // Animate: slide right
-        $gsap.to(carouselTrack.value, {
-          x: '0%',
-          duration: 0.7,
-          ease: 'power3.inOut',
-          onComplete: () => {
-            // Remove last card after animation
-            activeCards.value = activeCards.value.slice(0, -1);
-            isTransitioning.value = false;
-            carouselWrapper.style.overflow = 'visible';
-          }
+        // Set initial position to the left without animation
+        $gsap.set(carouselTrack.value, { x: `-${100 / cardsToShow}%`, clearProps: 'none' });
+        
+        // Small delay to ensure render
+        requestAnimationFrame(() => {
+          if (!carouselTrack.value) return;
+          
+          // Animate: slide right
+          $gsap.to(carouselTrack.value, {
+            x: '0%',
+            duration: 0.6,
+            ease: 'power2.inOut',
+            onComplete: () => {
+              if (!carouselTrack.value) return;
+              
+              // Remove last card after animation
+              activeCards.value = activeCards.value.slice(0, -1);
+              // Clear transform
+              $gsap.set(carouselTrack.value, { clearProps: 'transform' });
+              isTransitioning.value = false;
+              carouselWrapper.style.overflow = 'hidden';
+            }
+          });
         });
       });
     }
@@ -105,16 +124,62 @@ export const useCarousel = (projects: any) => {
     initializeActiveCards();
   };
 
+  // Handle touch start for mobile swipe
+  const handleTouchStart = (e: TouchEvent) => {
+    touchStartX.value = e.touches[0].clientX;
+  };
+
+  // Handle touch move
+  const handleTouchMove = (e: TouchEvent) => {
+    touchEndX.value = e.touches[0].clientX;
+  };
+
+  // Handle touch end for mobile swipe
+  const handleTouchEnd = () => {
+    if (!touchStartX.value || !touchEndX.value) return;
+    
+    const difference = touchStartX.value - touchEndX.value;
+    const threshold = 50; // Minimum swipe distance
+
+    if (Math.abs(difference) > threshold) {
+      if (difference > 0) {
+        // Swipe left - next
+        slideCarousel('next');
+      } else {
+        // Swipe right - prev
+        slideCarousel('prev');
+      }
+    }
+
+    // Reset values
+    touchStartX.value = 0;
+    touchEndX.value = 0;
+  };
+
   // Initialize on mount
   onMounted(() => {
     updateScreenSize();
     window.addEventListener('resize', updateScreenSize);
     initializeActiveCards();
+
+    // Add touch event listeners for mobile
+    if (carouselContainer.value) {
+      carouselContainer.value.addEventListener('touchstart', handleTouchStart, { passive: true });
+      carouselContainer.value.addEventListener('touchmove', handleTouchMove, { passive: true });
+      carouselContainer.value.addEventListener('touchend', handleTouchEnd);
+    }
   });
 
   // Cleanup on unmount
   onUnmounted(() => {
     window.removeEventListener('resize', updateScreenSize);
+    
+    // Remove touch event listeners
+    if (carouselContainer.value) {
+      carouselContainer.value.removeEventListener('touchstart', handleTouchStart);
+      carouselContainer.value.removeEventListener('touchmove', handleTouchMove);
+      carouselContainer.value.removeEventListener('touchend', handleTouchEnd);
+    }
   });
 
   return {

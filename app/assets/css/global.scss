@@ -76,9 +76,6 @@ a, button, .v-btn, .v-card, .v-tab {
   background: $primary-color;
   border-radius: 5px;
   
-  &:hover {
-    background: darken($primary-color, 10%);
-  }
 }
 
 /* Focus states for accessibility */
