@@ -265,7 +265,7 @@ const props = defineProps({
         default: () => [
             { text: 'Průběh spolupráce', to: '#prubeh-spoluprace' },
             { text: 'Proč my', to: '#proc-my' },
-            { text: 'Naše práce', to: '#nase-prace' },
+            { text: 'Naše sluzby', to: '#nase-sluzby' },
             { text: 'O nás', to: '#o-nas' },
             { text: 'Kontakt', to: '#kontakt' }
         ]
@@ -298,28 +298,28 @@ const services = ref([
         title: 'Epoxidová Podlaha v Továrně',
         description: 'Realizace odolné epoxidové podlahy v průmyslové továrně pro zvýšení trvanlivosti a snadné údržby.',
         image: '/fotecky/LP.png',
-        to: "#nase-prace"
+        to: "#nase-sluzby"
     },
     {
         id: 2,
         title: 'Polyuretanová Podlaha v Skladě',
         description: 'Instalace hladké polyuretanové podlahy ve skladu pro zlepšení bezpečnosti a efektivity práce.',
         image: '/fotecky/PSO.png',
-        to: "#nase-prace"
+        to: "#nase-sluzby"
     },
     {
         id: 3,
         title: 'Oprava Podlahy v Obchodním Centru',
         description: 'Rychlá a efektivní oprava poškozené podlahe v rušném obchodním centru s minimálním narušením provozu.',
         image: '/fotecky/SP.png',
-        to: "#nase-prace"
+        to: "#nase-sluzby"
     },
     {
         id: 4,
         title: 'Nová Podlaha v Výrobní Hali',
         description: 'Kompletní pokládka nové podlahy v moderní výrobní hale s důrazem na kvalitu a trvanlivost.',
         image: '/fotecky/SP2.png',
-        to: "#nase-prace"
+        to: "#nase-sluzby"
     },
 ]);
 
