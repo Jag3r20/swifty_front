@@ -22,18 +22,27 @@
                             <li class="mb-1">Narychlé epoxidy – schnutí již od 4 hodin</li>
                             <li class="mb-1">Rychlotuhnoucí polyuretany</li>
                             <li class="mb-1">MMA pryskyřice – pochozí za 1 hodinu</li>
-                            <li>Realizace i při nízkých teplotách</li>
+                            <li>Realizace bez prachu</li>
                         </ul>
                     </v-card-text>
                 </v-card>
                 
                 <!-- Layer descriptions with timing -->
                 <div class="d-flex flex-column ga-3">
+                    <!-- Interactive hint -->
+                    <div class="d-flex align-center ga-2 text-caption text-grey-darken-1 mb-1">
+                        <v-icon size="small" class="hint-icon">mdi-cursor-default-click-outline</v-icon>
+                        <span class="d-none d-md-inline">Najeďte myší pro detail</span>
+                        <span class="d-md-none">Klikněte pro detail</span>
+                    </div>
                     <div v-for="(layer, index) in layers" :key="layer.name" 
                         class="layer-item pa-3"
-                        :class="{ 'layer-item-active': activeLayer === index }"
-                        @mouseenter="!isMobile && (activeLayer = index)"
-                        @mouseleave="!isMobile && (activeLayer = null)"
+                        :class="{ 
+                            'layer-item-active': activeLayer === index,
+                            'layer-item-hint': index === 0 && activeLayer === null && !hasInteracted
+                        }"
+                        @mouseenter="handleMouseEnter(index)"
+                        @mouseleave="handleMouseLeave"
                         @click="toggleLayer(index)">
                         <div class="d-flex align-center">
                             <v-avatar :color="layer.color" size="40" class="mr-3 flex-shrink-0">
@@ -158,6 +167,7 @@ import * as THREE from 'three';
 
 const threeContainer = ref(null);
 const activeLayer = ref(null);
+const hasInteracted = ref(false);
 const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1024);
 
 // Check if mobile
@@ -168,8 +178,24 @@ const handleResize = () => {
     windowWidth.value = window.innerWidth;
 };
 
+// Handle mouse enter (for desktop)
+const handleMouseEnter = (index) => {
+    if (!isMobile.value) {
+        hasInteracted.value = true;
+        activeLayer.value = index;
+    }
+};
+
+// Handle mouse leave (for desktop)
+const handleMouseLeave = () => {
+    if (!isMobile.value) {
+        activeLayer.value = null;
+    }
+};
+
 // Toggle layer on click (for mobile)
 const toggleLayer = (index) => {
+    hasInteracted.value = true;
     activeLayer.value = activeLayer.value === index ? null : index;
 };
 
@@ -520,6 +546,30 @@ onBeforeUnmount(() => {
 
 .expand-icon-rotated {
     transform: rotate(180deg);
+}
+
+/* Hint animation for first item */
+.hint-icon {
+    animation: hint-bounce 2s ease-in-out infinite;
+}
+
+@keyframes hint-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+.layer-item-hint {
+    animation: hint-pulse 2s ease-in-out infinite;
+    border-color: rgba(var(--v-theme-primary), 0.3);
+}
+
+@keyframes hint-pulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(var(--v-theme-primary), 0.4);
+    }
+    50% { 
+        box-shadow: 0 0 0 8px rgba(var(--v-theme-primary), 0);
+    }
 }
 
 .layer-labels {

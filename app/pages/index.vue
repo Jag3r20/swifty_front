@@ -12,9 +12,9 @@
     <!-- Why Us Section -->
     <WhyUsSection />
 
-    <!-- Projects Section -->
-    <section id="nase-sluzby">
-        <SectionTitle title="Naše Služby" />
+    <!-- Technology Section -->
+    <section id="nase-technologie">
+        <SectionTitle title="Naše Technologie" />
         <ServicesSection/>
     </section>
 

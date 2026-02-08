@@ -97,13 +97,13 @@
             </v-btn>
             <v-divider vertical class="mx-2" thickness="2"></v-divider>
             <v-btn 
-                @click="toggleTheme" 
+                @click="toggleThemeWithAnimation" 
                 variant="text" 
                 color="primary" 
                 icon 
                 class="theme-toggle-btn"
                 :aria-label="isDark ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim'">
-                <v-icon class="theme-icon">
+                <v-icon ref="themeIconRef" class="theme-icon">
                     {{ isDark ? 'mdi-weather-sunny' : 'mdi-weather-night' }}
                 </v-icon>
             </v-btn>
@@ -134,7 +134,7 @@
         <v-container fluid>
             <v-row>
                 <!-- Brand & Description -->
-                <v-col cols="12" md="4">
+                <v-col cols="12" md="6">
                     <div>
                         <v-img v-if="!isMobile" src="/logo_dark_mode.png"
                             alt="Podlahy Swifty" contain max-width="250" class="cursor-pointer mb-4" @click="handleLogoClick" />
@@ -146,26 +146,9 @@
                             a průmyslové betonové podlahy.
                         </p>
                     </div>
-                    <div>
-                        <h4 class="text-subtitle-1 font-weight-bold mt-4">Kontakt</h4>
-                        <v-list class="pa-0" bg-color="none" density="compact">
-                            <v-list-item class="px-0">
-                                <v-list-item-title class="text-body-2">
-                                    Telefon:
-                                    <a href="tel:+420123456789">+420 123 456 789</a>
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item class="px-0">
-                                <v-list-item-title class="text-body-2">
-                                    E-mail:
-                                    <a href="mailto:info@swifty.cz">info@podlahy-swifty.cz</a>
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </div>
                     <div class="mt-4">
                         <h4 class="text-subtitle-1 font-weight-bold">Sledujte nás</h4>
-                        <div class="d-flex align-center justify-start ga-2">
+                        <div class="d-flex align-center justify-start ga-2 mt-2">
                             <v-btn icon size="small" variant="flat" href="https://www.facebook.com/swifty"
                                 target="_blank" rel="noopener">
                                 <v-icon>mdi-facebook</v-icon>
@@ -180,10 +163,44 @@
                             </v-btn>
                         </div>
                     </div>
+                    
+                    <!-- Quick FAQ -->
+                    <div class="mt-6">
+                        <h4 class="text-subtitle-1 font-weight-bold mb-3">
+                            <v-icon color="primary" size="small" class="mr-1">mdi-frequently-asked-questions</v-icon>
+                            Časté dotazy
+                        </h4>
+                        <v-expansion-panels variant="accordion" class="footer-faq">
+                            <v-expansion-panel>
+                                <v-expansion-panel-title class="text-body-2 py-2">
+                                    Jak dlouho trvá realizace?
+                                </v-expansion-panel-title>
+                                <v-expansion-panel-text class="text-body-2">
+                                    Běžné projekty dokončíme do 72 hodin. U větších ploch pracujeme etapově, aby váš provoz nebyl omezen.
+                                </v-expansion-panel-text>
+                            </v-expansion-panel>
+                            <v-expansion-panel>
+                                <v-expansion-panel-title class="text-body-2 py-2">
+                                    Jakou záruku poskytujete?
+                                </v-expansion-panel-title>
+                                <v-expansion-panel-text class="text-body-2">
+                                    Na naše podlahy poskytujeme záruku až 5 let na celistvost povrchu a materiálové vady.
+                                </v-expansion-panel-text>
+                            </v-expansion-panel>
+                            <v-expansion-panel>
+                                <v-expansion-panel-title class="text-body-2 py-2">
+                                    Pracujete i o víkendech?
+                                </v-expansion-panel-title>
+                                <v-expansion-panel-text class="text-body-2">
+                                    Ano, realizujeme zakázky i o víkendech a svátcích, aby váš provoz nebyl přerušen.
+                                </v-expansion-panel-text>
+                            </v-expansion-panel>
+                        </v-expansion-panels>
+                    </div>
                 </v-col>
 
-                <!-- Quick Links Column -->
-                <v-col cols="12" sm="6" md="4" lg="3" class="mb-8 mb-md-0">
+                <!-- Quick Links & Contact Column -->
+                <v-col cols="12" sm="6" md="3">
                     <div class="footer-section">
                         <h3 class="text-h6 font-weight-bold mb-4">
                             <v-icon color="primary" class="mr-2" size="small">mdi-navigation</v-icon>
@@ -203,22 +220,21 @@
                     </div>
                 </v-col>
 
-                <!-- Services Column -->
-                <v-col cols="12" sm="6" md="4" lg="4">
+                <!-- Contact Column -->
+                <v-col cols="12" sm="6" md="3">
                     <div class="footer-section">
                         <h3 class="text-h6 font-weight-bold mb-4">
-                            <v-icon color="primary" class="mr-2" size="small">mdi-hammer-wrench</v-icon>
-                            Naše služby
+                            <v-icon color="primary" class="mr-2" size="small">mdi-phone</v-icon>
+                            Kontakt
                         </h3>
                         <div class="footer-links">
-                            <a 
-                                v-for="service in services" 
-                                :key="service.id"
-                                @click="(e) => onNavItemClick(e, service)"
-                                class="footer-link d-flex align-center mb-2"
-                                href="#">
-                                <v-icon size="x-small" class="mr-2 link-icon">mdi-chevron-right</v-icon>
-                                <span class="text-truncate">{{ service.title }}</span>
+                            <a href="tel:+420123456789" class="footer-link d-flex align-center mb-2">
+                                <v-icon size="x-small" class="mr-2 link-icon">mdi-phone</v-icon>
+                                +420 123 456 789
+                            </a>
+                            <a href="mailto:info@podlahy-swifty.cz" class="footer-link d-flex align-center mb-2">
+                                <v-icon size="x-small" class="mr-2 link-icon">mdi-email</v-icon>
+                                info@podlahy-swifty.cz
                             </a>
                         </div>
                     </div>
@@ -265,7 +281,7 @@ const props = defineProps({
         default: () => [
             { text: 'Průběh spolupráce', to: '#prubeh-spoluprace' },
             { text: 'Proč my', to: '#proc-my' },
-            { text: 'Naše sluzby', to: '#nase-sluzby' },
+            { text: 'Naše Technologie', to: '#nase-technologie' },
             { text: 'O nás', to: '#o-nas' },
             { text: 'Kontakt', to: '#kontakt' }
         ]
@@ -291,37 +307,6 @@ const isScrolled = ref(false)
 let mql = null
 let mqListener = null
 let scrollTriggers = [] // Store ScrollTrigger instances for cleanup
-
-const services = ref([
-    {
-        id: 1,
-        title: 'Epoxidová Podlaha v Továrně',
-        description: 'Realizace odolné epoxidové podlahy v průmyslové továrně pro zvýšení trvanlivosti a snadné údržby.',
-        image: '/fotecky/LP.png',
-        to: "#nase-sluzby"
-    },
-    {
-        id: 2,
-        title: 'Polyuretanová Podlaha v Skladě',
-        description: 'Instalace hladké polyuretanové podlahy ve skladu pro zlepšení bezpečnosti a efektivity práce.',
-        image: '/fotecky/PSO.png',
-        to: "#nase-sluzby"
-    },
-    {
-        id: 3,
-        title: 'Oprava Podlahy v Obchodním Centru',
-        description: 'Rychlá a efektivní oprava poškozené podlahe v rušném obchodním centru s minimálním narušením provozu.',
-        image: '/fotecky/SP.png',
-        to: "#nase-sluzby"
-    },
-    {
-        id: 4,
-        title: 'Nová Podlaha v Výrobní Hali',
-        description: 'Kompletní pokládka nové podlahy v moderní výrobní hale s důrazem na kvalitu a trvanlivost.',
-        image: '/fotecky/SP2.png',
-        to: "#nase-sluzby"
-    },
-]);
 
 // detect mobile only on client
 onMounted(async () => {
@@ -444,9 +429,30 @@ function onNavItemClick(event, item) {
 }
 
 const isDark = computed(() => theme.global.name.value === 'dark')
+const themeIconRef = ref(null)
+
 function toggleTheme() {
     theme.global.name.value = isDark.value ? 'light' : 'dark'
     localStorage.setItem('theme', theme.global.name.value)
+}
+
+function toggleThemeWithAnimation() {
+    // Animate the icon on click
+    if (themeIconRef.value?.$el) {
+        gsap.to(themeIconRef.value.$el, {
+            rotation: '+=360',
+            scale: 1.2,
+            duration: 0.5,
+            ease: 'back.out(1.7)',
+            onComplete: () => {
+                gsap.to(themeIconRef.value.$el, {
+                    scale: 1,
+                    duration: 0.2
+                })
+            }
+        })
+    }
+    toggleTheme()
 }
 
 // Get icon for menu items based on index
@@ -555,15 +561,20 @@ a {
 /* ==================== THEME TOGGLE BUTTON ==================== */
 .theme-toggle-btn {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .theme-icon {
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: filter 0.3s ease, color 0.3s ease;
 }
 
 .theme-toggle-btn:hover .theme-icon {
-    transform: rotate(180deg) scale(1.1);
+    filter: drop-shadow(0 0 8px rgb(var(--v-theme-primary)));
+    color: rgb(var(--v-theme-primary));
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(var(--v-theme-primary), 0.1);
 }
 
 /* ==================== ANIMATED HAMBURGER ==================== */
@@ -792,5 +803,30 @@ a {
     .footer-section h3 {
         font-size: 1.1rem;
     }
+}
+
+/* Footer FAQ styles */
+.footer-faq {
+    background: transparent !important;
+}
+
+.footer-faq .v-expansion-panel {
+    background: rgba(var(--v-theme-primary), 0.05) !important;
+    margin-bottom: 4px;
+    border-radius: 8px !important;
+}
+
+.footer-faq .v-expansion-panel-title {
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    font-weight: 500;
+}
+
+.footer-faq .v-expansion-panel-text__wrapper {
+    padding: 8px 12px 12px !important;
+}
+
+.footer-faq .v-expansion-panel--active {
+    border: 1px solid rgba(var(--v-theme-primary), 0.3);
 }
 </style>

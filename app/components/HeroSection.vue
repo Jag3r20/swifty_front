@@ -15,7 +15,7 @@
 
                     <!-- Main Heading -->
                     <h1 class="hero-title text-h2 font-weight-bold mb-6 line-height-tight animate-slide-up">
-                        Podlahy, které <span class="text-primary">fungují</span>
+                        Podlahy, které Vás <span class="text-primary">nezastaví</span>
                     </h1>
 
                     <!-- Subtitle -->
@@ -125,13 +125,6 @@
                 </div>
             </v-container>
         </div>
-
-        <!-- Scroll Indicator -->
-        <div class="scroll-indicator d-flex position-absolute bottom-0 start-50 translate-middle-x mb-6">
-            <v-btn icon variant="text" size="small" href="#prubeh-spoluprace" class="animate-bounce">
-                <v-icon color="primary">mdi-chevron-down</v-icon>
-            </v-btn>
-        </div>
     </section>
 </template>
 
@@ -141,21 +134,21 @@ import { ref, onMounted } from 'vue';
 const { $gsap } = useNuxtApp();
 
 const features = ref([
-    { icon: 'mdi-clock-fast', text: 'Realizace do 72 hodin' },
+    { icon: 'mdi-account-check', text: 'Profesionální a zkušený tým' },
+    { icon: 'mdi-clock-fast', text: 'Rychlost bez kompromisu kvality' },
     { icon: 'mdi-shield-check', text: '5 let záruka na práci' },
-    { icon: 'mdi-factory', text: 'Montáž za plného provozu' },
-    { icon: 'mdi-account-check', text: 'Profesionální a zkušený tým' }
+    { icon: 'mdi-factory', text: 'Montáž za plného provozu' }
 ]);
 
 const mobileFeatures = ref([
-    { icon: 'mdi-clock-fast', text: 'Do 72 hodin' },
+    { icon: 'mdi-account-check', text: 'Profesionální tým' },
+    { icon: 'mdi-clock-fast', text: 'Rychlost bez kompromisu' },
     { icon: 'mdi-shield-check', text: '5 let záruka' },
     { icon: 'mdi-factory', text: 'Za provozu' },
-    { icon: 'mdi-account-check', text: 'Profesionální tým' }
 ]);
 
 const stats = ref([
-    { value: '72h', label: 'Max. realizace' },
+    { value: '100%', label: 'Kvalita' },
     { value: '0%', label: 'Prostoje' },
     { value: '5 let', label: 'Záruka' }
 ]);
@@ -324,5 +317,14 @@ onMounted(() => {
 
 .animate-bounce {
     animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-indicator {
+    z-index: 10;
+}
+
+.scroll-indicator .v-btn {
+    background: rgba(var(--v-theme-surface), 0.8);
+    backdrop-filter: blur(4px);
 }
 </style>

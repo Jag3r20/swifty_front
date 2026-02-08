@@ -82,17 +82,17 @@ const cards = ref([
     {
         title: 'RYCHLOST',
         icon: 'mdi-lightning-bolt',
-        content: 'Dodržujeme termíny, ne výmluvy.\nPodlahy realizujeme efektivně a bez zbytečných průtahů.'
+        content: 'Díky naší technologii narychlení realizujeme podlahy v rekordním čase.'
     },
     {
         title: 'KVALITA',
         icon: 'mdi-wall',
-        content: 'Každý detail má své místo.\nPoužíváme prověřené materiály a dbáme na precizní zpracování.'
+        content: 'Každý detail má své místo. Používáme kvalitní materiály, dbáme na precizní zpracování a na výsledek dáváme záruku 5 let.'
     },
     {
         title: 'SPOLUPRÁCE',
         icon: 'mdi-hand-heart',
-        content: 'Záleží nám na tom, abyste byli spokojení.\nNasloucháme, radíme a hledáme nejlepší řešení společně s vámi.'
+        content: 'Záleží nám na tom, abyste byli spokojení.\nNasloucháme a hledáme nejlepší řešení společně s vámi.'
     }
 ]);
 

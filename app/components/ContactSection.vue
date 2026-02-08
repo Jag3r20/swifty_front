@@ -132,19 +132,19 @@ const processSteps = ref([
 
 const standardFeatures = ref([
     {
-        title: 'Rychlá realizace',
-        description: 'Do 72 hodin od schválení',
+        title: '100% Kvalita',
+        description: 'Bez kompromisů na materiálu',
+        icon: 'mdi-check-decagram'
+    },
+    {
+        title: '0% Prostoje',
+        description: 'Realizace za plného provozu',
         icon: 'mdi-clock-fast'
     },
     {
-        title: 'Záruka kvality',
-        description: '5 let záruka na práci',
+        title: '5 let Záruka',
+        description: 'Záruka na práci i materiál',
         icon: 'mdi-shield-check'
-    },
-    {
-        title: 'Férová cena',
-        description: 'Bez skrytých poplatků',
-        icon: 'mdi-cash-check'
     }
 ]);
 
