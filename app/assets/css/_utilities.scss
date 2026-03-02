@@ -1,0 +1,103 @@
+// _utilities.scss — reusable patterns used in 2+ components
+// Rule: check here before writing new component-level rules.
+
+/* ─── Card hover elevation ───
+   Used in: WhyUs, Contact, Timeline, Footer */
+.card-hover-lift {
+  transition: transform var(--t-elastic), box-shadow var(--t-normal);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* ─── Primary-color offset shadow card ───
+   Used in: WhyUsSection info cards */
+.card-primary-shadow {
+  box-shadow: 10px 10px 0 rgb(var(--v-theme-primary)) !important;
+  transition: box-shadow var(--t-normal) !important;
+  &:hover {
+    box-shadow: 14px 14px 0 rgb(var(--v-theme-primary)) !important;
+  }
+}
+
+/* ─── Absolute-fill gradient overlay (image to background) ───
+   Used in: HeroSection mobile, ProjectsSection */
+.overlay-gradient-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 40%,
+    rgba(var(--v-theme-background), 0.7) 75%,
+    rgb(var(--v-theme-background)) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── Vertical left-accent bar ───
+   Used in: ContactSection standard-card, ProjectsSection tab/feature */
+.accent-bar-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, transparent 0%, rgb(var(--v-theme-primary)) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--t-normal);
+}
+
+/* ─── Bottom-accent bar (footer card style) ───
+   Used in: ProjectsSection footer cards */
+.accent-bar-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgb(var(--v-theme-primary)) 0%, transparent 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+/* ─── Scroll bounce animation (mobile cue) ───
+   Used in: WhyUsSection */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50%       { transform: translateY(8px); opacity: 1; }
+}
+
+.scroll-cue {
+  animation: scroll-bounce 2s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Pulse ring animation ───
+   Used in: ServicesSection layer hint, ProjectsSection realizace icon */
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%       { transform: scale(1.2); opacity: 0; }
+}
+
+/* ─── Glass-effect surface ─── */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Reduced motion: strip all transitions/animations ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

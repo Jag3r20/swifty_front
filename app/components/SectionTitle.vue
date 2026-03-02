@@ -12,27 +12,18 @@
     </v-container>
 </template>
 
-<script setup>
-defineProps({
-    title: {
-        type: String,
-        required: true
-    }
-});
+<script setup lang="ts">
+import { onMounted } from 'vue'
+import { useGsapAnimation } from '~/composables/useGsapAnimation'
+
+defineProps<{ title: string }>()
+
+const { slideFrom } = useGsapAnimation()
+
+onMounted(() => {
+    slideFrom('.title-card', 'left', {
+        duration: 0.5,
+        scrollStart: 'top 80%',
+    })
+})
 </script>
-
-<style scoped>
-.title-card::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 3px;
-    background: linear-gradient(90deg, rgb(var(--v-theme-primary)) 0%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.title-card:hover::after {
-    opacity: 1;
-}
-</style>

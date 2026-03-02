@@ -26,26 +26,29 @@
     </div>
 </template>
 
-<script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+<script setup lang="ts">
+import { onBeforeUnmount } from 'vue'
+import { useGsapAnimation } from '~/composables/useGsapAnimation'
 
-const { $gsap } = useNuxtApp();
+const { $gsap } = useNuxtApp()
+const { staggerUp } = useGsapAnimation()
 
 // Mobile detection
-const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1024);
-const isMobile = computed(() => windowWidth.value < 768);
+const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1024)
+const isMobile = computed(() => windowWidth.value < 768)
 
 const handleResize = () => {
-    windowWidth.value = window.innerWidth;
-};
+    windowWidth.value = window.innerWidth
+}
 
 onMounted(() => {
-    window.addEventListener('resize', handleResize);
-});
+    window.addEventListener('resize', handleResize)
+    staggerUp('.timeline-item', { scrollStart: 'top 75%' })
+})
 
 onBeforeUnmount(() => {
-    window.removeEventListener('resize', handleResize);
-});
+    window.removeEventListener('resize', handleResize)
+})
 
 const steps = ref([
     {
@@ -71,44 +74,23 @@ const steps = ref([
     }
 ]);
 
-const onStepHover = (event) => {
-    const item = event.currentTarget;
+const onStepHover = (event: MouseEvent) => {
+    const item = event.currentTarget as HTMLElement
     $gsap.to(item.children, {
         '--shadow-x': '35px',
         scale: 1.1,
         duration: 0.6,
         ease: 'elastic.out(1, 0.5)',
-    });
-};
+    })
+}
 
-const onStepUnhover = (event) => {
-    const item = event.currentTarget;
+const onStepUnhover = (event: MouseEvent) => {
+    const item = event.currentTarget as HTMLElement
     $gsap.to(item.children, {
         '--shadow-x': '10px',
         scale: 1,
         duration: 0.6,
         ease: 'elastic.out(1, 0.5)',
-    });
-};
+    })
+}
 </script>
-
-<style scoped>
-.avatar-shadow {
-    --shadow-x: 10px;
-    --shadow-blur: 0px;
-    box-shadow: var(--shadow-x) 10px var(--shadow-blur) rgb(var(--v-theme-primary));
-    will-change: transform, box-shadow;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.cta-btn-primary {
-    background: linear-gradient(90deg, rgb(var(--v-theme-primary)) 0%, rgba(var(--v-theme-primary), 0.9) 100%) !important;
-    box-shadow: 0 4px 12px rgba(var(--v-theme-primary), 0.3) !important;
-    transition: all 0.3s ease;
-}
-
-.cta-btn-primary:hover {
-    box-shadow: 0 8px 20px rgba(var(--v-theme-primary), 0.4) !important;
-    transform: translateY(-2px);
-}
-</style>

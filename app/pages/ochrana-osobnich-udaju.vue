@@ -197,7 +197,7 @@
     </v-container>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const sections = [
     { title: 'Správce osobních údajů' },
     { title: 'Rozsah a zdroje údajů' },

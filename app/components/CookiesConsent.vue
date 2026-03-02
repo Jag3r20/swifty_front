@@ -57,19 +57,16 @@
   </v-bottom-sheet>
 </template>
 
-<script setup>
-import { onMounted, computed } from "vue";
-import { useAnalytics } from "~/composables/useAnalytics";
+<script setup lang="ts">
+import { useAnalytics } from '~/composables/useAnalytics'
 
-const { isPending, hasConsent, hasRejected, acceptAnalytics, rejectAnalytics, initializeConsent } = useAnalytics();
+const { isPending, acceptAnalytics, rejectAnalytics, initializeConsent } = useAnalytics()
 
-// Show dialog only when consent is pending
-const showDialog = computed(() => isPending.value);
+const showDialog = computed(() => isPending.value)
 
 onMounted(() => {
-    console.log('CookieConsent component mounted');
-    initializeConsent();
-});
+    initializeConsent()
+})
 
 function acceptAll() {
     acceptAnalytics();
@@ -79,9 +76,3 @@ function rejectAll() {
     rejectAnalytics();
 }
 </script>
-
-<style scoped>
-.cookie-consent-bottom-sheet {
-    box-shadow: none !important;
-}
-</style>

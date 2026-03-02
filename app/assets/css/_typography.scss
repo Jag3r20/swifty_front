@@ -1,0 +1,21 @@
+// _typography.scss — headings, paragraphs, responsive text sizing
+
+$body-font-family: 'Tomorrow', sans-serif;
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Responsive text sizing for small screens */
+@media (max-width: 600px) {
+  .text-h1 { font-size: 2rem !important; }
+  .text-h2 { font-size: 1.5rem !important; }
+  .text-h3 { font-size: 1.25rem !important; }
+}

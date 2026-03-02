@@ -101,8 +101,7 @@
     </div>
 </template>
 
-<script setup>
-import { ref } from 'vue';
+<script setup lang="ts">
 
 const contactFormData = ref({
     name: '',
@@ -148,92 +147,20 @@ const standardFeatures = ref([
     }
 ]);
 
-const formFields = ref([
-    {
-        model: 'name',
-        label: 'Jméno a příjmení',
-        placeholder: 'Jan Novák',
-        icon: 'mdi-account',
-        cols: 6
-    },
-    {
-        model: 'company',
-        label: 'Název firmy',
-        placeholder: 'Firma s.r.o.',
-        icon: 'mdi-domain',
-        cols: 6
-    },
-    {
-        model: 'phone',
-        label: 'Telefon',
-        placeholder: '+420 123 456 789',
-        icon: 'mdi-phone',
-        cols: 6
-    },
-    {
-        model: 'email',
-        label: 'Email',
-        placeholder: 'jan@firma.cz',
-        icon: 'mdi-email',
-        cols: 6
-    }
-]);
+type FormFieldKey = keyof typeof contactFormData.value
+
+interface FormField {
+    model: FormFieldKey
+    label: string
+    placeholder: string
+    icon: string
+    cols: number
+}
+
+const formFields: FormField[] = [
+    { model: 'name', label: 'Jméno a příjmení', placeholder: 'Jan Novák', icon: 'mdi-account', cols: 6 },
+    { model: 'company', label: 'Název firmy', placeholder: 'Firma s.r.o.', icon: 'mdi-domain', cols: 6 },
+    { model: 'phone', label: 'Telefon', placeholder: '+420 123 456 789', icon: 'mdi-phone', cols: 6 },
+    { model: 'email', label: 'Email', placeholder: 'jan@firma.cz', icon: 'mdi-email', cols: 6 },
+]
 </script>
-
-<style scoped>
-.contact-info-card {
-    background: linear-gradient(135deg, rgb(var(--v-theme-primary)) 0%, rgba(var(--v-theme-primary-darken-1), 1) 100%) !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.contact-info-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(var(--v-theme-primary-rgb), 0.3) !important;
-}
-
-.contact-card-decoration {
-    position: absolute;
-    top: -50px;
-    right: -50px;
-    width: 150px;
-    height: 150px;
-    background: rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.contact-step {
-    transition: transform 0.2s ease;
-}
-
-.contact-step:hover {
-    transform: translateX(8px);
-}
-
-.standard-card {
-    border: 2px solid rgba(var(--v-theme-primary), 0.1);
-    transition: all 0.3s ease;
-}
-
-.standard-card:hover {
-    border-color: rgba(var(--v-theme-primary), 0.3);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
-}
-
-.standard-card-accent {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(to bottom, rgb(var(--v-theme-primary)) 0%, transparent 100%);
-}
-
-@media (max-width: 959px) {
-
-    .contact-info-card,
-    .standard-card {
-        margin-bottom: 16px;
-    }
-}
-</style>

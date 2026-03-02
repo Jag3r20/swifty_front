@@ -1,35 +1,36 @@
 import '@mdi/font/css/materialdesignicons.css'
 import 'vuetify/styles'
 import { createVuetify } from 'vuetify'
+import { colors } from '~/constants/colors'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const light = {
     dark: false,
     colors: {
-      primary: '#FF7E47',
-      secondary: '#909CC2',
-      background: '#F5F5F5',
-      surface: '#1C1D21',
-      text: '#000000',
-      error: '#D32F2F',
-      info: '#0288D1',
-      success: '#388E3C',
-      warning: '#FBC02D',
+      primary: colors.primary,
+      secondary: colors.secondary,
+      background: colors.light.background,
+      surface: colors.light.surface,
+      text: colors.light.text,
+      error: colors.error.light,
+      info: colors.info.light,
+      success: colors.success.light,
+      warning: colors.warning.light,
     },
   }
 
   const dark = {
     dark: true,
     colors: {
-      primary: '#FF7E47',
-      secondary: '#909CC2',
-      background: '#1C1D21',
-      surface: '#212121',
-      text: '#FFFFFF',
-      error: '#EF9A9A',
-      info: '#81D4FA',
-      success: '#A5D6A7',
-      warning: '#FFD54F',
+      primary: colors.primary,
+      secondary: colors.secondary,
+      background: colors.dark.background,
+      surface: colors.dark.surface,
+      text: colors.dark.text,
+      error: colors.error.dark,
+      info: colors.info.dark,
+      success: colors.success.dark,
+      warning: colors.warning.dark,
     },
   }
 

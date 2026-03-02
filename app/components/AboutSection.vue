@@ -80,56 +80,29 @@
     </div>
 </template>
 
-<script setup>
-import { ref, computed } from 'vue';
-import { useDisplay } from 'vuetify';
+<script setup lang="ts">
+import { onMounted } from 'vue'
+import { useDisplay } from 'vuetify'
+import { useGsapAnimation } from '~/composables/useGsapAnimation'
 
-const display = useDisplay();
+const display = useDisplay()
+const { slideFrom } = useGsapAnimation()
+
+onMounted(() => {
+    slideFrom('.about-us-title-1', 'right')
+    slideFrom('.about-us-title-2', 'left')
+    slideFrom('.about-us-text-1', 'right', { delay: 0.2 })
+    slideFrom('.about-us-text-2', 'left', { delay: 0.2 })
+})
 
 const features = ref([
     'Individuální přístup ke každému projektu',
     'Důraz na kvalitu materiálů i zpracování',
     'Realizace bez zbytečných prostojů',
     'Férová komunikace a dodržení domluvených termínů',
-    'Spokojenost zákazníka na prvním místě'
-]);
+    'Spokojenost zákazníka na prvním místě',
+])
 
-const mobileHeight = computed(() => display.mdAndUp.value ? 600 : 400);
-const imageClass = computed(() => display.mdAndUp.value ? 'd-none d-md-block' : 'd-md-none');
+const mobileHeight = computed(() => display.mdAndUp.value ? 600 : 400)
+const imageClass = computed(() => display.mdAndUp.value ? 'd-none d-md-block' : 'd-md-none')
 </script>
-
-<style scoped>
-.small-image-overlay {
-    position: absolute;
-    top: 50%;
-    right: -50px;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 60%;
-}
-
-.small-image-overlay-left {
-    position: absolute;
-    top: 50%;
-    left: -50px;
-    transform: translateY(-50%);
-    z-index: 2;
-    width: 60%;
-}
-
-.white-outline {
-    border: 20px solid rgb(var(--v-theme-background));
-}
-
-@media (max-width: 960px) {
-    .small-image-overlay {
-        right: -30px;
-        width: 50%;
-    }
-
-    .small-image-overlay-left {
-        left: -30px;
-        width: 50%;
-    }
-}
-</style>
