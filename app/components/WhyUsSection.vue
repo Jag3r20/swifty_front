@@ -2,7 +2,7 @@
     <div>
         <SectionTitle title="Proč My" />
 
-        <v-container fluid class="px-16 pb-16" id="proc-my">
+        <v-container fluid class="px-4 px-md-8 px-lg-16 pb-16" id="proc-my">
             <v-row class="align-center">
                 <v-col cols="12" md="6" class="d-flex flex-column justify-center">
                     <h4 class="text-primary text-h3 mb-2">PROČ SWIFTY</h4>
@@ -50,16 +50,16 @@
                             Nevěříte? Zkuste to <span class="text-primary">ZDARMA</span>
                         </h3>
                         <span class="text-body-2 text-md-body-1 text-grey d-block">
-                            Chápeme, že papír snese všechno. Proto vám nabízíme aplikaci
-                            zkušebního vzorku (do 10 m²) přímo ve vašem provozu.
+                            Slova nestačí? Uděláme vám zkušební vzorek přímo ve vašem provozu.
                             <span class="d-none d-md-inline"><br></span>
                             <span class="d-md-none"> </span>
-                            Sami si ověříte kvalitu a rychlost.
+                            Ověříte si kvalitu na vlastní oči.
                         </span>
                     </v-col>
                     <v-col cols="12" md="4" class="d-flex justify-center justify-md-end align-center mt-4 mt-md-0">
                         <v-btn color="white" class="font-weight-bold text-uppercase cta-sample-btn" size="x-large" block
-                            :class="{ 'text-h6': $vuetify.display.mdAndUp, 'text-body-1': $vuetify.display.smAndDown }">
+                            :class="{ 'text-h6': $vuetify.display.mdAndUp, 'text-body-1': $vuetify.display.smAndDown }"
+                            @click="(e: Event) => onNavItemClick(e, kontaktItem)">
                             Chci vzorek zdarma
                         </v-btn>
                     </v-col>
@@ -71,9 +71,12 @@
 
 <script setup lang="ts">
 import { useGsapAnimation } from '~/composables/useGsapAnimation'
+import { navigationItems, useNavigation } from '~/composables/useNavigation'
 
 const { $gsap } = useNuxtApp()
 const { staggerIn } = useGsapAnimation()
+const { onNavItemClick } = useNavigation()
+const kontaktItem = navigationItems.find(i => i.to === '#kontakt')!
 
 onMounted(() => {
     staggerIn('.info-card', { trigger: '#proc-my' })
@@ -83,7 +86,7 @@ const cards = ref([
     {
         title: 'BEZ OMEZENÍ',
         icon: 'mdi-cancel',
-        content: 'Pracujeme, zatímco vy fungujete dál.\nMontáž plánujeme tak, aby váš provoz nemusel stát.',
+        content: 'Pracujeme, zatímco vy fungujete dál. Montáž plánujeme tak, aby váš provoz nemusel stát.',
     },
     {
         title: 'RYCHLOST',
@@ -93,12 +96,12 @@ const cards = ref([
     {
         title: 'KVALITA',
         icon: 'mdi-wall',
-        content: 'Každý detail má své místo. Používáme kvalitní materiály, dbáme na precizní zpracování a na výsledek dáváme záruku 5 let.',
+        content: 'Každý detail má své místo. Používáme kvalitní materiály, dbáme na precizní zpracování a za výsledek ručíme.',
     },
     {
         title: 'SPOLUPRÁCE',
         icon: 'mdi-hand-heart',
-        content: 'Záleží nám na tom, abyste byli spokojení.\nNasloucháme a hledáme nejlepší řešení společně s vámi.',
+        content: 'Záleží nám na tom, abyste byli spokojení. Nasloucháme a hledáme nejlepší řešení společně s vámi.',
     },
 ])
 

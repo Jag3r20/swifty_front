@@ -173,7 +173,7 @@ export const projects: Project[] = [
     image: '/projekty/projekt5/img1.jpg',
     showcase: {
       title: 'KOMPLETNÍ POVRSTVENÍ ZÁKLADU ZA 2 DNY',
-      duration: '2 dny',
+      duration: '−1 den',
       mode: 'Zrychlený EPT',
     },
     features: [
@@ -198,7 +198,7 @@ export const projects: Project[] = [
     ],
     footer: [
       { title: 'Realizace', description: 'Leden 2026' },
-      { title: 'Typ', description: 'Základní stěrka + EPT' },
+      { title: 'Úspora', description: '1 pracovní den' },
     ],
   },
   {
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     image: '/projekty/projekt6/img1.jpg',
     showcase: {
       title: 'SANACE 30 BM TRHLIN VČETNĚ NÁTĚRŮ ZA 2 DNY',
-      duration: '2 dny',
+      duration: '−1 den',
       mode: 'Zrychlený systém',
     },
     features: [
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     ],
     footer: [
       { title: 'Realizace', description: 'Leden 2026' },
-      { title: 'Úspora', description: 'Minimální prostoje' },
+      { title: 'Úspora', description: '1 pracovní den' },
     ],
   },
 ]

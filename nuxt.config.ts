@@ -4,6 +4,13 @@ import vuetify from 'vite-plugin-vuetify'
 // Run: npx nuxi module add @nuxt/fonts  — then remove the preconnect/stylesheet links below.
 
 export default defineNuxtConfig({
+  runtimeConfig: {
+    public: {
+      posthogKey: process.env.POSTHOG_KEY || '',
+      posthogHost: process.env.POSTHOG_HOST || 'https://eu.i.posthog.com',
+    },
+  },
+
   css: [
     'vuetify/styles',
     '@mdi/font/css/materialdesignicons.css',

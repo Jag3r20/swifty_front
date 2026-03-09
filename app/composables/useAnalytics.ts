@@ -9,67 +9,56 @@ export const useAnalytics = () => {
   const isPending = computed(() => analyticsConsent.value === null)
 
   const initializeConsent = () => {
-    if (process.client) {
-      const stored = localStorage.getItem('cookie-consent')
-      console.log('Cookie consent stored value:', stored) // Debug log
-      if (stored === 'accepted') {
-        analyticsConsent.value = true
-        enableAnalytics()
-      } else if (stored === 'rejected') {
-        analyticsConsent.value = false
-        disableAnalytics()
-      } else {
-        analyticsConsent.value = null
-      }
-    } else {
-      // On server side, default to pending
+    if (!process.client) {
       analyticsConsent.value = null
+      return
     }
+    const stored = localStorage.getItem('cookie-consent')
+    if (stored === 'accepted') {
+      analyticsConsent.value = true
+      enableAnalytics()
+    } else if (stored === 'rejected') {
+      analyticsConsent.value = false
+    }
+    // else: remains null → banner stays visible
   }
 
   const acceptAnalytics = () => {
-    if (process.client) {
-      localStorage.setItem('cookie-consent', 'accepted')
-      analyticsConsent.value = true
-      enableAnalytics()
-    }
+    if (!process.client) return
+    localStorage.setItem('cookie-consent', 'accepted')
+    analyticsConsent.value = true
+    enableAnalytics()
   }
 
   const rejectAnalytics = () => {
-    if (process.client) {
-      localStorage.setItem('cookie-consent', 'rejected')
-      analyticsConsent.value = false
-      disableAnalytics()
-    }
+    if (!process.client) return
+    localStorage.setItem('cookie-consent', 'rejected')
+    analyticsConsent.value = false
+    disableAnalytics()
   }
 
   const enableAnalytics = () => {
-    if (process.client && hasConsent.value) {
-      // Enable gtag
-      if (window.gtag) {
-        window.gtag('consent', 'update', {
-          analytics_storage: 'granted'
-        })
-      }
+    if (!process.client) return
+    const { $posthog } = useNuxtApp()
+    if ($posthog) {
+      $posthog.opt_in_capturing()
+      $posthog.capture('$pageview')
     }
   }
 
   const disableAnalytics = () => {
-    if (process.client) {
-      // Disable gtag
-      if (window.gtag) {
-        window.gtag('consent', 'update', {
-          analytics_storage: 'denied'
-        })
-      }
+    if (!process.client) return
+    const { $posthog } = useNuxtApp()
+    if ($posthog) {
+      $posthog.opt_out_capturing()
     }
   }
 
   const resetConsent = () => {
-    if (process.client) {
-      localStorage.removeItem('cookie-consent')
-      analyticsConsent.value = null
-    }
+    if (!process.client) return
+    localStorage.removeItem('cookie-consent')
+    analyticsConsent.value = null
+    disableAnalytics()
   }
 
   return {
@@ -81,13 +70,6 @@ export const useAnalytics = () => {
     rejectAnalytics,
     enableAnalytics,
     disableAnalytics,
-    resetConsent
-  }
-}
-
-// Global type declaration for gtag
-declare global {
-  interface Window {
-    gtag: (...args: any[]) => void
+    resetConsent,
   }
 }

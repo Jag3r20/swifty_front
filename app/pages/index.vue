@@ -2,12 +2,11 @@
     <!-- Hero Section -->
     <HeroSection />
 
-    <!-- Timeline Section -->
-    <TimelineSection />
-
-    <!-- Services Section -->
-    <SectionTitle title="Naše Práce" />
-    <ProjectsSection :services="projects" />
+    <!-- Projects Section -->
+    <section id="nase-prace">
+        <SectionTitle title="Naše Práce" />
+        <ProjectsSection :services="projects" />
+    </section>
 
     <!-- Why Us Section -->
     <WhyUsSection />
@@ -20,6 +19,9 @@
 
     <!-- About Section -->
     <AboutSection />
+
+    <!-- Timeline Section -->
+    <TimelineSection />
 
     <!-- Contact Section -->
     <ContactSection />

@@ -53,21 +53,21 @@ onBeforeUnmount(() => {
 const steps = ref([
     {
         title: 'Domluva',
-        description: 'Technická analýza zdarma. Nezávazně přijedeme k Vám a provedeme odbornou prohlídku Vašeho podkladu, pro nejlepší řešení na míru.',
+        description: 'Přijedeme, prohlédneme podklad a navrhneme řešení na míru. Zdarma a nezávazně.',
         icon: 'mdi-handshake',
         image: '/handshake.webp',
         avatarColor: 'surface'
     },
     {
         title: 'Provedení',
-        description: 'Rychlá realizace bez  prachu a zápachu. Využíváme technologii bezprašného broušení a rychleschnoucích materiálů pro minimální narušení Vašeho provozu.',
+        description: 'Realizace bez prachu, zápachu a zbytečných prostojů. Rychleschnoucí materiály = minimální omezení provozu.',
         icon: 'mdi-hammer-wrench',
         image: '/bratislava/img5.webp',
         avatarColor: 'primary'
     },
     {
         title: 'Předání',
-        description: 'Okamžité využití. Po zaschnutí poslední vrstvy je podlaha připravena k užití.',
+        description: 'Hotovo. Podlaha je pochozí okamžitě po dokončení.',
         icon: 'mdi-gift-outline',
         image: '/fotecky/OSHP.png',
         avatarColor: 'primary'

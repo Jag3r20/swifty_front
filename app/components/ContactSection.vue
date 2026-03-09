@@ -2,15 +2,14 @@
     <div>
         <SectionTitle title="Kontakt" />
         
-        <v-container fluid class="pb-16 px-8" id="kontakt">
+        <v-container fluid class="pb-16 px-4 px-sm-8" id="kontakt">
             <v-row class="align-stretch">
                 <!-- Left Side: Title, Text, and Info Boxes -->
                 <v-col cols="12" lg="7">
                     <h2 class="text-h2 font-weight-bold mb-4">Kontaktujte Nás</h2>
                     <p class="text-body-1 mb-8 text-grey-darken-1">
-                        Jsme připraveni odpovědět na všechny vaše dotazy, vysvětlit postup a navrhnout nejlepší řešení
-                        přesně pro váš provoz. Stačí nás kontaktovat — ozveme se vám co nejdříve a domluvíme si další
-                        kroky. Rychlá domluva, férový přístup, jasná nabídka.
+                        Napište nám — ozveme se do 24 hodin s nezávaznou kalkulací.
+                        Rychlá domluva, jasná nabídka.
                     </p>
 
                     <!-- Process Info Card -->
@@ -60,10 +59,10 @@
 
                 <!-- Contact Form -->
                 <v-col cols="12" lg="5" class="d-flex">
-                    <v-card color="surface" flat class="pa-8 flex-grow-1 d-flex flex-column">
+                    <v-card color="surface" flat class="pa-4 pa-sm-6 pa-md-8 flex-grow-1 d-flex flex-column">
                         <v-form ref="contactForm" class="d-flex flex-column flex-grow-1">
                             <v-row class="mb-4">
-                                <v-col v-for="field in formFields" :key="field.model" :cols="field.cols || 6">
+                                <v-col v-for="field in formFields" :key="field.model" cols="12" :sm="field.cols || 6">
                                     <span class="text-primary text-body-2 font-weight-medium">{{ field.label }}</span>
                                     <v-text-field v-model="contactFormData[field.model]" :placeholder="field.placeholder"
                                         variant="solo-filled" density="compact" bg-color="grey-darken-3" hide-details flat>
@@ -88,8 +87,9 @@
                             
                             <v-row class="mt-auto">
                                 <v-col cols="12" class="pt-4 d-flex justify-end">
-                                    <v-btn color="primary" size="default" class="font-weight-bold text-uppercase px-6">
-                                        Odeslat
+                                    <v-btn color="primary" size="default" class="font-weight-bold text-uppercase px-6"
+                                        :loading="isSubmitting" :disabled="isSubmitted" @click="handleSubmit">
+                                        {{ isSubmitted ? 'Odesláno ✓' : 'Odeslat' }}
                                     </v-btn>
                                 </v-col>
                             </v-row>
@@ -102,14 +102,17 @@
 </template>
 
 <script setup lang="ts">
+const { submitForm } = useForm()
 
-const contactFormData = ref({
-    name: '',
-    company: '',
-    phone: '',
-    email: '',
-    message: ''
-});
+
+const contactFormData = ref<ContactFormData>({
+  name: '',
+  company: '',
+  phone: '',
+  email: '',
+  message: ''
+})
+
 
 const processSteps = ref([
     {
@@ -141,8 +144,8 @@ const standardFeatures = ref([
         icon: 'mdi-clock-fast'
     },
     {
-        title: '5 let Záruka',
-        description: 'Záruka na práci i materiál',
+        title: 'Záruka',
+        description: 'Ručíme za práci i materiál',
         icon: 'mdi-shield-check'
     }
 ]);
@@ -163,4 +166,18 @@ const formFields: FormField[] = [
     { model: 'phone', label: 'Telefon', placeholder: '+420 123 456 789', icon: 'mdi-phone', cols: 6 },
     { model: 'email', label: 'Email', placeholder: 'jan@firma.cz', icon: 'mdi-email', cols: 6 },
 ]
+
+const isSubmitting = ref(false)
+const isSubmitted = ref(false)
+
+async function handleSubmit() {
+    isSubmitting.value = true
+
+    submitForm(contactFormData.value)
+
+    // TODO: Wire to actual backend API
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    isSubmitting.value = false
+    isSubmitted.value = true
+}
 </script>

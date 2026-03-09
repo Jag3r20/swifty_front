@@ -8,10 +8,11 @@ export interface NavItem {
 }
 
 export const navigationItems: NavItem[] = [
-  { text: 'Průběh spolupráce', to: '#prubeh-spoluprace' },
+  { text: 'Naše Práce', to: '#nase-prace' },
   { text: 'Proč my', to: '#proc-my' },
   { text: 'Naše Technologie', to: '#nase-technologie' },
   { text: 'O nás', to: '#o-nas' },
+  { text: 'Průběh spolupráce', to: '#prubeh-spoluprace' },
   { text: 'Kontakt', to: '#kontakt' },
 ]
 
@@ -50,9 +51,9 @@ export const useNavigation = () => {
 
     gsap.registerPlugin(ScrollToPlugin)
     gsap.to(window, {
-      duration: 0.8,
+      duration: 0.2,
       ease: 'power3.out',
-      scrollTo: { y: target.offsetTop - 80 },
+      scrollTo: { y: target.offsetTop - 30 },
     })
   }
 

@@ -9,6 +9,32 @@
 
 
 // ════════════════════════════════════════
+// ErrorPage
+// ════════════════════════════════════════
+
+.error-page {
+  min-height: 100vh;
+  background: rgb(var(--v-theme-background));
+}
+
+.error-code {
+  font-size: clamp(6rem, 20vw, 12rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  opacity: 0.15;
+  margin-bottom: -1rem;
+  user-select: none;
+}
+
+.error-description {
+  color: rgba(var(--v-theme-on-surface), 0.65);
+  max-width: 480px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+
+// ════════════════════════════════════════
 // SectionTitle
 // ════════════════════════════════════════
 
@@ -126,8 +152,8 @@
 // ════════════════════════════════════════
 
 .app-bar {
-  transition: all var(--t-normal);
   border-bottom: 1px solid transparent;
+  transition: border-bottom var(--t-normal), box-shadow var(--t-normal);
 }
 
 .app-bar-scrolled {
@@ -632,6 +658,38 @@
   box-shadow: none !important;
 }
 
+.cookie-consent-text {
+  color: rgba(var(--v-theme-on-surface), 0.75);
+  line-height: 1.6;
+}
+
+.cookie-consent-muted {
+  color: rgba(var(--v-theme-on-surface), 0.5);
+  margin-top: 2px;
+}
+
+.cookie-consent-details {
+  background: rgba(var(--v-theme-surface-variant), 0.5);
+  border: 1px solid rgba(var(--v-theme-primary), 0.12);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.cookie-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cookie-consent-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 
 // ════════════════════════════════════════
 // ProjectsSection (card grid)
@@ -643,7 +701,7 @@
 
 .project-card {
   border: 1px solid var(--border-color);
-  transition: all var(--t-elastic);
+  transition: transform 0.35s var(--ease-smooth), box-shadow var(--t-elastic);
 
   &:hover {
     transform: translateY(-6px);

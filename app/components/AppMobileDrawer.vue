@@ -74,10 +74,11 @@ const { navigationItems, drawer, isActive, onNavItemClick } = useNavigation()
 const { isDark, toggleTheme } = useThemeToggle()
 
 const MENU_ICONS = [
-  'mdi-list-status',
+  'mdi-briefcase-outline',
   'mdi-star-circle-outline',
   'mdi-layers-outline',
   'mdi-information-outline',
+  'mdi-list-status',
   'mdi-email-outline',
 ]
 

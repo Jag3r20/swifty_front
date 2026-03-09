@@ -1,6 +1,6 @@
 <template>
     <div>
-        <SectionTitle title="O-Nás" />
+        <SectionTitle title="O Nás" />
         
         <v-container fluid id="o-nas" class="px-4 px-md-16">
             <!-- First Section -->
@@ -20,17 +20,16 @@
                 
                 <v-col cols="12" md="6">
                     <h3 class="text-h4 text-md-h2 font-weight-bold mb-4 mb-md-6 about-us-title-1">
-                        TOHLE JSME MY
+                        RYCHLE A BEZ OMEZENÍ
                     </h3>
                     <p class="text-body-1 text-md-h6 mb-6 mb-md-8 about-us-text-1">
-                        Za každou podlahou, kterou děláme, stojí lidé, kteří svou práci berou vážně. Máme rádi, když
-                        všechno běží hladce — <span class="text-primary">bez zdržení, bez stresu, bez omezení</span>.
-                        Věříme, že kvalitní výsledek vzniká tehdy, když si rozumíme s vámi i mezi sebou. Proto stavíme na
-                        otevřené komunikaci a poctivé práci od začátku až do předání.
+                        Jsme tým, který staví na dvou věcech — <span class="text-primary">rychlosti a spolehlivosti</span>.
+                        Každou zakázku plánujeme tak, aby váš provoz běžel dál bez omezení.
+                        Od prvního kontaktu po předání — jasně, rychle, bez zbytečností.
                     </p>
                     
                     <v-list class="bg-transparent pa-0">
-                        <v-list-item v-for="item in features" :key="item" class="pa-0 mb-2">
+                        <v-list-item v-for="item in featuresSpeed" :key="item" class="pa-0 mb-2">
                             <template v-slot:prepend>
                                 <v-icon color="primary" size="small">mdi-check-circle</v-icon>
                             </template>
@@ -44,17 +43,15 @@
             <v-row class="mt-6 mb-8 mb-md-16 align-center justify-center">
                 <v-col cols="12" md="6">
                     <h3 class="text-h4 text-md-h2 font-weight-bold mb-4 mb-md-6 about-us-title-2">
-                        PROČ SI VYBRAT NÁS
+                        NÁŠ PŘÍSTUP
                     </h3>
                     <p class="text-body-1 text-md-h6 mb-6 mb-md-8 about-us-text-2">
-                        Věříme, že dobrá práce začíná poctivým přístupem. Nejde jen o samotnou podlahu, ale o celý proces
-                        – od prvního kontaktu až po poslední detail. Každý projekt bereme osobně, protože víme, že i malá
-                        zakázka může mít velký dopad. S námi získáte jistotu, že všechno proběhne <span
-                            class="text-primary">včas, čistě a bez zbytečných starostí</span>.
+                        Férový přístup, jasné termíny. Realizace proběhne <span
+                            class="text-primary">včas a bez kompromisů</span> — ať je to 50 m² nebo celá hala.
                     </p>
                     
                     <v-list class="bg-transparent pa-0">
-                        <v-list-item v-for="item in features" :key="item" class="pa-0 mb-2">
+                        <v-list-item v-for="item in featuresApproach" :key="item" class="pa-0 mb-2">
                             <template v-slot:prepend>
                                 <v-icon color="primary" size="small">mdi-check-circle</v-icon>
                             </template>
@@ -95,12 +92,20 @@ onMounted(() => {
     slideFrom('.about-us-text-2', 'left', { delay: 0.2 })
 })
 
-const features = ref([
-    'Individuální přístup ke každému projektu',
-    'Důraz na kvalitu materiálů i zpracování',
+const featuresSpeed = ref([
     'Realizace bez zbytečných prostojů',
-    'Férová komunikace a dodržení domluvených termínů',
-    'Spokojenost zákazníka na prvním místě',
+    'Práce za plného provozu',
+    'Rychleschnoucí materiály místo klasických technologií',
+    'Jasný termín a férová cena od první kalkulace',
+    'Ručíme za práci i materiál',
+])
+
+const featuresApproach = ref([
+    'Osobní přístup ke každé zakázce',
+    'Přímá komunikace bez prostředníků',
+    'Transparentní kalkulace bez skrytých nákladů',
+    'Zkušený tým s praxí v průmyslových provozech',
+    'Dodržení domluvených termínů',
 ])
 
 const mobileHeight = computed(() => display.mdAndUp.value ? 600 : 400)

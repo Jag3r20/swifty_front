@@ -12,11 +12,7 @@ $body-font-family: 'Tomorrow', sans-serif;
 /* ─── Card base ─── */
 .v-card {
   box-shadow: var(--shadow-md) !important;
-  transition: box-shadow var(--t-normal) !important;
-
-  &:hover {
-    box-shadow: var(--shadow-lg) !important;
-  }
+  transition: box-shadow var(--t-normal), transform 0.35s var(--ease-smooth) !important;
 }
 
 /* ─── Smooth transition on interactive Vuetify elements ─── */

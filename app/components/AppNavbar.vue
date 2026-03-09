@@ -1,5 +1,5 @@
 <template>
-    <v-app-bar app color="background" elevation="0" class="app-bar d-flex px-4 px-md-8 py-2"
+    <v-app-bar app color="background" elevation="0" class="app-bar d-flex px-4 px-md-8" 
         :class="{ 'app-bar-scrolled': isScrolled }" aria-label="main navigation">
         <!-- Logo -->
         <v-img v-if="!isMobile" :src="isDark ? '/logo_dark_mode.png' : '/logo_light_mode.png'" alt="Podlahy Swifty"
@@ -53,14 +53,35 @@ import { useThemeToggle } from '~/composables/useThemeToggle'
 
 const { navigationItems, drawer, isActive, handleLogoClick, onNavItemClick } = useNavigation()
 const { isDark, toggleThemeWithAnimation } = useThemeToggle()
+const { $gsap } = useNuxtApp()
 
 const contactItem = navigationItems.find(i => i.to === '#kontakt')!
 
-defineProps<{ isMobile: boolean; isScrolled: boolean }>()
+const props = defineProps<{ isMobile: boolean; isScrolled: boolean }>()
 
 const themeIconRef = ref<{ $el: HTMLElement } | null>(null)
 
 function handleThemeToggle() {
     toggleThemeWithAnimation(themeIconRef.value?.$el ?? null)
 }
+
+// Animate navbar padding with GSAP (CSS transitions can't beat Vuetify's JS height recalc)
+onMounted(() => {
+    const bar = document.querySelector('.app-bar') as HTMLElement
+    if (bar) {
+        $gsap.set(bar, { paddingTop: 24, paddingBottom: 24 })
+    }
+})
+
+watch(() => props.isScrolled, (scrolled) => {
+    const bar = document.querySelector('.app-bar') as HTMLElement
+    if (!bar) return
+    $gsap.to(bar, {
+        paddingTop: scrolled ? 8 : 24,
+        paddingBottom: scrolled ? 8 : 24,
+        duration: 0.4,
+        ease: 'power2.out',
+        overwrite: true,
+    })
+})
 </script>

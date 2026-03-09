@@ -19,8 +19,9 @@
                     </h1>
 
                     <p class="hero-subtitle text-h6 mb-8 text-medium-emphasis font-weight-regular">
-                        Podlaha, která <span class="text-primary font-weight-bold">vydrží</span> přetížení.
-                        Realizace, která <span class="text-primary font-weight-bold">nezastaví</span> váš provoz.
+                        Podlaha, která
+                        <span class="text-primary font-weight-bold">vydrží</span> Realizace, která <span
+                            class="text-primary font-weight-bold">nezastaví</span> provoz
                     </p>
 
                     <div class="hero-features mb-10">
@@ -60,7 +61,7 @@
 
                 <!-- Image Column -->
                 <v-col cols="12" lg="7" class="pa-0 hero-image-col">
-                    <v-img src="/bratislava/img4.webp" alt="Profesionální pokládka podlah" cover height="100vh"
+                    <v-img src="/hero.png" alt="Profesionální pokládka podlah" cover height="100vh"
                         class="hero-image" />
                     <div class="hero-image-overlay"></div>
                 </v-col>
@@ -73,8 +74,7 @@
 
             <!-- Image with gradient blend at the bottom -->
             <div class="hero-mobile-image-wrap">
-                <v-img src="/bratislava/img4.webp" alt="Profesionální pokládka podlah" cover
-                    class="hero-mobile-img" />
+                <v-img src="/hero.png" alt="Profesionální pokládka podlah" cover class="hero-mobile-img" />
                 <div class="hero-mobile-img-overlay"></div>
             </div>
 
@@ -92,8 +92,9 @@
                 </h1>
 
                 <p class="hero-subtitle text-body-1 mb-6 text-medium-emphasis">
-                    Podlaha, která <span class="text-primary font-weight-bold">vydrží</span>.
-                    Realizace, která <span class="text-primary font-weight-bold">nezastaví</span> provoz.
+                   Podlaha, která
+                        <span class="text-primary font-weight-bold">vydrží</span> Realizace, která <span
+                            class="text-primary font-weight-bold">nezastaví</span> provoz
                 </p>
 
                 <!-- Compact feature chips -->
@@ -153,14 +154,14 @@ interface Stat {
 const features: Feature[] = [
     { icon: 'mdi-account-check', text: 'Profesionální a zkušený tým', shortText: 'Profesionální tým' },
     { icon: 'mdi-clock-fast', text: 'Rychlost bez kompromisu kvality', shortText: 'Rychlost a kvalita' },
-    { icon: 'mdi-shield-check', text: '5 let záruka na práci', shortText: '5 let záruka' },
+    { icon: 'mdi-shield-check', text: 'Ručíme za kvalitu naší práce', shortText: 'Ručíme za práci' },
     { icon: 'mdi-factory', text: 'Montáž za plného provozu', shortText: 'Za provozu' },
 ]
 
 const stats: Stat[] = [
     { value: '100%', label: 'Kvalita' },
     { value: '0%', label: 'Prostoje' },
-    { value: '5 let', label: 'Záruka' },
+    { value: '100%', label: 'Záruka' },
 ]
 
 // Smooth-scroll targets (reuses the same GSAP scroll logic as the navbar)

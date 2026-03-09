@@ -98,7 +98,7 @@
                 </v-col>
                 <v-col cols="auto">
                     <p class="text-body-2">
-                        &copy; 2025 Podlahy <span class="text-primary">SWIFTY</span>. Všechna práva vyhrazena.
+                        &copy; 2026 Podlahy <span class="text-primary">SWIFTY</span>. Všechna práva vyhrazena.
                     </p>
                 </v-col>
             </v-row>
@@ -121,15 +121,15 @@ const { navigationItems, handleLogoClick, onNavItemClick } = useNavigation()
 const faqs = [
     {
         question: 'Jak dlouho trvá realizace?',
-        answer: 'Běžné projekty dokončíme do 72 hodin. U větších ploch pracujeme etapově, aby váš provoz nebyl omezen.',
+        answer: 'Menší plochy zvládneme za 24–48 hodin. U větších projektů pracujeme etapově, aby váš provoz nebyl omezen.',
     },
     {
         question: 'Jakou záruku poskytujete?',
-        answer: 'Na naše podlahy poskytujeme záruku až 5 let na celistvost povrchu a materiálové vady.',
+        answer: 'Na naše podlahy poskytujeme záruku na celistvost povrchu a materiálové vady. Konkrétní podmínky záruky řešíme individuálně ke každé zakázce.',
     },
     {
-        question: 'Pracujete i o víkendech?',
-        answer: 'Ano, realizujeme zakázky i o víkendech a svátcích, aby váš provoz nebyl přerušen.',
+        question: 'Jaké materiály používáte?',
+        answer: 'Specializujeme se na epoxidové, polyuretanové a průmyslové betonové podlahy. Všechny materiály jsou od renomovaných výrobců s certifikací pro průmyslové použití.',
     },
 ]
 </script>
