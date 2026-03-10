@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
+    "@nuxtjs/sitemap": "^7.6.0",
     "gsap": "^3.13.0",
     "nodemailer": "^8.0.2",
     "nuxt": "^4.0.1",

@@ -4,6 +4,11 @@ import vuetify from 'vite-plugin-vuetify'
 // Run: npx nuxi module add @nuxt/fonts  — then remove the preconnect/stylesheet links below.
 
 export default defineNuxtConfig({
+  site: {
+    url: 'https://www.podlahyswifty.cz',
+    name: 'Podlahy Swifty',
+  },
+
   runtimeConfig: {
     public: {
       posthogKey: process.env.POSTHOG_KEY || '',
@@ -31,7 +36,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Specializujeme se na průmyslové podlahy, epoxidové nátěry a polyuretanové povrchy. Realizace za provozu, záruka kvality.',
+            'Rychlé průmyslové podlahy Brno — epoxidové nátěry a polyuretanové povrchy. Realizace za provozu bez prostojů. Kontaktujte nás pro cenovou nabídku.',
         },
         { name: 'theme-color', content: '#FF7E47' },
       ],
@@ -43,6 +48,7 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Tomorrow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap',
         },
+        { rel: 'icon', type: 'image/x-icon', href: '/logo_ikona.svg' },
       ],
     },
   },

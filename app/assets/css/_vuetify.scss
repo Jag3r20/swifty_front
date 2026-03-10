@@ -23,6 +23,15 @@ button,
   transition: all var(--t-normal) !important;
 }
 
+/* ─── Avatar primary glow shadow ─── */
+.v-avatar.avatar-shadow {
+box-shadow: 15px 10px 0 rgb(var(--v-theme-primary)) !important;
+transition: all var(--t-elastic) !important;
+}
+
+.v-avatar.avatar-shadow:hover {
+box-shadow: 25px 10px 0 rgb(var(--v-theme-primary)) !important;
+}
 /* ─── Focus-visible accessibility ─── */
 *:focus-visible {
   outline: 2px solid rgb(var(--v-theme-primary));

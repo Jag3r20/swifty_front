@@ -9,7 +9,11 @@
                 lg="4"
                 class="project-card-col"
             >
-                <v-card class="project-card h-100 bg-background" elevation="0">
+                <v-card
+                    class="project-card h-100 bg-background"
+                    elevation="0"
+                    @click="selectedProject = project; dialogOpen = true"
+                >
                     <!-- Image with overlay chips -->
                     <div class="project-card-media position-relative overflow-hidden">
                         <v-img
@@ -94,6 +98,8 @@
             </v-col>
         </v-row>
     </v-container>
+
+    <ProjectDetailDialog v-model="dialogOpen" :project="selectedProject" />
 </template>
 
 <script setup lang="ts">
@@ -103,6 +109,9 @@ import { useGsapAnimation } from '~/composables/useGsapAnimation'
 const props = defineProps<{ services: Project[] }>()
 
 const projects = computed(() => props.services)
+
+const selectedProject = ref<Project | null>(null)
+const dialogOpen = ref(false)
 
 const { staggerUp } = useGsapAnimation()
 

@@ -198,6 +198,14 @@
 </template>
 
 <script setup lang="ts">
+useSeoMeta({
+    title: 'Ochrana osobních údajů | Podlahy Swifty',
+    description: 'Zásady ochrany osobních údajů společnosti Podlahy Swifty v souladu s GDPR.',
+})
+useHead({
+    link: [{ rel: 'canonical', href: 'https://www.podlahyswifty.cz/ochrana-osobnich-udaju' }],
+})
+
 const sections = [
     { title: 'Správce osobních údajů' },
     { title: 'Rozsah a zdroje údajů' },

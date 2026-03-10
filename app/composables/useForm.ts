@@ -7,8 +7,19 @@ export const useForm = () => {
         return /^\d{9,15}$/.test(digits)
     }
 
-    function submitForm(formData: ContactFormData) {
-        fetch('/api/form/send', {
+    function isValidEmail(email: string): boolean {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        return emailRegex.test(email)
+    }
+
+    async function submitForm(formData: ContactFormData) {
+        if (!isValidPhone(formData.phone)) {
+            throw new Error('Neplatný formát telefonu')
+        }
+        if (!isValidEmail(formData.email)) {
+            throw new Error('Neplatná e-mailová adresa')
+        }
+        await $fetch('/api/form/send', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -21,18 +32,12 @@ export const useForm = () => {
                 message: formData.message
             })
         })
-            .then(response => response.json())
-            .then(data => {
-                console.log('Success:', data);
-            })
-            .catch((error) => {
-                console.error('Error:', error);
-            });
 
-        console.log('Form submitted');
+        return {
+            success: true,
+            message: 'Form submitted successfully'
+        }
     }
-
-
 
     return {
         submitForm,

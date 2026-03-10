@@ -1,7 +1,7 @@
 <template>
     <div>
         <SectionTitle title="Kontakt" />
-        
+
         <v-container fluid class="pb-16 px-4 px-sm-8" id="kontakt">
             <v-row class="align-stretch">
                 <!-- Left Side: Title, Text, and Info Boxes -->
@@ -13,15 +13,17 @@
                     </p>
 
                     <!-- Process Info Card -->
-                    <v-card color="primary" flat class="pa-5 mb-4 contact-info-card position-relative overflow-hidden elevation-4">
+                    <v-card color="primary" flat
+                        class="pa-5 mb-4 contact-info-card position-relative overflow-hidden elevation-4">
                         <div class="contact-card-decoration"></div>
                         <div class="d-flex align-center mb-4">
                             <h3 class="text-h4 font-weight-bold text-on-primary text-uppercase mb-0">
                                 Co se stane po odeslání?
                             </h3>
                         </div>
-                        
-                        <div v-for="step in processSteps" :key="step.title" class="d-flex align-start mb-3 contact-step">
+
+                        <div v-for="step in processSteps" :key="step.title"
+                            class="d-flex align-start mb-3 contact-step">
                             <v-avatar size="32" color="black" class="mr-3 flex-shrink-0">
                                 <v-icon size="18" color="primary">{{ step.icon }}</v-icon>
                             </v-avatar>
@@ -33,7 +35,8 @@
                     </v-card>
 
                     <!-- Standard Info Card -->
-                    <v-card color="surface" flat class="pa-5 standard-card position-relative overflow-hidden elevation-2">
+                    <v-card color="surface" flat
+                        class="pa-5 standard-card position-relative overflow-hidden elevation-2">
                         <div class="standard-card-accent"></div>
                         <v-row>
                             <v-col>
@@ -42,9 +45,10 @@
                                 </div>
                             </v-col>
                         </v-row>
-                        
+
                         <v-row no-gutters class="align-stretch">
-                            <v-col v-for="feature in standardFeatures" :key="feature.title" class="d-flex align-start mb-3">
+                            <v-col v-for="feature in standardFeatures" :key="feature.title"
+                                class="d-flex align-start mb-3">
                                 <v-icon color="primary" size="20" class="mr-3 mt-1">{{ feature.icon }}</v-icon>
                                 <div>
                                     <div class="text-body-2 font-weight-bold">{{ feature.title }}</div>
@@ -54,27 +58,33 @@
                         </v-row>
                     </v-card>
                 </v-col>
-                
+
                 <v-spacer></v-spacer>
 
                 <!-- Contact Form -->
                 <v-col cols="12" lg="5" class="d-flex">
                     <v-card color="surface" flat class="pa-4 pa-sm-6 pa-md-8 flex-grow-1 d-flex flex-column">
+                        <div>
+                            <v-alert v-if="submitError" type="error" variant="tonal" density="compact"
+                                class="d-flex align-center justify-center py-4 contact-submit-alert" closable
+                                @click:close="submitError = null">
+                                {{ submitError }}
+                            </v-alert>
+                        </div>
                         <v-form ref="contactForm" class="d-flex flex-column flex-grow-1">
                             <v-row class="mb-4">
                                 <v-col v-for="field in formFields" :key="field.model" cols="12" :sm="field.cols || 6">
                                     <span class="text-primary text-body-2 font-weight-medium">{{ field.label }}</span>
-                                    <v-text-field v-model="contactFormData[field.model]" :placeholder="field.placeholder"
-                                        variant="solo-filled" density="compact" bg-color="grey-darken-3" hide-details flat>
+                                    <v-text-field v-model="contactFormData[field.model]"
+                                        :placeholder="field.placeholder" variant="solo-filled" density="compact"
+                                        bg-color="grey-darken-3" hide-details flat>
                                         <template v-slot:prepend-inner>
                                             <v-icon size="small" color="grey">{{ field.icon }}</v-icon>
                                         </template>
                                     </v-text-field>
                                 </v-col>
                             </v-row>
-                            
-                            <v-spacer></v-spacer>
-                            
+
                             <v-row class="flex-grow-1">
                                 <v-col cols="12" class="py-1 d-flex flex-column">
                                     <span class="text-primary text-body-2 font-weight-medium">Poznámka</span>
@@ -84,7 +94,7 @@
                                         class="mt-1 flex-grow-1" auto-grow></v-textarea>
                                 </v-col>
                             </v-row>
-                            
+
                             <v-row class="mt-auto">
                                 <v-col cols="12" class="pt-4 d-flex justify-end">
                                     <v-btn color="primary" size="default" class="font-weight-bold text-uppercase px-6"
@@ -106,11 +116,11 @@ const { submitForm } = useForm()
 
 
 const contactFormData = ref<ContactFormData>({
-  name: '',
-  company: '',
-  phone: '',
-  email: '',
-  message: ''
+    name: '',
+    company: '',
+    phone: '',
+    email: '',
+    message: ''
 })
 
 
@@ -170,14 +180,18 @@ const formFields: FormField[] = [
 const isSubmitting = ref(false)
 const isSubmitted = ref(false)
 
+const submitError = ref<string | null>(null)
+
 async function handleSubmit() {
+    submitError.value = null
     isSubmitting.value = true
-
-    submitForm(contactFormData.value)
-
-    // TODO: Wire to actual backend API
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    isSubmitting.value = false
-    isSubmitted.value = true
+    try {
+        await submitForm(contactFormData.value)
+        isSubmitted.value = true
+    } catch (error: any) {
+        submitError.value = error?.message ?? 'Odeslání se nezdařilo. Zkuste to prosím znovu.'
+    } finally {
+        isSubmitting.value = false
+    }
 }
 </script>

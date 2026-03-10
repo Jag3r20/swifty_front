@@ -23,6 +23,7 @@ export interface Project {
   showcase: ProjectShowcase
   features: ProjectFeature[]
   footer: ProjectFooter[]
+  description: string
 }
 
 export const projects: Project[] = [
@@ -60,6 +61,8 @@ export const projects: Project[] = [
       { title: 'Realizace', description: 'Leden 2026' },
       { title: 'Úspora', description: '1 pracovní den' },
     ],
+    description:
+      'Výukové a laserové centrum vyžadovalo přesné technické řešení s minimálním dopadem na provoz. Díky technologii Rapid Penetrace jsme zvládli penetraci i položení těla podlahy v jediném dni — o celý pracovní den rychleji než standardní postup. Výsledkem je podlaha plně přizpůsobená náročným požadavkům laserových a výukových prostor.',
   },
   {
     id: 'vyrobni-hala-ventilace',
@@ -95,12 +98,14 @@ export const projects: Project[] = [
       { title: 'Realizace', description: 'Únor 2026' },
       { title: 'Úspora', description: '2 pracovní dny' },
     ],
+    description:
+      'Pro výrobce ventilačních systémů jsme nahradili tříkrokový systém efektivnějším dvoukrokovým ScCt II — úspora celého pracovního dne hned na začátku. Zrychlené tvrdnutí PU Coatingu pak umožnilo dokončit finální nátěr i kompletní dopravní značení koridorů v rámci jediného dne, čímž jsme ušetřili další den provozu navíc.',
   },
   {
     id: 'strojirenstvi-komponenty',
     category: 'STROJÍRENSKÝ ZÁVOD',
     title: 'Výrobce přesných komponentů',
-    image: '/fotecky/projekt-3.jpg',
+    image: '/projekty/projekt3/img1.jpeg',
     showcase: {
       title: 'LOKÁLNÍ OPRAVY ZA 2 DNY MÍSTO 3',
       duration: '−1 den',
@@ -130,6 +135,8 @@ export const projects: Project[] = [
       { title: 'Realizace', description: 'Únor 2026' },
       { title: 'Úspora', description: '1 pracovní den' },
     ],
+    description:
+      'Strojírenský závod potřeboval cílené lokální opravy poškozených míst bez nutnosti celoplošné rekonstrukce, která by výrobu zastavila na příliš dlouho. Zrychlený systém zkrátil standardní třídenní realizaci na dva dny — podlaha byla opravena přesně tam, kde bylo potřeba, s minimálním dopadem na chod závodu.',
   },
   {
     id: 'prumyslovy-objekt',
@@ -165,6 +172,8 @@ export const projects: Project[] = [
       { title: 'Realizace', description: 'Leden 2026' },
       { title: 'Úspora', description: '1–2 pracovní dny' },
     ],
+    description:
+      'Průmyslový objekt s 90 běžnými metry dilatačních spár vyžadoval kompletní opravu včetně prořezu a zatmelení. Realizaci navíc komplikovaly teplotní podmínky kolem 10 °C — přesto jsme díky zrychlenému systému celou zakázku včetně přípravy zvládli za dva pracovní dny místo standardních tří až čtyř.',
   },
   {
     id: 'vyrobni-zavod-prevodovky',
@@ -200,6 +209,8 @@ export const projects: Project[] = [
       { title: 'Realizace', description: 'Leden 2026' },
       { title: 'Úspora', description: '1 pracovní den' },
     ],
+    description:
+      'Výrobce průmyslových převodovek potřeboval kompletní povrstvení základu s minimálním prostoje výroby. Urychlením všech složek EPT systému jsme zvládli základ včetně finálního nátěru spár za dva pracovní dny — plná životnost systému přitom zůstala zachována bez jakýchkoliv kompromisů na kvalitě.',
   },
   {
     id: 'logisticky-areal',
@@ -235,5 +246,7 @@ export const projects: Project[] = [
       { title: 'Realizace', description: 'Leden 2026' },
       { title: 'Úspora', description: '1 pracovní den' },
     ],
+    description:
+      'Logistický areál potřeboval sanaci 30 běžných metrů trhlin bez dlouhého výpadku provozu. Kompletní příprava povrchu, oprava trhlin i veškeré nátěry byly dokončeny v rámci dvou pracovních dnů — areál tak mohl pokračovat v plném provozu s minimálním přerušením chodu skladu a logistiky.',
   },
 ]

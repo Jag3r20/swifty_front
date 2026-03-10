@@ -1,5 +1,4 @@
 import nodemailer from 'nodemailer'
-import { S } from 'vue-router/dist/router-CWoNjPRp.mjs'
 
 export default defineEventHandler(async (event) => {
   // handle POST requests for the `api/form/send` endpoint
@@ -28,7 +27,7 @@ export default defineEventHandler(async (event) => {
             return { success: true, message: 'Form data received successfully' }
         }).catch((error) => {
             console.error('Error processing form data:', error)
-            return { success: false, message: 'Error processing form data' }
+            throw createError({ statusCode: 500, message: 'Error processing form data' })
         })
     }
 

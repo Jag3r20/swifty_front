@@ -532,12 +532,10 @@
 // ════════════════════════════════════════
 
 .avatar-shadow {
-  --shadow-x: 10px;
-  --shadow-blur: 0px;
-  box-shadow: var(--shadow-x) 10px var(--shadow-blur) rgb(var(--v-theme-primary));
   will-change: transform, box-shadow;
   transition: all var(--t-elastic);
 }
+
 
 .cta-btn-primary {
   background: linear-gradient(90deg, rgb(var(--v-theme-primary)) 0%, rgba(var(--v-theme-primary), 0.9) 100%) !important;
@@ -700,6 +698,7 @@
 }
 
 .project-card {
+  cursor: pointer;
   border: 1px solid var(--border-color);
   transition: transform 0.35s var(--ease-smooth), box-shadow var(--t-elastic);
 
@@ -755,6 +754,52 @@
   .project-card:hover {
     transform: translateY(-3px);
   }
+}
+
+
+// ════════════════════════════════════════
+// ProjectDetailDialog
+// ════════════════════════════════════════
+
+.project-detail-dialog {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.project-detail-dialog-media {
+  background: rgba(var(--v-theme-surface), 0.04);
+}
+
+.project-detail-dialog-image {
+  transition: none;
+}
+
+.project-detail-dialog-category {
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+
+.project-detail-dialog-duration {
+  top: 12px;
+  right: 52px;
+  z-index: 2;
+}
+
+.project-detail-dialog-close {
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.project-detail-dialog-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.project-detail-dialog-footer-item {
+  text-align: center;
 }
 
 
