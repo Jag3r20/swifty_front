@@ -11,8 +11,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      posthogKey: process.env.POSTHOG_KEY || '',
-      posthogHost: process.env.POSTHOG_HOST || 'https://eu.i.posthog.com',
+      posthogKey: '',
+      posthogHost: 'https://eu.i.posthog.com',
     },
   },
 
