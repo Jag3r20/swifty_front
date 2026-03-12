@@ -53,16 +53,16 @@ onBeforeUnmount(() => {
 const steps = ref([
     {
         title: 'Domluva',
-        description: 'Přijedeme, prohlédneme podklad a navrhneme řešení na míru. Zdarma a nezávazně.',
+        description: 'Přijedeme, prohlédneme podklad, s možností prvotní sondy a navrhneme řešení na míru. Zdarma a nezávazně.',
         icon: 'mdi-handshake',
         image: '/handshake.webp',
         avatarColor: 'surface'
     },
     {
         title: 'Provedení',
-        description: 'Realizace bez prachu, zápachu a zbytečných prostojů. Rychleschnoucí materiály = minimální omezení provozu.',
+        description: 'Realizace bez prachu a zbytečných prostojů. Rychletvrdnoucí materiály = minimální omezení provozu.',
         icon: 'mdi-hammer-wrench',
-        image: '/bratislava/img5.webp',
+        image: '/provedeni.png',
         avatarColor: 'primary'
     },
     {

@@ -153,7 +153,7 @@ interface Stat {
 // Static data — no ref() needed, these never change
 const features: Feature[] = [
     { icon: 'mdi-account-check', text: 'Profesionální a zkušený tým', shortText: 'Profesionální tým' },
-    { icon: 'mdi-clock-fast', text: 'Rychlost bez kompromisu kvality', shortText: 'Rychlost a kvalita' },
+    { icon: 'mdi-clock-fast', text: 'Rychlost s kvalitním provedením', shortText: 'Rychlost a kvalita' },
     { icon: 'mdi-shield-check', text: 'Ručíme za kvalitu naší práce', shortText: 'Ručíme za práci' },
     { icon: 'mdi-factory', text: 'Montáž za plného provozu', shortText: 'Za provozu' },
 ]

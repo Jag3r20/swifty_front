@@ -807,6 +807,39 @@
 // ServicesSection (3D floor layers)
 // ════════════════════════════════════════
 
+.services-materials-card {
+  border-radius: 12px;
+  border: 1px solid rgba(var(--v-theme-primary), 0.15);
+  background: rgba(var(--v-theme-primary), 0.04);
+}
+
+.services-material-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 20px;
+  background: rgba(var(--v-theme-on-surface), 0.06);
+  transition: background var(--t-fast);
+
+  &:hover {
+    background: rgba(var(--v-theme-primary), 0.08);
+  }
+}
+
+.services-material-chip-time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 2px 8px;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 .three-container {
   width: 100%;
   height: 600px;

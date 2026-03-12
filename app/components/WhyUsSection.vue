@@ -30,15 +30,6 @@
                     </v-row>
                 </v-col>
             </v-row>
-
-            <!-- Mobile scroll cue -->
-            <v-row justify="center" class="d-md-none mt-8">
-                <v-col cols="auto" class="text-center">
-                    <div class="scroll-cue-mobile">
-                        <v-icon color="primary" size="20">mdi-chevron-down</v-icon>
-                    </div>
-                </v-col>
-            </v-row>
         </v-container>
 
         <!-- CTA Banner -->
