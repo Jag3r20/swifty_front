@@ -8,12 +8,6 @@
                 <!-- Text Column -->
                 <v-col cols="12" lg="5" class="hero-text-col d-flex flex-column justify-center py-16 px-8 px-xl-12">
 
-                    <div class="hero-badge mb-6">
-                        <v-chip size="small" color="primary" variant="tonal" prepend-icon="mdi-lightning-bolt" label>
-                            Rychlé řešení pro váš provoz
-                        </v-chip>
-                    </div>
-
                     <h1 class="hero-title text-h2 font-weight-bold mb-6">
                         Podlahy, které Vás <span class="text-primary">nezastaví</span>
                     </h1>
@@ -61,7 +55,7 @@
 
                 <!-- Image Column -->
                 <v-col cols="12" lg="7" class="pa-0 hero-image-col">
-                    <v-img src="/hero.png" alt="Profesionální pokládka podlah" cover height="100vh"
+                    <v-img src="/hero.webp" alt="Profesionální pokládka podlah" cover height="100vh"
                         class="hero-image" />
                     <div class="hero-image-overlay"></div>
                 </v-col>
@@ -74,7 +68,7 @@
 
             <!-- Image with gradient blend at the bottom -->
             <div class="hero-mobile-image-wrap">
-                <v-img src="/hero.png" alt="Profesionální pokládka podlah" cover class="hero-mobile-img" />
+                <v-img src="/hero.webp" alt="Profesionální pokládka podlah" cover class="hero-mobile-img" />
                 <div class="hero-mobile-img-overlay"></div>
             </div>
 

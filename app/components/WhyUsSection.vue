@@ -2,7 +2,7 @@
     <div>
         <SectionTitle title="Proč My" />
 
-        <v-container fluid class="px-4 px-md-8 px-lg-16 pb-16" id="proc-my">
+        <v-container fluid class="px-4 px-md-8 px-lg-16 pb-16">
             <v-row class="align-center">
                 <v-col cols="12" md="6" class="d-flex flex-column justify-center">
                     <h4 class="text-primary text-h3 mb-2">PROČ SWIFTY</h4>

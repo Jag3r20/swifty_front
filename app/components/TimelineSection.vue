@@ -2,7 +2,7 @@
     <div>
         <SectionTitle title="Průběh spolupráce" />
         
-        <v-container fluid class="px-5" id="prubeh-spoluprace">
+        <v-container fluid class="px-5">
             <v-row class="my-16 d-flex align-center justify-center" dense>
                 <v-col v-for="step in steps" :key="step.title" cols="12" md="6" lg="4"
                     @mouseenter="onStepHover" @mouseleave="onStepUnhover" class="text-center py-4 timeline-item">
@@ -62,7 +62,7 @@ const steps = ref([
         title: 'Provedení',
         description: 'Realizace bez prachu a zbytečných prostojů. Rychletvrdnoucí materiály = minimální omezení provozu.',
         icon: 'mdi-hammer-wrench',
-        image: '/provedeni.png',
+        image: '/provedeni.webp',
         avatarColor: 'primary'
     },
     {

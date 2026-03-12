@@ -2,9 +2,9 @@
     <v-app-bar app color="background" elevation="0" class="app-bar d-flex px-4 px-md-8" 
         :class="{ 'app-bar-scrolled': isScrolled }" aria-label="main navigation">
         <!-- Logo -->
-        <v-img v-if="!isMobile" :src="isDark ? '/logo_dark_mode.png' : '/logo_light_mode.png'" alt="Podlahy Swifty"
+        <v-img v-if="!isMobile" :src="isDark ? '/logo_dark_mode.webp' : '/logo_light_mode.webp'" alt="Podlahy Swifty"
             width="220" max-width="220" class="cursor-pointer logo-image" @click="handleLogoClick" />
-        <v-img v-else src="/logo_ikona.png" alt="Podlahy Swifty" class="cursor-pointer logo-image" max-width="100"
+        <v-img v-else src="/logo_ikona.webp" alt="Podlahy Swifty" class="cursor-pointer logo-image" max-width="100"
             @click="handleLogoClick" />
 
         <v-spacer />

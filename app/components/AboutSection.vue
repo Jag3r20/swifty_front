@@ -2,12 +2,12 @@
     <div>
         <SectionTitle title="O Nás" />
         
-        <v-container fluid id="o-nas" class="px-4 px-md-16">
+        <v-container fluid class="px-4 px-md-16">
             <!-- First Section -->
             <v-row class="mt-6 mb-8 mb-md-16 align-center justify-center flex-column-reverse flex-md-row">
                 <v-col cols="12" md="5" class="position-relative mt-6 mt-md-0">
                     <div class="position-relative">
-                        <v-img src="/podlaha2.png" alt="Main about image" cover :height="mobileHeight"
+                        <v-img src="/podlaha2.webp" alt="Main about image" cover :height="mobileHeight"
                             :class="imageClass"></v-img>
                         <div class="small-image-overlay d-none d-md-block">
                             <v-img src="/bratislava/img4.webp" alt="Overlay image" cover height="300"
@@ -67,7 +67,7 @@
                         <v-img src="/bratislava/img2.webp" alt="Main about image" cover :height="mobileHeight"
                             :class="imageClass"></v-img>
                         <div class="small-image-overlay-left d-none d-md-block">
-                            <v-img src="/oprava.png" alt="Overlay image" cover height="300"
+                            <v-img src="/oprava.webp" alt="Overlay image" cover height="300"
                                 class="white-outline"></v-img>
                         </div>
                     </div>

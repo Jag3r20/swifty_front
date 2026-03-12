@@ -161,14 +161,6 @@
   border-bottom: 1px solid rgba(var(--v-theme-primary), 0.1);
 }
 
-.logo-image {
-  transition: transform 0.3s var(--ease-elastic);
-
-  &:hover {
-    transform: scale(1.05);
-  }
-}
-
 .menu-button {
   position: relative;
   overflow: hidden;
@@ -780,17 +772,6 @@
   z-index: 2;
 }
 
-.project-detail-dialog-duration {
-  top: 12px;
-  right: 52px;
-  z-index: 2;
-}
-
-.project-detail-dialog-close {
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-}
 
 .project-detail-dialog-footer {
   display: flex;

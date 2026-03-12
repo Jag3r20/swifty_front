@@ -2,7 +2,7 @@
     <div>
         <SectionTitle title="Kontakt" />
 
-        <v-container fluid class="pb-16 px-4 px-sm-8" id="kontakt">
+        <v-container fluid class="pb-16 px-4 px-sm-8">
             <v-row class="align-stretch">
                 <!-- Left Side: Title, Text, and Info Boxes -->
                 <v-col cols="12" lg="7">

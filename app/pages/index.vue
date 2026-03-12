@@ -9,7 +9,9 @@
     </section>
 
     <!-- Why Us Section -->
-    <WhyUsSection />
+    <section id="proc-my">
+        <WhyUsSection />
+    </section>
 
     <!-- Technology Section -->
     <section id="nase-technologie">
@@ -18,13 +20,19 @@
     </section>
 
     <!-- About Section -->
-    <AboutSection />
+    <section id="o-nas">
+        <AboutSection />
+    </section>
 
     <!-- Timeline Section -->
-    <TimelineSection />
+    <section id="prubeh-spoluprace">
+        <TimelineSection />
+    </section>
 
     <!-- Contact Section -->
-    <ContactSection />
+    <section id="kontakt">
+        <ContactSection />
+    </section>
 </template>
 
 <script setup lang="ts">
@@ -36,7 +44,7 @@ useSeoMeta({
         'Rychlé průmyslové podlahy Brno — epoxidové nátěry a polyuretanové povrchy. Realizace za provozu bez prostojů. Kontaktujte nás pro cenovou nabídku.',
     ogTitle: 'Podlahy Swifty | Rychlé průmyslové podlahy Brno',
     ogDescription: 'Epoxidové nátěry a polyuretanové povrchy. Realizace za provozu, bez prostojů. Podlahy Brno a celá ČR.',
-    ogImage: 'https://www.podlahyswifty.cz/logo_light_mode.png',
+    ogImage: 'https://www.podlahyswifty.cz/logo_light_mode.webp',
     ogUrl: 'https://www.podlahyswifty.cz',
     ogType: 'website',
     ogSiteName: 'Podlahy Swifty',
@@ -44,7 +52,7 @@ useSeoMeta({
     twitterCard: 'summary_large_image',
     twitterTitle: 'Podlahy Swifty | Rychlé průmyslové podlahy Brno',
     twitterDescription: 'Epoxidové nátěry a polyuretanové povrchy. Realizace za provozu, bez prostojů.',
-    twitterImage: 'https://www.podlahyswifty.cz/logo_light_mode.png',
+    twitterImage: 'https://www.podlahyswifty.cz/logo_light_mode.webp',
 })
 
 useHead({
@@ -56,7 +64,7 @@ useHead({
             '@type': 'ProfessionalService',
             name: 'Podlahy Swifty',
             url: 'https://www.podlahyswifty.cz',
-            logo: 'https://www.podlahyswifty.cz/logo_light_mode.png',
+            logo: 'https://www.podlahyswifty.cz/logo_light_mode.webp',
             telephone: '+420 XXX XXX XXX',
             email: 'info@podlahy-swifty.cz',
             description: 'Průmyslové podlahy a epoxidové nátěry. Rychlá realizace za provozu v Brně a po celé ČR.',

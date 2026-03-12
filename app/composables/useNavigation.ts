@@ -53,7 +53,7 @@ export const useNavigation = () => {
     gsap.to(window, {
       duration: 0.2,
       ease: 'power3.out',
-      scrollTo: { y: target.offsetTop - 30 },
+      scrollTo: { y: target.offsetTop - 30},
     })
   }
 

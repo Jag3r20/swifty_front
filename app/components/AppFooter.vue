@@ -4,9 +4,9 @@
             <v-row>
                 <!-- Brand & FAQ -->
                 <v-col cols="12" md="6">
-                    <v-img v-if="!isMobile" src="/logo_dark_mode.png" alt="Podlahy Swifty" contain max-width="250"
+                    <v-img v-if="!isMobile" src="/logo_dark_mode.webp" alt="Podlahy Swifty" contain max-width="250"
                         class="cursor-pointer mb-4" @click="handleLogoClick" />
-                    <v-img v-else src="/logo_ikona.png" alt="Podlahy Swifty" class="cursor-pointer mb-4"
+                    <v-img v-else src="/logo_ikona.webp" alt="Podlahy Swifty" class="cursor-pointer mb-4"
                         max-width="120" @click="handleLogoClick" />
 
                     <p class="text-body-2">
@@ -17,15 +17,15 @@
                     <div class="mt-4">
                         <h4 class="text-subtitle-1 font-weight-bold">Sledujte nás</h4>
                         <div class="d-flex align-center justify-start ga-2 mt-2">
-                            <v-btn icon size="small" variant="flat" href="https://www.facebook.com/swifty"
+                            <v-btn icon size="small" variant="flat" href="https://www.facebook.com/profile.php?id=61584727235896#"
                                 target="_blank" rel="noopener" aria-label="Facebook">
                                 <v-icon>mdi-facebook</v-icon>
                             </v-btn>
-                            <v-btn icon size="small" variant="flat" href="https://www.instagram.com/swifty"
+                            <v-btn icon size="small" variant="flat" href="https://www.instagram.com/podlahyswifty/"
                                 target="_blank" rel="noopener" aria-label="Instagram">
                                 <v-icon>mdi-instagram</v-icon>
                             </v-btn>
-                            <v-btn icon size="small" variant="flat" href="https://www.linkedin.com/company/swifty"
+                            <v-btn icon size="small" variant="flat" href="https://www.linkedin.com/company/podlahy-swifty/"
                                 target="_blank" rel="noopener" aria-label="LinkedIn">
                                 <v-icon>mdi-linkedin</v-icon>
                             </v-btn>
