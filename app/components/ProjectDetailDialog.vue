@@ -10,7 +10,7 @@
                     class="project-detail-dialog-category position-absolute font-weight-bold">
                     {{ project.category }}
                 </v-chip>
-                <div class="d-flex align-center justify-center ga-2">
+                <div class="position-absolute project-detail-dialog-close d-flex align-center justify-center ga-2">
                     <v-chip size="small" color="surface" variant="flat"
                         class="font-weight-bold">
                         <v-icon start size="14">mdi-clock-fast</v-icon>
