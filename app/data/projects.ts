@@ -35,12 +35,12 @@ export const projects: Project[] = [
     showcase: {
       title: 'PENETRACE A TĚLO PODLAHY ZA JEDINÝ DEN',
       duration: '−1 den',
-      mode: 'Rapid Penetrace',
+      mode: 'Zrychlená Penetrace',
     },
     features: [
       {
         icon: 'mdi-flash',
-        title: 'Rapid Penetrace',
+        title: 'Zrychlená Penetrace',
         description:
           'Penetrace i položení těla podlahy v jednom dni díky zrychlené technologii',
       },
@@ -62,7 +62,7 @@ export const projects: Project[] = [
       { title: 'Úspora', description: '1 pracovní den' },
     ],
     description:
-      'Výukové a laserové centrum vyžadovalo přesné technické řešení s minimálním dopadem na provoz. Díky technologii Rapid Penetrace jsme zvládli penetraci i položení těla podlahy v jediném dni — o celý pracovní den rychleji než standardní postup. Výsledkem je podlaha plně přizpůsobená náročným požadavkům laserových a výukových prostor.',
+      'Výukové a laserové centrum vyžadovalo přesné technické řešení s minimálním dopadem na provoz. Díky zrychlené penetraci jsme zvládli penetraci i položení těla podlahy v jediném dni — o celý pracovní den rychleji než standardní postup. Výsledkem je podlaha plně přizpůsobená náročným požadavkům laserových a výukových prostor.',
   },
   {
     id: 'vyrobni-hala-ventilace',
@@ -72,18 +72,18 @@ export const projects: Project[] = [
     showcase: {
       title: 'DVOUKROKOVÝ SYSTÉM A FINÁL V JEDNOM DNI',
       duration: '−2 dny',
-      mode: 'ScCt II + PU Coating',
+      mode: 'Zrychlený nátěr',
     },
     features: [
       {
         icon: 'mdi-layers-triple',
-        title: 'Dvoukrokový systém ScCt II',
+        title: 'Zrychlený dvoukrokový systém',
         description:
           'Náhrada tříkrokového systému za efektivnější dvoukrokový — úspora celého dne',
       },
       {
         icon: 'mdi-format-paint',
-        title: 'Zrychlený PU Coating',
+        title: 'Zrychlený nátěr',
         description:
           'Rychlejší tvrdnutí umožnilo finální úpravu i dopravní značení v jednom dni',
       },
@@ -99,7 +99,7 @@ export const projects: Project[] = [
       { title: 'Úspora', description: '2 pracovní dny' },
     ],
     description:
-      'Pro výrobce ventilačních systémů jsme nahradili tříkrokový systém efektivnějším dvoukrokovým ScCt II — úspora celého pracovního dne hned na začátku. Zrychlené tvrdnutí PU Coatingu pak umožnilo dokončit finální nátěr i kompletní dopravní značení koridorů v rámci jediného dne, čímž jsme ušetřili další den provozu navíc.',
+      'Pro výrobce ventilačních systémů jsme nahradili tříkrokový systém efektivnějším dvoukrokovým systémem — úspora celého pracovního dne hned na začátku. Zrychlené tvrdnutí nátěru pak umožnilo dokončit finální nátěr i kompletní dopravní značení koridorů v rámci jediného dne, čímž jsme ušetřili další den provozu navíc.',
   },
   {
     id: 'strojirenstvi-komponenty',
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     showcase: {
       title: '90 METRŮ DILATACÍ ZA DVA DNY',
       duration: '−2 dny',
-      mode: 'Zrychlené tmelení',
+      mode: 'Zrychlená oprava spár',
     },
     features: [
       {
@@ -173,7 +173,7 @@ export const projects: Project[] = [
       { title: 'Úspora', description: '1–2 pracovní dny' },
     ],
     description:
-      'Průmyslový objekt s 90 běžnými metry dilatačních spár vyžadoval kompletní opravu včetně prořezu a zatmelení. Realizaci navíc komplikovaly teplotní podmínky kolem 10 °C — přesto jsme díky zrychlenému systému celou zakázku včetně přípravy zvládli za dva pracovní dny místo standardních tří až čtyř.',
+      'Průmyslový objekt s 90 bm dilatačních spár vyžadoval kompletní opravu včetně prořezu spár a zatmelení. Realizaci navíc komplikovaly teplotní podmínky kolem 10 °C — přesto jsme díky zrychlenému systému celou zakázku včetně přípravy zvládli za dva pracovní dny místo standardních tří až čtyř.',
   },
   {
     id: 'vyrobni-zavod-prevodovky',
@@ -183,20 +183,20 @@ export const projects: Project[] = [
     showcase: {
       title: 'KOMPLETNÍ POVRSTVENÍ ZÁKLADU ZA 2 DNY',
       duration: '−1 den',
-      mode: 'Zrychlený EPT',
+      mode: 'Zrychlená podlaha',
     },
     features: [
       {
         icon: 'mdi-layers',
-        title: 'Zrychlený EPT systém',
+        title: 'Zrychlená podlaha',
         description:
-          'Narychlení všech složek EPT systému pro maximální efektivitu realizace',
+          'Narychlení všech složek podlahy pro maximální efektivitu realizace',
       },
       {
         icon: 'mdi-format-paint',
         title: 'Kompletní povrstvení',
         description:
-          'Základ včetně finálního nátěru spár dokončen za dva pracovní dny',
+          'Podlaha včetně finálního nátěru spár dokončen za dva pracovní dny',
       },
       {
         icon: 'mdi-check-decagram',
@@ -210,7 +210,7 @@ export const projects: Project[] = [
       { title: 'Úspora', description: '1 pracovní den' },
     ],
     description:
-      'Výrobce průmyslových převodovek potřeboval kompletní povrstvení základu s minimálním prostoje výroby. Urychlením všech složek EPT systému jsme zvládli základ včetně finálního nátěru spár za dva pracovní dny — plná životnost systému přitom zůstala zachována bez jakýchkoliv kompromisů na kvalitě.',
+      'Výrobce průmyslových převodovek potřeboval kompletní povrstvení základu s minimálním prostojem výroby. Urychlením všech složek podlahy jsme zvládli povrstvit základ včetně finálního nátěru spár za dva pracovní dny — plná životnost systému přitom zůstala zachována bez jakýchkoliv kompromisů na kvalitě.',
   },
   {
     id: 'logisticky-areal',
@@ -227,13 +227,13 @@ export const projects: Project[] = [
         icon: 'mdi-hammer-wrench',
         title: 'Sanace trhlin',
         description:
-          'Oprava 30 běžných metrů trhlin včetně kompletní přípravy povrchu',
+          'Oprava 30 bm trhlin včetně kompletní přípravy povrchu',
       },
       {
         icon: 'mdi-format-paint',
         title: 'Kompletní nátěrový systém',
         description:
-          'Veškeré nátěry provedeny v rámci dvoudenní realizace',
+          'Veškeré práce provedeny v rámci dvoudenní realizace',
       },
       {
         icon: 'mdi-warehouse',
@@ -247,6 +247,6 @@ export const projects: Project[] = [
       { title: 'Úspora', description: '1 pracovní den' },
     ],
     description:
-      'Logistický areál potřeboval sanaci 30 běžných metrů trhlin bez dlouhého výpadku provozu. Kompletní příprava povrchu, oprava trhlin i veškeré nátěry byly dokončeny v rámci dvou pracovních dnů — areál tak mohl pokračovat v plném provozu s minimálním přerušením chodu skladu a logistiky.',
+      'Logistický areál potřeboval sanaci 30 bm trhlin bez dlouhého výpadku provozu. Kompletní příprava povrchu, oprava trhlin i veškeré nátěry byly dokončeny v rámci dvou pracovních dnů — areál tak mohl pokračovat v plném provozu s minimálním přerušením chodu skladu a logistiky.',
   },
 ]

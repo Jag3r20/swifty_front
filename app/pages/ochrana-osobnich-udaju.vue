@@ -16,8 +16,8 @@
                 <v-card class="mb-8 pa-6" variant="tonal">
                     <h2 class="text-h6 font-weight-bold mb-4">Obsah</h2>
                     <v-list density="compact" bg-color="transparent">
-                        <v-list-item v-for="(section, index) in sections" :key="index" 
-                            :href="`#section-${index + 1}`" class="text-primary">
+                        <v-list-item v-for="(section, index) in sections" :key="index" :href="`#section-${index + 1}`"
+                            class="text-primary">
                             {{ index + 1 }}. {{ section.title }}
                         </v-list-item>
                     </v-list>
@@ -34,10 +34,34 @@
                         <v-list density="compact" bg-color="transparent">
                             <v-list-item>
                                 <template #prepend>
+                                    <v-icon color="primary">mdi-domain</v-icon>
+                                </template>
+                                <v-list-item-title class="text-primary">
+                                    Dispontea a.s.
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item>
+                                <template #prepend>
+                                    <v-icon color="primary">mdi-identifier</v-icon>
+                                </template>
+                                <v-list-item-title>
+                                    IČO: 09957006
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item>
+                                <template #prepend>
+                                    <v-icon color="primary">mdi-map-marker</v-icon>
+                                </template>
+                                <v-list-item-title>
+                                    Sídlo: Olomoucká 1181/89, Černovice, 627 00 Brno
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item>
+                                <template #prepend>
                                     <v-icon color="primary">mdi-email</v-icon>
                                 </template>
                                 <v-list-item-title>
-                                    <a href="mailto:info@podlahy-swifty.cz">info@podlahy-swifty.cz</a>
+                                    <a href="mailto:info@podlahyswifty.cz">info@podlahyswifty.cz</a>
                                 </v-list-item-title>
                             </v-list-item>
                             <v-list-item>
@@ -45,7 +69,7 @@
                                     <v-icon color="primary">mdi-phone</v-icon>
                                 </template>
                                 <v-list-item-title>
-                                    <a href="tel:+420123456789">+420 123 456 789</a>
+                                    <a href="tel:+420771177739">+420 771 177 739</a>
                                 </v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -65,7 +89,7 @@
                         </v-list-item>
                     </v-list>
                     <p>
-                        Osobní údaje získáváme přímo od vás (formuláře, e-mail, telefon) nebo 
+                        Osobní údaje získáváme přímo od vás (formuláře, e-mail, telefon) nebo
                         automaticky při návštěvě webu (cookies, logy serveru).
                     </p>
                 </section>
@@ -89,6 +113,10 @@
                             </tr>
                         </tbody>
                     </v-table>
+                    <v-alert type="info" variant="tonal" class="mt-4" density="compact">
+                        Oprávněným zájmem správce se rozumí zájem na zodpovězení dotazů potenciálních zákazníků.
+                        Tento zájem byl posouzen jako nepřevažující nad právy a svobodami subjektů údajů.
+                    </v-alert>
                 </section>
 
                 <!-- Section 4 -->
@@ -107,8 +135,9 @@
                         </v-expansion-panel>
                     </v-expansion-panels>
                     <p>
-                        Při první návštěvě webu můžete nastavit své preference ohledně cookies. 
-                        Svůj souhlas můžete kdykoliv odvolat v nastavení prohlížeče.
+                        Při první návštěvě webu můžete nastavit své preference ohledně cookies.
+                        Svůj souhlas můžete kdykoliv změnit prostřednictvím odkazu
+                        <strong>Nastavení cookies</strong> v patičce stránky.
                     </p>
                 </section>
 
@@ -129,9 +158,68 @@
                     </v-row>
                 </section>
 
-                <!-- Section 6 -->
+                <!-- Section 6 — NEW: International transfers -->
                 <section :id="`section-6`" class="mb-10">
-                    <h2 class="text-h5 font-weight-bold mb-4">6. Zabezpečení údajů</h2>
+                    <h2 class="text-h5 font-weight-bold mb-4">6. Předávání údajů do třetích zemí</h2>
+                    <p class="mb-4">
+                        K analýze návštěvnosti webu využíváme službu <strong>PostHog, Inc.</strong>, která
+                        zpracovává data na serverech ve Spojených státech amerických (USA). Toto předávání
+                        se uskutečňuje na základě <strong>standardních smluvních doložek</strong> schválených
+                        Evropskou komisí ve smyslu čl. 46 odst. 2 písm. c) GDPR.
+                    </p>
+                    <v-card class="pa-4" variant="outlined">
+                        <v-list density="compact" bg-color="transparent">
+                            <v-list-item>
+                                <template #prepend>
+                                    <v-icon color="primary">mdi-office-building</v-icon>
+                                </template>
+                                <v-list-item-title class="font-weight-bold">PostHog, Inc.</v-list-item-title>
+                                <v-list-item-subtitle>Příjemce — analytika návštěvnosti</v-list-item-subtitle>
+                            </v-list-item>
+                            <v-list-item>
+                                <template #prepend>
+                                    <v-icon color="primary">mdi-earth</v-icon>
+                                </template>
+                                <v-list-item-title>Třetí země: USA</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item>
+                                <template #prepend>
+                                    <v-icon color="primary">mdi-file-sign</v-icon>
+                                </template>
+                                <v-list-item-title>
+                                    Právní záruka: Standardní smluvní doložky EU (čl. 46/2c GDPR)
+                                </v-list-item-title>
+                            </v-list-item>
+                            <v-list-item>
+                                <template #prepend>
+                                    <v-icon color="primary">mdi-link</v-icon>
+                                </template>
+                                <v-list-item-title>
+                                    <a href="https://posthog.com/dpa" target="_blank" rel="noopener">posthog.com/dpa</a>
+                                    — DPA a podmínky zpracování PostHog
+                                </v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-card>
+                    <p class="mt-4 text-body-2 text-medium-emphasis">
+                        Analytická data jsou sbírána pouze po udělení vašeho souhlasu s analytickými cookies.
+                        Pokud souhlas neudělíte, PostHog žádná data o vás nesbírá.
+                    </p>
+                </section>
+
+                <!-- Section 7 — NEW: Automated decision-making -->
+                <section :id="`section-7`" class="mb-10">
+                    <h2 class="text-h5 font-weight-bold mb-4">7. Automatizované rozhodování a profilování</h2>
+                    <v-alert type="success" variant="tonal" icon="mdi-check-circle">
+                        Neprovádíme automatizované rozhodování ani profilování ve smyslu čl. 22 GDPR.
+                        Vaše osobní údaje nejsou předmětem žádného automatizovaného rozhodovacího procesu,
+                        který by pro vás měl právní účinky nebo by se vás obdobně významně dotýkal.
+                    </v-alert>
+                </section>
+
+                <!-- Section 8 (was 6) -->
+                <section :id="`section-8`" class="mb-10">
+                    <h2 class="text-h5 font-weight-bold mb-4">8. Zabezpečení údajů</h2>
                     <p class="mb-4">K ochraně vašich osobních údajů využíváme:</p>
                     <v-row>
                         <v-col v-for="measure in securityMeasures" :key="measure" cols="12" sm="6" md="4">
@@ -143,9 +231,9 @@
                     </v-row>
                 </section>
 
-                <!-- Section 7 -->
-                <section :id="`section-7`" class="mb-10">
-                    <h2 class="text-h5 font-weight-bold mb-4">7. Vaše práva</h2>
+                <!-- Section 9 (was 7) -->
+                <section :id="`section-9`" class="mb-10">
+                    <h2 class="text-h5 font-weight-bold mb-4">9. Vaše práva</h2>
                     <p class="mb-4">Jako subjekt údajů máte následující práva:</p>
                     <v-list>
                         <v-list-item v-for="right in rights" :key="right.title">
@@ -157,17 +245,17 @@
                         </v-list-item>
                     </v-list>
                     <v-alert type="info" variant="tonal" class="mt-4">
-                        Pro uplatnění svých práv nás kontaktujte na 
-                        <a href="mailto:info@podlahy-swifty.cz">info@podlahy-swifty.cz</a>. 
+                        Pro uplatnění svých práv nás kontaktujte na
+                        <a href="mailto:info@podlahyswifty.cz">info@podlahyswifty.cz</a>.
                         Vaši žádost vyřídíme bez zbytečného odkladu, nejpozději do 30 dnů.
                     </v-alert>
                 </section>
 
-                <!-- Section 8 -->
-                <section :id="`section-8`" class="mb-10">
-                    <h2 class="text-h5 font-weight-bold mb-4">8. Závěrečná ustanovení</h2>
+                <!-- Section 10 (was 8) -->
+                <section :id="`section-10`" class="mb-10">
+                    <h2 class="text-h5 font-weight-bold mb-4">10. Závěrečná ustanovení</h2>
                     <p class="mb-4">
-                        Tyto zásady můžeme příležitostně aktualizovat. O významných změnách vás 
+                        Tyto zásady můžeme příležitostně aktualizovat. O významných změnách vás
                         budeme informovat prostřednictvím webu nebo e-mailu.
                     </p>
                     <p class="mb-4">
@@ -187,7 +275,7 @@
                     <p class="mb-6">
                         V případě dotazů k ochraně osobních údajů nás neváhejte kontaktovat.
                     </p>
-                    <v-btn color="white" variant="flat" size="large" href="#kontakt">
+                    <v-btn color="white" variant="flat" size="large" href="mailto:info@podlahyswifty.cz">
                         <v-icon start>mdi-email</v-icon>
                         Kontaktujte nás
                     </v-btn>
@@ -212,9 +300,11 @@ const sections = [
     { title: 'Účely a právní základy zpracování' },
     { title: 'Cookies a podobné technologie' },
     { title: 'Příjemci a zpracovatelé údajů' },
+    { title: 'Předávání údajů do třetích zemí' },
+    { title: 'Automatizované rozhodování a profilování' },
     { title: 'Zabezpečení údajů' },
     { title: 'Vaše práva' },
-    { title: 'Závěrečná ustanovení' }
+    { title: 'Závěrečná ustanovení' },
 ]
 
 const dataCategories = [
@@ -222,14 +312,25 @@ const dataCategories = [
     'Kontaktní údaje: e-mailová adresa, telefonní číslo',
     'Technické údaje: IP adresa, informace o prohlížeči, cookies',
     'Údaje z formulářů: obsah zpráv zaslaných přes kontaktní formulář',
-    'Fakturační údaje: IČO, DIČ, fakturační adresa (u klientů)'
+    'Fakturační údaje: IČO, DIČ, fakturační adresa (u klientů)',
 ]
 
 const purposes = [
-    { name: 'Odpověď na dotazy z formuláře', basis: 'Oprávněný zájem', duration: '1 rok od poslední komunikace' },
-    { name: 'Vystavování faktur a účetnictví', basis: 'Zákonná povinnost', duration: '10 let' },
-    { name: 'Zasílání newsletteru', basis: 'Souhlas', duration: 'Do odvolání souhlasu' },
-    { name: 'Analýza návštěvnosti webu', basis: 'Souhlas (cookies)', duration: 'Dle nastavení cookies' }
+    {
+        name: 'Odpověď na dotazy z formuláře',
+        basis: 'Oprávněný zájem správce',
+        duration: '1 rok od poslední komunikace',
+    },
+    {
+        name: 'Vystavování faktur a účetnictví',
+        basis: 'Zákonná povinnost',
+        duration: '10 let',
+    },
+    {
+        name: 'Analýza návštěvnosti webu',
+        basis: 'Souhlas (cookies)',
+        duration: 'Dle nastavení cookies',
+    },
 ]
 
 const cookieTypes = [
@@ -237,20 +338,14 @@ const cookieTypes = [
         title: 'Nezbytné cookies',
         icon: 'mdi-cog',
         color: 'primary',
-        description: 'Zajišťují základní funkce webu a jsou nutné pro jeho správné fungování. Tyto cookies nelze zakázat.'
+        description: 'Zajišťují základní funkce webu a jsou nutné pro jeho správné fungování. Tyto cookies nelze zakázat.',
     },
     {
         title: 'Analytické cookies',
         icon: 'mdi-chart-line',
         color: 'info',
-        description: 'Pomáhají nám pochopit, jak návštěvníci používají web. Používáme Google Analytics.'
+        description: 'Pomáhají nám pochopit, jak návštěvníci používají web. Používáme službu PostHog (posthog.com) pro anonymní analýzu návštěvnosti.',
     },
-    {
-        title: 'Marketingové cookies',
-        icon: 'mdi-bullhorn',
-        color: 'warning',
-        description: 'Slouží k zobrazování relevantních reklam a měření efektivity marketingových kampaní.'
-    }
 ]
 
 const recipients = [
@@ -258,26 +353,26 @@ const recipients = [
         title: 'Poskytovatelé hostingu',
         icon: 'mdi-server',
         color: 'primary',
-        description: 'Servery pro provoz webu a ukládání dat'
+        description: 'Servery pro provoz webu a ukládání dat (EU)',
     },
     {
-        title: 'Analytické služby',
-        icon: 'mdi-google-analytics',
+        title: 'PostHog, Inc. (analytika)',
+        icon: 'mdi-chart-line',
         color: 'info',
-        description: 'Google Analytics pro analýzu návštěvnosti'
+        description: 'Analýza návštěvnosti webu — data předávána do USA na základě SCC (viz sekce 6)',
     },
     {
         title: 'E-mailové služby',
         icon: 'mdi-email-sync',
         color: 'success',
-        description: 'Pro zasílání odpovědí a newsletterů'
+        description: 'Pro zasílání odpovědí na vaše dotazy',
     },
     {
         title: 'Účetní služby',
         icon: 'mdi-calculator',
         color: 'warning',
-        description: 'Účetní a daňoví poradci pro plnění zákonných povinností'
-    }
+        description: 'Účetní a daňoví poradci pro plnění zákonných povinností',
+    },
 ]
 
 const securityMeasures = [
@@ -286,7 +381,7 @@ const securityMeasures = [
     'Pravidelné zálohování',
     'Silná hesla',
     'Aktualizovaný software',
-    'Bezpečnostní záplaty'
+    'Bezpečnostní záplaty',
 ]
 
 const rights = [
@@ -295,44 +390,7 @@ const rights = [
     { title: 'Právo na výmaz', description: 'Můžete požádat o smazání údajů („právo být zapomenut")' },
     { title: 'Právo na omezení zpracování', description: 'Můžete požádat o omezení zpracování' },
     { title: 'Právo na přenositelnost', description: 'Můžete požádat o předání údajů jinému správci' },
-    { title: 'Právo vznést námitku', description: 'Můžete vznést námitku proti zpracování' },
-    { title: 'Právo odvolat souhlas', description: 'Kdykoliv můžete odvolat udělený souhlas' }
+    { title: 'Právo vznést námitku', description: 'Můžete vznést námitku proti zpracování na základě oprávněného zájmu' },
+    { title: 'Právo odvolat souhlas', description: 'Kdykoliv můžete odvolat udělený souhlas, aniž by tím byla dotčena zákonnost dřívějšího zpracování' },
 ]
 </script>
-
-<style scoped>
-.gdpr-page {
-    max-width: 1200px;
-}
-
-.gdpr-page h2 {
-    color: rgb(var(--v-theme-primary));
-    margin-top: 2rem;
-    scroll-margin-top: 100px;
-}
-
-.gdpr-page a {
-    color: rgb(var(--v-theme-primary));
-    text-decoration: none;
-    transition: opacity 0.2s;
-}
-
-.gdpr-page a:hover {
-    opacity: 0.8;
-    text-decoration: underline;
-}
-
-.gdpr-page section {
-    scroll-margin-top: 100px;
-}
-
-.v-table {
-    border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-    border-radius: 4px;
-}
-
-.v-table th {
-    background-color: rgba(var(--v-theme-primary), 0.1);
-    font-weight: 600;
-}
-</style>

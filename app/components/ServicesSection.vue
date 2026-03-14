@@ -7,7 +7,7 @@
                     Hotovo může být i za <span class="text-primary">dva dny</span>
                 </h2>
                 <p class="text-body-1 text-grey-darken-1 mb-4">
-                    Díky <strong>narychlým pryskyřicím</strong>
+                    Díky <strong>narychleným pryskyřicím</strong>
                     dokážeme realizovat kompletní podlahový systém v rekordním čase – bez kompromisů na kvalitě.
                 </p>
 
@@ -15,7 +15,7 @@
                 <div class="services-materials-card mb-6 pa-4">
                     <div class="d-flex align-center justify-space-between mb-3">
                         <span class="text-caption font-weight-bold text-uppercase text-grey-darken-1"
-                            style="letter-spacing: 0.08em;">Schnutí s narychlením</span>
+                            style="letter-spacing: 0.08em;">Tvrdnutí podlahových vrstev</span>
                         <v-icon size="18" color="primary">mdi-lightning-bolt</v-icon>
                     </div>
                     <div class="d-flex flex-column flex-wrap ga-2 mb-3">
@@ -61,21 +61,23 @@
                 </div>
 
                 <!-- Total time comparison -->
-                <v-card class="mt-6" elevation="2">
-                    <v-card-text class="pa-4">
-                        <div class="d-flex justify-space-between align-center mb-4">
-                            <div class="text-center flex-grow-1">
-                                <div class="text-caption text-grey-darken-1 mb-1">S narychlením</div>
-                                <div class="text-h5 font-weight-bold text-primary">24–48h</div>
+                <v-card ref="speedCard" class="mt-6 services-speed-card" elevation="2">
+                    <v-card-text class="pa-3">
+                        <div class="d-flex align-stretch ga-3">
+                            <!-- Fast side — dominant panel -->
+                            <div ref="fastValue" class="services-speed-fast flex-grow-1">
+                                <div class="text-caption font-weight-medium mb-1 services-speed-fast-label">S narychlením</div>
+                                <div class="text-h3 font-weight-black text-primary services-speed-fast-value">24–48h</div>
+                                <div class="services-speed-flash"></div>
                             </div>
-                            <v-divider vertical class="mx-4"></v-divider>
-                            <div class="text-center flex-grow-1">
-                                <div class="text-caption text-grey-darken-1 mb-1">Bez urychlení</div>
-                                <div class="text-h5 font-weight-bold text-grey-darken-2">4–5 dní</div>
+                            <!-- Slow side — subordinate -->
+                            <div ref="slowValue" class="services-speed-slow d-flex flex-column justify-center align-center">
+                                <div class="text-caption text-grey mb-1">Bez urychlení</div>
+                                <div class="text-h6 font-weight-regular text-grey-darken-1">4–5 dní</div>
                             </div>
                         </div>
-                        <div class="d-flex justify-end align-center text-primary ga-1">
-                            <v-icon size="14" color="primary">mdi-ruler-square</v-icon>
+                        <div class="d-flex justify-end align-center text-primary ga-1 mt-2">
+                            <v-icon ref="boltIcon" size="14" color="primary">mdi-lightning-bolt</v-icon>
                             <span class="text-caption">při 200m²</span>
                         </div>
                     </v-card-text>
@@ -122,8 +124,13 @@
 
 <script setup lang="ts">
 import { useThreeJsScene } from '~/composables/useThreeJsScene'
+import { ANIM } from '~/constants/animations'
 
 const threeContainer = ref<HTMLElement | null>(null)
+const speedCard = ref<{ $el: HTMLElement } | null>(null)
+const fastValue = ref<HTMLElement | null>(null)
+const slowValue = ref<HTMLElement | null>(null)
+const boltIcon = ref<{ $el: HTMLElement } | null>(null)
 const activeLayer = ref<number | null>(null)
 const hasInteracted = ref(false)
 const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1024)
@@ -180,6 +187,25 @@ const layers = ref([
 onMounted(() => {
     window.addEventListener('resize', () => { windowWidth.value = window.innerWidth }, { passive: true })
     init()
+
+    const { $gsap } = useNuxtApp()
+
+    $gsap.set(fastValue.value, { opacity: 0, x: -30 })
+    $gsap.set(slowValue.value, { opacity: 0, y: 10 })
+    $gsap.set('.services-speed-flash', { opacity: 0 })
+    if (boltIcon.value?.$el) $gsap.set(boltIcon.value.$el, { opacity: 0, scale: 0.3 })
+
+    const tl = $gsap.timeline({
+        scrollTrigger: { trigger: speedCard.value?.$el, start: ANIM.scrollStart.normal, once: true },
+    })
+
+    tl.to(fastValue.value, { opacity: 1, x: 0, duration: 0.6, ease: ANIM.ease.enter })
+    if (boltIcon.value?.$el) {
+        tl.to(boltIcon.value.$el, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, '<')
+    }
+    tl.to('.services-speed-flash', { opacity: 1, duration: 0.15, ease: 'power2.in' }, '>-0.1')
+    tl.to('.services-speed-flash', { opacity: 0, duration: 0.4, ease: 'power2.out' })
+    tl.to(slowValue.value, { opacity: 1, y: 0, duration: 0.5, ease: ANIM.ease.enter }, '<0.1')
 })
 
 onBeforeUnmount(() => {

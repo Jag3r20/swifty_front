@@ -51,9 +51,8 @@
 
         <div class="cookie-consent-actions">
           <v-btn
-            variant="text"
+            variant="tonal"
             size="small"
-            class="text-medium-emphasis"
             @click="showDetails = !showDetails"
           >
             {{ showDetails ? 'Skrýt nastavení' : 'Upravit nastavení' }}

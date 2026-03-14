@@ -162,14 +162,42 @@ const stats: Stat[] = [
 const kontaktItem = navigationItems.find(i => i.to === '#kontakt')!
 const nasepraceItem = { text: 'Naše práce', to: '#nase-prace' }
 
+const heroSelectors = ['.hero-badge', '.hero-title', '.hero-subtitle', '.hero-feature-item', '.hero-ctas', '.hero-stats-wrap']
+
+const clearHeroProps = (timer: ReturnType<typeof setTimeout>) => {
+    clearTimeout(timer)
+    $gsap.set(heroSelectors, { clearProps: 'opacity,transform,y,scale' })
+}
+
+let fallbackTimer: ReturnType<typeof setTimeout>
+
 onMounted(() => {
-    // Single sequential timeline — no competing CSS class animations
-    const tl = $gsap.timeline({ defaults: { ease: 'power3.out' } })
-    tl.from('.hero-badge', { y: 20, opacity: 0, duration: 0.4 })
-        .from('.hero-title', { y: 40, opacity: 0, duration: 0.7 }, '-=0.1')
-        .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.6 }, '-=0.3')
-        .from('.hero-feature-item', { y: 20, opacity: 0, duration: 0.4, stagger: 0.1 }, '-=0.3')
-        .from('.hero-ctas', { y: 20, opacity: 0, scale: 0.97, duration: 0.4 }, '-=0.2')
-        .from('.hero-stats-wrap', { y: 20, opacity: 0, duration: 0.4 }, '-=0.2')
+    // Safety net: if animation never completes (slow/restricted network), force elements visible
+    fallbackTimer = setTimeout(() => {
+        heroSelectors.forEach(sel =>
+            document.querySelectorAll(sel).forEach(el => {
+                ;(el as HTMLElement).style.opacity = '1'
+                ;(el as HTMLElement).style.transform = 'none'
+            })
+        )
+    }, 2500)
+
+    try {
+        // Single sequential timeline — no competing CSS class animations
+        const tl = $gsap.timeline({
+            defaults: { ease: 'power3.out' },
+            onComplete: () => clearHeroProps(fallbackTimer),
+        })
+        tl.from('.hero-badge', { y: 20, opacity: 0, duration: 0.4 })
+            .from('.hero-title', { y: 40, opacity: 0, duration: 0.7 }, '-=0.1')
+            .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.6 }, '-=0.3')
+            .from('.hero-feature-item', { y: 20, opacity: 0, duration: 0.4, stagger: 0.1 }, '-=0.3')
+            .from('.hero-ctas', { y: 20, opacity: 0, scale: 0.97, duration: 0.4 }, '-=0.2')
+            .from('.hero-stats-wrap', { y: 20, opacity: 0, duration: 0.4 }, '-=0.2')
+    } catch {
+        clearHeroProps(fallbackTimer)
+    }
 })
+
+onBeforeUnmount(() => clearTimeout(fallbackTimer))
 </script>

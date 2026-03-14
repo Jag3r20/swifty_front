@@ -4,6 +4,7 @@ import vuetify from 'vite-plugin-vuetify'
 // Run: npx nuxi module add @nuxt/fonts  — then remove the preconnect/stylesheet links below.
 
 export default defineNuxtConfig({
+  compatibilityDate: '2026-03-13',
   site: {
     url: 'https://www.podlahyswifty.cz',
     name: 'Podlahy Swifty',

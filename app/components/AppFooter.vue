@@ -77,13 +77,13 @@
                             Kontakt
                         </h3>
                         <div class="footer-links">
-                            <a href="tel:+420123456789" class="footer-link d-flex align-center mb-2">
+                            <a href="tel:+420771177739" class="footer-link d-flex align-center mb-2">
                                 <v-icon size="x-small" class="mr-2 link-icon">mdi-phone</v-icon>
-                                +420 123 456 789
+                                +420 771 177 739
                             </a>
-                            <a href="mailto:info@podlahy-swifty.cz" class="footer-link d-flex align-center mb-2">
+                            <a href="mailto:info@podlahyswifty.cz" class="footer-link d-flex align-center mb-2">
                                 <v-icon size="x-small" class="mr-2 link-icon">mdi-email</v-icon>
-                                info@podlahy-swifty.cz
+                                info@podlahyswifty.cz
                             </a>
                         </div>
                     </div>
@@ -93,8 +93,12 @@
             <v-divider class="my-4" />
 
             <v-row align="center" justify="space-between">
-                <v-col cols="auto">
+                <v-col cols="auto" class="d-flex align-center flex-wrap ga-1">
                     <v-btn variant="text" size="small" to="/ochrana-osobnich-udaju">Ochrana osobních údajů</v-btn>
+                    <v-btn variant="text" size="small" @click="openCookieSettings">
+                        <v-icon start size="small">mdi-cookie-cog</v-icon>
+                        Nastavení cookies
+                    </v-btn>
                 </v-col>
                 <v-col cols="auto">
                     <p class="text-body-2">
@@ -117,6 +121,11 @@
 defineProps<{ isMobile: boolean }>()
 
 const { navigationItems, handleLogoClick, onNavItemClick } = useNavigation()
+const { resetConsent } = useAnalytics()
+
+function openCookieSettings() {
+    resetConsent()
+}
 
 const faqs = [
     {
@@ -129,7 +138,7 @@ const faqs = [
     },
     {
         question: 'Jaké materiály používáte?',
-        answer: 'Specializujeme se na epoxidové, polyuretanové a průmyslové betonové podlahy. Všechny materiály jsou od renomovaných výrobců s certifikací pro průmyslové použití.',
+        answer: 'Specializujeme se na epoxidové, polyuretanové a MMA podlahy. Všechny materiály jsou od renomovaných výrobců s certifikací pro průmyslové použití.',
     },
 ]
 </script>

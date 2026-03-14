@@ -129,6 +129,9 @@ export const useThreeJsScene = (
     // Dynamic import — keeps THREE.js out of the initial bundle
     THREE = await import('three')
 
+    // Re-check after async gap — component may have unmounted during import
+    if (!containerRef.value) return
+
     const { clientWidth: w, clientHeight: h } = containerRef.value
     startTime = Date.now()
 

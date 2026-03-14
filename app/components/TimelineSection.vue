@@ -6,7 +6,7 @@
             <v-row class="my-16 d-flex align-center justify-center" dense>
                 <v-col v-for="step in steps" :key="step.title" cols="12" md="6" lg="4"
                     @mouseenter="onStepHover" @mouseleave="onStepUnhover" class="text-center py-4 timeline-item">
-                    <v-avatar :size="isMobile ? 200 : 300" class="mb-4 avatar-shadow" :color="step.avatarColor">
+                    <v-avatar :size="mobile ? 200 : 300" class="mb-4 avatar-shadow" :color="step.avatarColor">
                         <v-img :src="step.image" :alt="step.title"></v-img>
                     </v-avatar>
                     <div class="mt-4">
@@ -27,27 +27,15 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount } from 'vue'
+import { useDisplay } from 'vuetify'
 import { useGsapAnimation } from '~/composables/useGsapAnimation'
 
 const { $gsap } = useNuxtApp()
 const { staggerUp } = useGsapAnimation()
-
-// Mobile detection
-const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1024)
-const isMobile = computed(() => windowWidth.value < 768)
-
-const handleResize = () => {
-    windowWidth.value = window.innerWidth
-}
+const { mobile } = useDisplay()
 
 onMounted(() => {
-    window.addEventListener('resize', handleResize)
     staggerUp('.timeline-item', { scrollStart: 'top 75%' })
-})
-
-onBeforeUnmount(() => {
-    window.removeEventListener('resize', handleResize)
 })
 
 const steps = ref([

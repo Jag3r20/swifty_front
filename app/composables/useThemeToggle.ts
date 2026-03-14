@@ -6,8 +6,9 @@ export const useThemeToggle = () => {
   const isDark = computed(() => theme.global.name.value === 'dark')
 
   function toggleTheme() {
-    theme.global.name.value = isDark.value ? 'light' : 'dark'
-    localStorage.setItem('theme', theme.global.name.value)
+    const next = isDark.value ? 'light' : 'dark'
+    theme.change(next)
+    localStorage.setItem('theme', next)
   }
 
   function toggleThemeWithAnimation(iconEl: HTMLElement | null) {
@@ -25,7 +26,7 @@ export const useThemeToggle = () => {
 
   function initTheme(lightModeDefault = true) {
     const saved = localStorage.getItem('theme')
-    theme.global.name.value = saved ?? (lightModeDefault ? 'light' : 'dark')
+    theme.change(saved ?? (lightModeDefault ? 'light' : 'dark'))
   }
 
   return { isDark, toggleTheme, toggleThemeWithAnimation, initTheme }

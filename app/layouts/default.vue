@@ -8,4 +8,7 @@
 </template>
 
 <script setup lang="ts">
+if (import.meta.client && !localStorage.getItem('theme')) {
+  localStorage.setItem('theme', 'light')
+}
 </script>
