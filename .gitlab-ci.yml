@@ -16,7 +16,19 @@ build:
     - rm /tmp/${IMAGE_NAME}-${CI_COMMIT_SHORT_SHA}.tar
     - echo "Image ${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA} ready"
 
-deploy:
+deploy-dev:
+  stage: deploy
+  tags:
+    - shell-deploy
+  environment:
+    name: dev
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+  script:
+    - kubectl set image deployment/podlahyswifty-frontend podlahyswifty-frontend=${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA} -n podlahyswifty-dev
+    - kubectl rollout status deployment/podlahyswifty-frontend -n podlahyswifty-dev --timeout=120s
+
+deploy-prod:
   stage: deploy
   tags:
     - shell-deploy
