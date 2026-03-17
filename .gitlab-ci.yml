@@ -1,0 +1,29 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  IMAGE_NAME: "podlahyswifty-frontend-web-prod"
+
+build:
+  stage: build
+  tags:
+    - shell-deploy
+  script:
+    - VERSION=${CI_COMMIT_SHORT_SHA} docker-compose --profile prod build app-prod
+    - docker save ${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA} -o /tmp/${IMAGE_NAME}-${CI_COMMIT_SHORT_SHA}.tar
+    - sudo ctr -n k8s.io image import /tmp/${IMAGE_NAME}-${CI_COMMIT_SHORT_SHA}.tar
+    - rm /tmp/${IMAGE_NAME}-${CI_COMMIT_SHORT_SHA}.tar
+    - echo "Image ${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA} ready"
+
+deploy:
+  stage: deploy
+  tags:
+    - shell-deploy
+  environment:
+    name: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "prod"'
+  script:
+    - kubectl set image deployment/podlahyswifty-frontend podlahyswifty-frontend=${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA} -n podlahyswifty
+    - kubectl rollout status deployment/podlahyswifty-frontend -n podlahyswifty --timeout=120s
