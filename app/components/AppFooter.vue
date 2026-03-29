@@ -17,7 +17,7 @@
                     <div class="mt-4">
                         <h4 class="text-subtitle-1 font-weight-bold">Sledujte nás</h4>
                         <div class="d-flex align-center justify-start ga-2 mt-2">
-                            <v-btn icon size="small" variant="flat" href="https://www.facebook.com/profile.php?id=61584727235896#"
+                            <v-btn icon size="small" variant="flat" href="https://www.facebook.com/profile.php?id=61577482139896"
                                 target="_blank" rel="noopener" aria-label="Facebook">
                                 <v-icon>mdi-facebook</v-icon>
                             </v-btn>
@@ -25,7 +25,7 @@
                                 target="_blank" rel="noopener" aria-label="Instagram">
                                 <v-icon>mdi-instagram</v-icon>
                             </v-btn>
-                            <v-btn icon size="small" variant="flat" href="https://www.linkedin.com/company/podlahy-swifty/"
+                            <v-btn icon size="small" variant="flat" href="https://www.linkedin.com/company/swifty-podlahy/"
                                 target="_blank" rel="noopener" aria-label="LinkedIn">
                                 <v-icon>mdi-linkedin</v-icon>
                             </v-btn>

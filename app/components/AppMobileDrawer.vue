@@ -48,7 +48,7 @@
             <div class="drawer-footer pa-4">
                 <p class="text-caption text-center mb-2 text-medium-emphasis">Sledujte nás</p>
                 <div class="d-flex align-center justify-center ga-2">
-                    <v-btn icon size="x-small" variant="flat" color="primary" href="https://www.facebook.com/profile.php?id=61584727235896#"
+                    <v-btn icon size="x-small" variant="flat" color="primary" href="https://www.facebook.com/profile.php?id=61577482139896"
                         target="_blank" rel="noopener" aria-label="Facebook">
                         <v-icon size="18">mdi-facebook</v-icon>
                     </v-btn>
@@ -57,7 +57,7 @@
                         <v-icon size="18">mdi-instagram</v-icon>
                     </v-btn>
                     <v-btn icon size="x-small" variant="flat" color="primary"
-                        href="https://www.linkedin.com/company/podlahy-swifty/" target="_blank" rel="noopener"
+                        href="https://www.linkedin.com/company/swifty-podlahy/" target="_blank" rel="noopener"
                         aria-label="LinkedIn">
                         <v-icon size="18">mdi-linkedin</v-icon>
                     </v-btn>
